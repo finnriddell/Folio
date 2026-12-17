@@ -187,6 +187,14 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #txv .hl.flash{outline-color:var(--acc)}
 .selbar{position:absolute;z-index:6;display:none;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--pi);color:var(--pg);box-shadow:0 8px 28px rgba(0,0,0,.3)}
 .selbar.on{display:flex}
+#nb{position:absolute;left:0;right:0;top:0;height:100%;z-index:40;display:none;flex-direction:column;background:var(--pg);color:var(--pi)}
+#nb.on{display:flex}
+.nbh{display:flex;align-items:center;gap:2px;padding:calc(6px + var(--stp)) max(8px,var(--sr)) 6px max(8px,var(--sl));border-bottom:1px solid color-mix(in srgb,var(--pi) 10%,transparent)}
+.nbh .ib{color:var(--pi)}.nbh .back{gap:2px;font-size:15px}
+#nbt{flex:1;min-width:0;text-align:center;font:600 15px/1.2 "Inter Tight",system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
+.nbs{font:12px "Inter Tight",system-ui,sans-serif;opacity:.5;padding:0 14px 0 6px;min-width:48px;text-align:right}
+#nbx{flex:1;width:100%;max-width:44rem;margin:0 auto;border:0;outline:0;resize:none;background:transparent;color:var(--pi);padding:22px max(22px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));font-size:18px;line-height:1.7;-webkit-user-select:text;user-select:text;caret-color:var(--pi)}
+#nbx::placeholder{color:var(--pi);opacity:.35}
 .selbar button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;padding:0;border-radius:50%}
 .selbar button[data-c]::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--hc);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pg) 35%,transparent)}
 .selbar button[data-c=y]{--hc:#ffd43b}.selbar button[data-c=g]{--hc:#69db7c}.selbar button[data-c=b]{--hc:#74c0fc}.selbar button[data-c=p]{--hc:#f783ac}
@@ -330,6 +338,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
   <div class="rb rt">
     <button class="ib back" id="back" aria-label="Back to library"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Library</button>
     <div id="rtitle"></div>
+    <button class="ib" id="nbB" aria-label="Notebook (Cmd or Ctrl + I)"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12M9 8h6"/></svg></button>
     <button class="ib" id="tocB" aria-label="Contents, bookmarks and search"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
     <button class="ib" id="aaB" aria-label="Display settings"><span class="aa">Aa</span></button>
     <button class="ib" id="mk" aria-label="Bookmark this page"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
@@ -339,6 +348,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <div class="edge" id="edge"><i id="eL"></i><i id="eR"></i><input type="range" id="sl" min="1" max="1" value="1" aria-label="Go to page"></div>
     <div class="rrow"><span id="pg"></span><span id="left"></span></div>
   </div>
+  <div id="nb" role="dialog" aria-label="Notebook"><div class="nbh"><button class="ib back" id="nbBack" aria-label="Back to the book"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Book</button><div id="nbt">Notebook</div><span class="nbs" id="nbs"></span><button class="ib" id="nbCp" aria-label="Copy notebook"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button><button class="ib" id="nbSv" aria-label="Save notebook as a file"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4M5 20h14"/></svg></button></div><textarea id="nbx" spellcheck="true" autocapitalize="sentences" placeholder="Your own notes on this book. Nothing here is edited or suggested; it stays exactly as you write it." aria-label="Your notebook for this book" maxlength="2000000"></textarea></div>
   <div id="foc" aria-hidden="true"></div><div id="warm" aria-hidden="true"></div>
   <div class="cm" id="cm" role="menu" aria-label="View"></div>
   <div class="scrim" id="scrim"></div>
@@ -379,7 +389,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <h3>Focus</h3>
     <div class="seg" id="focSeg"><button data-v="0">Off</button><button data-v="1">Full screen, dim the edges</button></div>
   </div>
-  <div class="selbar" id="selBar" role="toolbar" aria-label="Highlight"><button data-c="y" aria-label="Yellow highlight"></button><button data-c="g" aria-label="Green highlight"></button><button data-c="b" aria-label="Blue highlight"></button><button data-c="p" aria-label="Pink highlight"></button><button id="selNote">Note</button></div>
+  <div class="selbar" id="selBar" role="toolbar" aria-label="Highlight"><button data-c="y" aria-label="Yellow highlight"></button><button data-c="g" aria-label="Green highlight"></button><button data-c="b" aria-label="Blue highlight"></button><button data-c="p" aria-label="Pink highlight"></button><button id="selNote">Note</button><button id="selNb" aria-label="Quote into notebook">Quote</button></div>
   <div class="hle" id="hle" role="dialog" aria-label="Highlight">
     <blockquote id="hleQ"></blockquote>
     <div class="hcs" id="hleC"><button data-c="y" aria-label="Yellow"></button><button data-c="g" aria-label="Green"></button><button data-c="b" aria-label="Blue"></button><button data-c="p" aria-label="Pink"></button></div>
@@ -487,7 +497,7 @@ const S={
   put:async b=>{if(!db){mem.books.set(b.id,b);return}try{await op('books','readwrite',s=>s.put(b))}catch(e){}},
   file:async id=>db?op('files','readonly',s=>s.get(id)):mem.files.get(id),
   putFile:async(id,buf)=>{if(!db){mem.files.set(id,buf);return}await op('files','readwrite',s=>s.put(buf,id))},
-  del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3',':ocr'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
+  del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3',':ocr',':nb'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
   delFile:async id=>{mem.files.delete(id);if(db)await op('files','readwrite',s=>s.delete(id)).catch(()=>{})}
 };
 let P={th:'paper',mode:'text',fit:'page',trim:true,fs:20,ff:'serif',lh:1.6,mg:'m',tf:'scroll',hc:'y',pz:1,orn:true,wm:0};
@@ -896,7 +906,7 @@ async function openBook(id,page){
   rd.classList.add('on');document.body.style.overflow='hidden';
   rd.classList.toggle('epub',b.fmt==='epub');applyPrefs();chrome(true,true);loadToc(b.id);ocUI();
 }
-function closeBook(){if(rd.classList.contains("focus"))setFocus(false);
+function closeBook(){if(rd.classList.contains("focus"))setFocus(false);nbEl?.classList.remove('on');
   tick();if(R.book)S.put(R.book);closeSheets();$('#selBar').classList.remove('on');
   if(R.task)try{R.task.cancel()}catch(e){}
   io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';$('#txv').innerHTML='';
@@ -1600,7 +1610,8 @@ async function bkBuild(){
     for(let i=0;i<books.length;i++){const b=books[i];bkS(`Packing ${i+1} of ${books.length}: ${clip(b.title,40)}`);
       let buf=null;try{buf=await S.file(b.id)}catch(e){}
       const ext=b.fmt==='epub'?'epub':'pdf';if(buf){ents.push({name:`books/${b.id}.${ext}`,data:new Uint8Array(buf)});list.push({...b,file:`books/${b.id}.${ext}`});
-        if(b.ocr?.n){let od=null;try{od=await S.file(b.id+':ocr')}catch(e){}if(od?.pg)ents.push({name:`ocr/${b.id}.json`,data:new TextEncoder().encode(JSON.stringify(od))})}}else{miss++;list.push({...b,file:null})}}
+        if(b.ocr?.n){let od=null;try{od=await S.file(b.id+':ocr')}catch(e){}if(od?.pg)ents.push({name:`ocr/${b.id}.json`,data:new TextEncoder().encode(JSON.stringify(od))})}}else{miss++;list.push({...b,file:null})}
+      try{const nt=await S.file(b.id+':nb');if(typeof nt==='string'&&nt.trim())ents.push({name:`notes/${b.id}.txt`,data:new TextEncoder().encode(nt)})}catch(e){}}
     const man={app:'Folio',kind:'backup',v:1,created:new Date().toISOString(),prefs:P,books:list};
     ents.unshift({name:'folio.json',data:new TextEncoder().encode(JSON.stringify(man))});
     bkS('Checking the files…');
@@ -1640,6 +1651,9 @@ async function restore(f){
       let ocrTook=false;
       if(z.has(`ocr/${b.id}.json`)){try{const o=cleanOcr(JSON.parse(new TextDecoder().decode(await z.get(`ocr/${b.id}.json`,24<<20))),b.n);
         if(o){let c0=null;try{c0=await S.file(b.id+':ocr')}catch(e){}const k=Object.keys(o.pg).length;if(k&&(!c0?.pg||Object.keys(c0.pg).length<k)){await S.putFile(b.id+':ocr',o);await S.delFile(b.id+':txt3');b.ocr={n:k,t:Math.max(b.ocr?.t||0,k),st:b.ocr?.st==='done'?'done':'paused'};ocrTook=true}}}catch(e){}}
+      if(z.has(`notes/${b.id}.txt`)){try{const nt=new TextDecoder().decode(await z.get(`notes/${b.id}.txt`,4<<20)).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').slice(0,2000000);
+        let c0='';try{c0=await S.file(b.id+':nb')}catch(e){}if(typeof c0!=='string')c0='';
+        if(nt.trim()&&!c0.trim())await S.putFile(b.id+':nb',nt);else if(nt.trim()&&c0.trim()&&c0!==nt&&!c0.includes(nt))await S.putFile(b.id+':nb',c0+'\n\n— from a restored backup —\n\n'+nt)}catch(e){}}
       const rec=b;
       if(cur){
         const keep=(cur.opened||0)>=(rec.opened||0)?cur:rec;
@@ -1683,7 +1697,39 @@ $('#q').oninput=e=>{Q.q=e.target.value;renderLib()};
 $('#sort').onchange=e=>{Q.s=e.target.value;renderLib()};
 $('#editB').onclick=()=>{edit=!edit;renderLib()};
 
-$('#back').onclick=closeBook;
+/* ---------- notebook: one plain page of the reader's own writing per book (never edited or suggested by Folio) ---------- */
+const nbEl=$('#nb'),nbx=$('#nbx');let nbT=null,nbBook=null,nbDirty=false;
+const nbOn=()=>nbEl.classList.contains('on');
+async function nbSave(){clearTimeout(nbT);if(!nbBook||!nbDirty)return;nbDirty=false;try{await S.putFile(nbBook.id+':nb',nbx.value)}catch(e){nbDirty=true;$('#nbs').textContent=e?.name==='QuotaExceededError'?'Storage full':'Not saved';return}$('#nbs').textContent='Saved'}
+function nbFit(){const v=window.visualViewport;nbEl.style.height=(v?Math.round(v.height):innerHeight)+'px';nbEl.style.top=(v?Math.round(v.offsetTop):0)+'px'}
+async function nbOpen(){
+  const b=R.book;if(!b||nbOn())return;
+  if(!window.visualViewport)nbEl.style.height='';closeSheets();$('#selBar').classList.remove('on');
+  let t='';try{t=await S.file(b.id+':nb')}catch(e){}if(typeof t!=='string')t='';
+  nbBook=b;nbx.value=t;nbDirty=false;$('#nbs').textContent='';$('#nbt').textContent=b.title;
+  nbx.style.fontFamily=P.ff==='sans'?'"Inter Tight",system-ui,sans-serif':'Literata,Newsreader,Georgia,serif';
+  nbFit();nbEl.classList.add('on');
+  if(matchMedia('(pointer:fine)').matches)setTimeout(()=>{nbx.focus();nbx.setSelectionRange(nbx.value.length,nbx.value.length);nbx.scrollTop=nbx.scrollHeight},30);
+}
+async function nbClose(){if(!nbOn())return;await nbSave();nbEl.classList.remove('on');nbx.blur();nbBook=null;chrome(true,true)}
+const nbToggle=()=>{if(!R.book&&!nbOn())return;nbOn()?nbClose():nbOpen()};
+nbx.addEventListener('input',()=>{nbDirty=true;$('#nbs').textContent='…';clearTimeout(nbT);nbT=setTimeout(nbSave,700)});
+nbx.addEventListener('blur',nbSave);
+visualViewport?.addEventListener('resize',()=>{if(nbOn())nbFit()});visualViewport?.addEventListener('scroll',()=>{if(nbOn())nbFit()});
+$('#nbB').onclick=nbOpen;$('#nbBack').onclick=nbClose;
+$('#nbCp').onclick=()=>{if(nbx.value.trim())copyText(nbx.value);else toast('Nothing written yet')};
+$('#nbSv').onclick=()=>{if(!nbx.value.trim()){toast('Nothing written yet');return}saveOut(`# Notes: ${nbBook.title}\n\n${nbx.value}\n`,`${(nbBook.title||'Notebook').replace(/[^\w .-]+/g,'').trim().slice(0,60)||'Notebook'} notes.md`,'text/markdown').then(ok=>ok&&toast('Notebook saved'))};
+$('#selNb').onclick=async()=>{const a=selA,b=R.book;if(!a||!b)return;let t='';try{t=await S.file(b.id+':nb')}catch(e){}if(typeof t!=='string')t='';
+  const q='> '+String(a.t||'').replace(/\n+/g,'\n> ')+`\n> (page ${a.p||R.page})\n\n`;await S.putFile(b.id+':nb',(t&&!/\n\n$/.test(t)?t+(t.endsWith('\n')?'\n':'\n\n'):t)+q);
+  getSelection().removeAllRanges();selA=null;$('#selBar').classList.remove('on');toast('Quote added to your notebook')};
+$('#selNb').addEventListener('pointerdown',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+  if(!rd.classList.contains('on'))return;
+  if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&(e.key==='i'||e.key==='I'||e.code==='KeyI')){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)nbToggle();return}
+  if(e.key==='Escape'&&nbOn()){e.preventDefault();e.stopImmediatePropagation();nbClose()}
+},true);
+addEventListener('pagehide',()=>{nbSave()});
+$('#back').onclick=()=>{nbSave();closeBook()};
 $('#tocB').onclick=()=>openSheet('toc');
 $('#shX').onclick=closeSheets;$('#scrim').onclick=closeSheets;
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>sheet(t.dataset.t));
