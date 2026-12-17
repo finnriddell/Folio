@@ -1,6 +1,6 @@
 {
- "name": "Folio",
- "short_name": "Folio",
+ "name": "sread",
+ "short_name": "sread",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

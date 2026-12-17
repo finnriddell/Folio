@@ -8,13 +8,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Folio">
+<meta name="apple-mobile-web-app-title" content="sread">
 <meta name="theme-color" content="#0e3b43">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC0UlEQVR42u3dzUkkQRiA4ZqlznpbzMWjARiHsOEsbBzGYwLizQz2IMiCw6Jjdff387xHb1PzdP04DXW6ur0b0rl+GALBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIcEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEByCQ4JDcAgOwSE4BIfgEByCQ3BIcAgOJcLxen9j0LOM3jz2E14/PvvKwz5Opz0vHf7/5wQl2kDtgeMC+w2hBBylGXykyiuJvAmbicauDJQsu/KZdEzTQcl4TJsFHr6wULKf2w/D8f6Nfn8EQ0FZC2LhKKWcOf79OpNC2QiEZWXDB2VTKMsf5YCLY9A9x9rpZOHZuOokkXVDevi60wpE4tPKblDagqhwlN0USmcQRXBsukdpC6IgjgOhFP71Z47SffJs/PLw++Mff/751fx34zl6tGQ66fYiwRz9+hKUzq8gzdG7t+/+6QGL4e1zwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcGq7x2r63y9VclbX/bchp7ni74GZ5IDpeANgcShAQe+P45M2/Z0eqvJILTOw2JjP4k1FyOvnmJPF6f7PPUMykY5oOSsBVIxCOJReG54KyFsT+H3PmvVk+JpTsIGItKwWgVAIRd89xwbnmKCjL9xABF8egG9K108nCs3HVSSLraeXwdacViKxH2e2gvGxsIul/aOZI2/Klp/weohGOgFCK/bN/jnLtDKXwrz9zlG7t2biJifdOV7d3Y/hxHIh+M8dX153rx+ePfxnDa4ItOwvFO2l9lxUNb58LDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4NBm/QW8lghXPiP+DgAAAABJRU5ErkJggg==">
-<title>Folio</title>
-<meta name="claude:search" content="Folio is a personal PDF reading app: add PDF books and documents to a library shelf, then read them in a full-screen reader. It looks like Apple Books or Kindle, with cover thumbnails, a continue-reading card, paper, sepia and night themes, page or scroll layouts, contents, bookmarks, in-book search, a Kindle-style text mode with adjustable font size, a bookshelf of book spines, chapters found automatically, a page-thickness progress bar, highlights and notes with Markdown export, time-left estimates, and a backup file for the whole library. An ebook reader and digital bookshelf.">
+<title>sread</title>
+<meta name="claude:search" content="sread is a personal PDF reading app: add PDF books and documents to a library shelf, then read them in a full-screen reader. It looks like Apple Books or Kindle, with cover thumbnails, a continue-reading card, paper, sepia and night themes, page or scroll layouts, contents, bookmarks, in-book search, a Kindle-style text mode with adjustable font size, a bookshelf of book spines, chapters found automatically, a page-thickness progress bar, highlights and notes with Markdown export, time-left estimates, and a backup file for the whole library. An ebook reader and digital bookshelf.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .rbtn:hover{background:var(--card)}
 </style>
 <header class="wrap top">
-  <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>Folio</div>
+  <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>sread</div>
   <div class="tacts"><button class="rbtn" id="bkTop" aria-label="Backup, restore and linked folder"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg></button>
   <button class="btn" id="addTop"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add books</button></div>
 </header>
@@ -227,7 +227,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #txv figure{margin:1.1em auto;text-align:center;break-inside:avoid;-webkit-column-break-inside:avoid}
 #txv figure img{max-width:100%;max-height:68vh;height:auto;object-fit:contain;border-radius:2px}
 #rd.epub #modeSeg,#rd.epub #layH{display:none}
-/* house styling: Folio's own quiet ornaments (old-print frames, rules and fleurons), drawn here and never taken from the book */
+/* house styling: sread's own quiet ornaments (old-print frames, rules and fleurons), drawn here and never taken from the book */
 #rd{--orn:color-mix(in srgb,var(--pi) 32%,var(--pg));--orn2:color-mix(in srgb,var(--pi) 20%,var(--pg));--fl:url("data:image/svg+xml,%3Csvg viewBox=%270 0 120 12%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cpath d=%27M4 6L45 5.4V6.6Z M116 6L75 5.4V6.6Z M60 1.2L64.8 6L60 10.8L55.2 6Z M60 3.6L62.4 6L60 8.4L57.6 6Z%27 fill-rule=%27evenodd%27/%3E%3Ccircle cx=%2749.5%27 cy=%276%27 r=%271.3%27/%3E%3Ccircle cx=%2770.5%27 cy=%276%27 r=%271.3%27/%3E%3C/svg%3E")}
 #txv .tpg{display:none}
 #rd.orn #txv .tpg{position:relative;height:100%;min-height:22em;box-sizing:border-box;break-after:column;-webkit-column-break-after:always;break-inside:avoid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;text-indent:0;padding:2.5em 1.8em;-webkit-user-select:none;user-select:none;border:1px dotted var(--orn);hyphens:manual;-webkit-hyphens:manual}
@@ -385,7 +385,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
   <div class="cm" id="cm" role="menu" aria-label="View"></div>
   <div class="scrim" id="scrim"></div>
   <div class="pop" id="pop">
-    <p class="tsrc" id="scanNote" hidden style="padding:0 0 12px;opacity:.85">This book is scanned pictures of pages, so it has no text to reflow, search or highlight. A text layer (OCR) fixes that, and Folio can make one on this device.<button class="scanb" id="scanOcr" type="button">Make text searchable</button></p>
+    <p class="tsrc" id="scanNote" hidden style="padding:0 0 12px;opacity:.85">This book is scanned pictures of pages, so it has no text to reflow, search or highlight. A text layer (OCR) fixes that, and sread can make one on this device.<button class="scanb" id="scanOcr" type="button">Make text searchable</button></p>
     <h3>Theme</h3>
     <div class="ths">
       <button class="th" data-th="paper" style="background:#fff;color:#1b1b1b;box-shadow:inset 0 0 0 1px #ddd">Aa<small>Paper</small></button>
@@ -406,7 +406,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <h3>Margins</h3>
     <div class="seg s3" id="mgSeg"><button data-v="n">Narrow</button><button data-v="m">Normal</button><button data-v="w">Wide</button></div>
     <h3>Page style</h3>
-    <div class="seg" id="ornSeg"><button data-v="1">Folio (title page, borders)</button><button data-v="0">Plain</button></div>
+    <div class="seg" id="ornSeg"><button data-v="1">sread (title page, borders)</button><button data-v="0">Plain</button></div>
     </div>
     <div id="pdfOpts">
     <h3>Zoom</h3>
@@ -486,10 +486,10 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 @media (prefers-reduced-motion:reduce){.ocln,.ocp.spin svg,.ocb.ind i{animation:none}}
 .scanb{display:block;margin-top:10px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font-weight:600}
 </style>
-<div class="modal" id="bkm" role="dialog" aria-labelledby="bkH"><div class="card bcard"><h3 id="bkH">Backup</h3><p>Your books live only in this browser. Save a backup file to keep them safe, or to move them to another copy of Folio.</p>
+<div class="modal" id="bkm" role="dialog" aria-labelledby="bkH"><div class="card bcard"><h3 id="bkH">Backup</h3><p>Your books live only in this browser. Save a backup file to keep them safe, or to move them to another copy of sread.</p>
 <div class="stack"><button class="btn" id="bkSave">Save backup</button><button class="btn ghost" id="bkLoad">Restore from a backup</button><button class="btn ghost" id="bkMd">Export all highlights</button></div>
 <p id="bkS" role="status"></p>
-<div class="fold"><h4>Linked folder</h4><p id="fdP">Pick a folder once, such as Documents › Folio, and any PDF you save there joins your shelf. Folio can only read that folder.</p><div class="stack"><button class="btn ghost" id="fdLink">Link a folder</button><button class="btn ghost" id="fdSync" hidden>Check for new books</button><button class="x" id="fdOff" hidden>Unlink folder</button></div></div>
+<div class="fold"><h4>Linked folder</h4><p id="fdP">Pick a folder once, such as Documents › sread, and any PDF you save there joins your shelf. sread can only read that folder.</p><div class="stack"><button class="btn ghost" id="fdLink">Link a folder</button><button class="btn ghost" id="fdSync" hidden>Check for new books</button><button class="x" id="fdOff" hidden>Unlink folder</button></div></div>
 <button class="x" id="bkX">Close</button></div></div>
 <div class="modal" id="ocm" role="dialog" aria-labelledby="ocH"><div class="card bcard"><h3 id="ocH">Make this book searchable</h3><p id="ocP"></p>
 <div class="ocv" id="ocV" hidden><div class="ocpg still" id="ocPg" aria-hidden="true"><span class="sk"></span><canvas id="ocC" width="264" height="396"></canvas><i class="ocln"></i></div><div class="ocb" id="ocB"><i id="ocBar"></i></div><div class="ocn" id="ocN" role="status"></div></div>
@@ -547,7 +547,7 @@ const saveP=()=>{try{localStorage.setItem('folio:prefs',JSON.stringify(P))}catch
 const mb=n=>n<1e6?`${Math.max(1,Math.round(n/1e3))} KB`:`${(n/1e6).toFixed(n<1e7?1:0)} MB`;
 const MAX_BYTES=250*1024*1024,MAX_PAGES=10000;
 const OPTS={isEvalSupported:false,enableXfa:false,disableFontFace:true,useSystemFonts:false,maxImageSize:16777216,stopAtErrors:false,verbosity:0};
-/* Only what matters if the file is ever opened in another viewer (Acrobat, Preview): Folio itself never runs any of it. */
+/* Only what matters if the file is ever opened in another viewer (Acrobat, Preview): sread itself never runs any of it. */
 const RISK=[
   ['js','scripts (JavaScript)',/\/(?:JavaScript|JS)(?![A-Za-z0-9])/,/\/JavaScript(?![A-Za-z0-9])/],
   ['launch','a command to launch another program',/\/Launch(?![A-Za-z0-9])/],
@@ -558,7 +558,7 @@ const MAGIC=[[[0x4d,0x5a],'a Windows program'],[[0x7f,0x45,0x4c,0x46],'a program
 async function rawScan(buf){
   const u=new Uint8Array(buf),out={fatal:'',flags:new Set(),odd:[]};
   if(u.length<32){out.fatal='The file is empty or far too small to be a PDF.';return out}
-  if(u.length>MAX_BYTES){out.fatal=`The file is ${mb(u.length)}, bigger than the ${mb(MAX_BYTES)} Folio accepts.`;return out}
+  if(u.length>MAX_BYTES){out.fatal=`The file is ${mb(u.length)}, bigger than the ${mb(MAX_BYTES)} sread accepts.`;return out}
   for(const[m,what]of MAGIC)if(m.every((b,i)=>u[i]===b)){out.fatal=`This isn’t a PDF. It’s ${what} with a .pdf name.`;return out}
   const head=new TextDecoder('latin1').decode(u.subarray(0,1024)),hi=head.indexOf('%PDF-');
   if(hi<0){out.fatal='This isn’t a PDF: it has no PDF signature at the start.';return out}
@@ -604,7 +604,7 @@ async function scanBody(u,out){
   }
 }
 async function pdfScan(pdf,out){
-  if(pdf.numPages>MAX_PAGES){out.fatal=`It has ${pdf.numPages} pages, more than the ${MAX_PAGES} Folio accepts.`;return}
+  if(pdf.numPages>MAX_PAGES){out.fatal=`It has ${pdf.numPages} pages, more than the ${MAX_PAGES} sread accepts.`;return}
   try{const js=await pdf.getJavaScript();if(js&&js.length)out.flags.add('js')}catch(e){}
   try{const a=await pdf.getAttachments();if(a&&Object.keys(a).length)out.flags.add('embed')}catch(e){}
 }
@@ -617,7 +617,7 @@ async function vet(buf,name,quiet){
   if(o.fatal)throw new Refused(o.fatal,true);
   const nm=niceName(name);
   const askRisk=async()=>{const l=flagList(o);if(!l.length)return true;if(quiet)throw new Refused('Skipped: '+l.join(', '),false);
-    return ask('Unusual PDF',`“${nm}” contains ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}.\n\nFolio never runs a PDF’s code, so it can’t act on any of this, but real books almost never have it. Only add it if you trust where it came from.`,'Add anyway',{no:'Don’t add',focusNo:true})};
+    return ask('Unusual PDF',`“${nm}” contains ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}.\n\nsread never runs a PDF’s code, so it can’t act on any of this, but real books almost never have it. Only add it if you trust where it came from.`,'Add anyway',{no:'Don’t add',focusNo:true})};
   if(flagList(o).length&&!(await askRisk()))return null;
   let pdf;try{pdf=await L.getDocument({data:new Uint8Array(buf.slice(0)),...OPTS}).promise}catch(e){throw e}
   const before=o.flags.size;await pdfScan(pdf,o);
@@ -625,7 +625,7 @@ async function vet(buf,name,quiet){
   if(o.flags.size>before&&!(await askRisk())){pdf.destroy();return null}
   return{pdf,safe:{v:flagList(o).length?'warn':'ok',notes:flagList(o),at:Date.now(),sha:await sha256(buf)}};
 }
-/* ---------- EPUB: a zip of web pages. Folio never shows that HTML. It reads the text out of it and rebuilds the book itself. ---------- */
+/* ---------- EPUB: a zip of web pages. sread never shows that HTML. It reads the text out of it and rebuilds the book itself. ---------- */
 const EP={bytes:150<<20,entries:4000,total:500<<20,doc:12<<20,img:15<<20,chars:30e6,imgs:400,docs:3000,pg:1500};
 const EPR={js:'scripts (JavaScript)',frame:'embedded frames, plug-ins or media',remote:'pictures, styles or scripts loaded from the internet',form:'forms'};
 const bad=m=>{throw new Refused(m,true)};
@@ -637,7 +637,7 @@ function zipIndex(buf){
   if(e<0)bad('This isn’t a valid EPUB: it isn’t a readable ZIP file.');
   const n=dv.getUint16(e+10,true),cs=dv.getUint32(e+12,true),co=dv.getUint32(e+16,true);
   if(n===0xffff||cs===0xffffffff||co===0xffffffff||co+cs>N)bad('This EPUB’s zip structure is damaged or unsupported.');
-  if(n>EP.entries)bad(`This EPUB has ${n} files inside it, more than the ${EP.entries} Folio accepts.`);
+  if(n>EP.entries)bad(`This EPUB has ${n} files inside it, more than the ${EP.entries} sread accepts.`);
   const dec=new TextDecoder('utf-8'),ents=new Map();let p=co,tot=0;
   for(let k=0;k<n;k++){
     if(p+46>N||dv.getUint32(p,true)!==0x02014b50)bad('This EPUB’s zip structure is damaged.');
@@ -646,8 +646,8 @@ function zipIndex(buf){
     const name=dec.decode(new Uint8Array(buf,p+46,nl)).replace(/\\/g,'/');p+=46+nl+xl+cl;
     if(ents.has(name))bad('This EPUB lists the same file twice, which is a trick used to hide content.');
     if(name.endsWith('/'))continue;
-    tot+=sz;if(tot>EP.total)bad(`This EPUB would unpack to more than ${mb(EP.total)}, so Folio won’t open it.`);
-    if(sz>1<<20&&sz>csz*300)bad('This EPUB has a file that unpacks to hundreds of times its size (a “zip bomb”). Folio won’t open it.');
+    tot+=sz;if(tot>EP.total)bad(`This EPUB would unpack to more than ${mb(EP.total)}, so sread won’t open it.`);
+    if(sz>1<<20&&sz>csz*300)bad('This EPUB has a file that unpacks to hundreds of times its size (a “zip bomb”). sread won’t open it.');
     ents.set(name,{meth,crc,csz,sz,lo,enc:fl&1});
   }
   return ents;
@@ -738,7 +738,7 @@ function epubDoc(html,file,ents,ctx){
 }
 /* Read a whole EPUB into plain data: title, author, blocks of text, contents, cover, and a list of anything unusual. */
 async function epubRead(buf,name){
-  if(buf.byteLength>EP.bytes)bad(`The file is ${mb(buf.byteLength)}, bigger than the ${mb(EP.bytes)} Folio accepts for EPUB.`);
+  if(buf.byteLength>EP.bytes)bad(`The file is ${mb(buf.byteLength)}, bigger than the ${mb(EP.bytes)} sread accepts for EPUB.`);
   const u8=new Uint8Array(buf,0,4);if(!(u8[0]===0x50&&u8[1]===0x4b&&u8[2]===3&&u8[3]===4))bad('This isn’t an EPUB: it isn’t a ZIP file.');
   const ents=zipIndex(buf),ctx={blocks:[],ids:new Map(),fileStart:new Map(),flags:new Set(),imgs:0,chars:0,over:false};
   const mt=await zipGet(buf,ents,'mimetype',200);if(mt&&!/^application\/epub\+zip\s*$/.test(utf8(mt)))bad('This isn’t an EPUB (wrong type marker inside it).');
@@ -747,7 +747,7 @@ async function epubRead(buf,name){
   if(!rf)bad('This isn’t a valid EPUB: it has no book description (container.xml).');
   const opfPath=zres('x',rf),opf=opfPath&&xmlDoc(utf8(await zipGet(buf,ents,opfPath,EP.doc)||new Uint8Array(0)));
   if(!opf)bad('This isn’t a valid EPUB: its package file is missing or damaged.');
-  if(ents.has('META-INF/encryption.xml')){const en=utf8(await zipGet(buf,ents,'META-INF/encryption.xml',1<<20)||new Uint8Array(0));if(/EncryptedData/.test(en)&&!/obfuscation|IDPF/i.test(en))bad('This EPUB is copy-protected (DRM), so Folio can’t read it.')}
+  if(ents.has('META-INF/encryption.xml')){const en=utf8(await zipGet(buf,ents,'META-INF/encryption.xml',1<<20)||new Uint8Array(0));if(/EncryptedData/.test(en)&&!/obfuscation|IDPF/i.test(en))bad('This EPUB is copy-protected (DRM), so sread can’t read it.')}
   const meta=t=>flat(byTag(opf,t).find(x=>x.parentNode.localName==='metadata')?.textContent||'');
   const man=new Map();for(const it of byTag(opf,'item')){const id=it.getAttribute('id');if(id&&man.size<10000)man.set(id,{href:it.getAttribute('href')||'',type:(it.getAttribute('media-type')||'').toLowerCase(),props:it.getAttribute('properties')||''})}
   const isDoc=m=>/xhtml|html/.test(m.type)||/\.(x?html?)$/i.test(m.href);
@@ -759,7 +759,7 @@ async function epubRead(buf,name){
     epubDoc(utf8(u),f,ents,ctx);
     if(i%6===5)await new Promise(r=>setTimeout(r));
   }
-  if(!ctx.blocks.length)bad('Folio couldn’t find any text in this EPUB.');
+  if(!ctx.blocks.length)bad('sread couldn’t find any text in this EPUB.');
   /* contents: EPUB 3 nav, else EPUB 2 ncx */
   const toc=[];
   const addT=(t,href,d,base)=>{t=flat(t||'').slice(0,160);if(!t||!href||toc.length>=3000)return;const path=zres(base,href);if(!path)return;
@@ -787,7 +787,7 @@ async function epubRead(buf,name){
   const depth0=toc.filter(t=>t.d===0).length,chd=depth0>=2?0:1,starts=new Set(toc.filter(t=>t.d<=chd).map(t=>t.bi));
   let ch=0,n=1;ctx.blocks.forEach((b,i)=>{if(starts.has(i)&&ch%EP.pg>0)ch=(Math.floor(ch/EP.pg)+1)*EP.pg;b.p=Math.floor(ch/EP.pg)+1;n=b.p;ch+=b.k==='i'?900:b.t.length});
   for(const t of toc)t.p=ctx.blocks[t.bi].p;
-  const notes=[...ctx.flags].map(k=>EPR[k]);if(ctx.over)notes.push('more text than Folio will load (it was cut short)');
+  const notes=[...ctx.flags].map(k=>EPR[k]);if(ctx.over)notes.push('more text than sread will load (it was cut short)');
   return{title:meta('title'),author:meta('creator'),blocks:ctx.blocks,toc,chd,n:Math.min(n,MAX_PAGES),cover,flags:ctx.flags,notes,skipped:ctx.odd||0};
 }
 const decodeURIComponent_=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
@@ -802,7 +802,7 @@ async function vetEpub(buf,name,quiet){
   const r=await epubRead(buf,name),nm=niceName(name);
   if(r.notes.length){
     if(quiet)throw new Refused('Skipped: '+r.notes.join(', '),false);
-    const l=r.notes;if(!(await ask('Unusual EPUB',`“${nm}” contains ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}.\n\nFolio never runs an EPUB’s code and never loads anything from the internet for it, so it is left out. Real books almost never have it. Only add it if you trust where it came from.`,'Add anyway',{no:'Don’t add',focusNo:true})))return null;
+    const l=r.notes;if(!(await ask('Unusual EPUB',`“${nm}” contains ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}.\n\nsread never runs an EPUB’s code and never loads anything from the internet for it, so it is left out. Real books almost never have it. Only add it if you trust where it came from.`,'Add anyway',{no:'Don’t add',focusNo:true})))return null;
   }
   return{r,safe:{v:r.notes.length?'warn':'ok',notes:r.notes,at:Date.now(),sha:await sha256(buf)}};
 }
@@ -864,7 +864,7 @@ const fmtH=s=>s<3600?`${Math.round(s/60)} min`:`${(s/3600).toFixed(1)} hr`;
 function renderLib(){
   const hero=$('#hero');
   if(!books.length){
-    hero.innerHTML=`<div class="hi">${greet()}</div><h1>Your library</h1><p class="lead">Add PDF and EPUB books, papers and reports. Folio keeps them on this device, remembers your page and picks up where you left off.</p><button class="btn" data-add><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add your first book</button> <button class="btn ghost" data-restore>Restore a backup</button>`;
+    hero.innerHTML=`<div class="hi">${greet()}</div><h1>Your library</h1><p class="lead">Add PDF and EPUB books, papers and reports. sread keeps them on this device, remembers your page and picks up where you left off.</p><button class="btn" data-add><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add your first book</button> <button class="btn ghost" data-restore>Restore a backup</button>`;
   }else{
     const cur=books.filter(b=>b.opened&&!done(b)).sort((a,b)=>b.opened-a.opened)[0];
     const h=cur||[...books].sort((a,b)=>b.added-a.added)[0];const p=pct(h)||0;
@@ -894,7 +894,7 @@ const isEpub=f=>/\.epub$/i.test(f.name)||f.type==='application/epub+zip';
 async function addOne(f,quiet){
   const id='b'+hash(f.name+f.size);
   if(books.some(b=>b.id===id)){if(!quiet)toast(`“${niceName(f.name)}” is already on your shelf`);return 0}
-  if(f.size>MAX_BYTES)throw new Refused(`The file is ${mb(f.size)}, bigger than the ${mb(MAX_BYTES)} Folio accepts.`,true);
+  if(f.size>MAX_BYTES)throw new Refused(`The file is ${mb(f.size)}, bigger than the ${mb(MAX_BYTES)} sread accepts.`,true);
   const buf=await f.arrayBuffer();
   if(isEpub(f)){const v=await vetEpub(buf,f.name,quiet);if(!v)return 0;
     const b=await epubRecord(f,buf,id,v.r,v.safe);await S.putFile(id,buf);await S.putFile(id+':txt3',v.r.blocks);await S.put(b);books.push(b);return v.safe.v==='ok'?1:2}
@@ -908,7 +908,7 @@ async function addOne(f,quiet){
 }
 async function addFiles(list){
   const fs=[...list].filter(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)||isEpub(f));
-  if(!fs.length){toast('Folio reads PDF and EPUB files');return}
+  if(!fs.length){toast('sread reads PDF and EPUB files');return}
   if(!L&&fs.some(f=>!isEpub(f))){toast('The PDF engine didn’t load. Check your connection and reload.');return}
   let ok=0,warn=0;
   for(let i=0;i<fs.length;i++){const f=fs[i];toast(`Checking ${fs.length>1?`${i+1} of ${fs.length}: `:''}${niceName(f.name)}…`,true);
@@ -1138,8 +1138,8 @@ async function buildText(){
   txLayout(R.page,null);
   document.fonts?.ready.then(()=>{if(M()==='text'&&R.tpos)relayout()});
 }
-/* house title page: Folio's own frame and ornaments around the book's title and author (plain text only) */
-function titlePage(){const b=R.book||{},p=R.blocks?.[0]?.p||1;return `<div class="tpg" data-p="${p}" role="presentation"><i></i><i></i><i></i><i></i><span class="fl"></span><div class="tpt">${esc(b.title||'')}</div><div class="tpr"></div><div class="tpa">${esc(b.author||'')}</div><span class="fl" style="transform:scaleY(-1)"></span><div class="tpi">Folio</div></div>`}
+/* house title page: sread's own frame and ornaments around the book's title and author (plain text only) */
+function titlePage(){const b=R.book||{},p=R.blocks?.[0]?.p||1;return `<div class="tpg" data-p="${p}" role="presentation"><i></i><i></i><i></i><i></i><span class="fl"></span><div class="tpt">${esc(b.title||'')}</div><div class="tpr"></div><div class="tpa">${esc(b.author||'')}</div><span class="fl" style="transform:scaleY(-1)"></span><div class="tpi">sread</div></div>`}
 /* the book's own blocks, without the title page */
 function TB(){const k=[...$('#txv').children];return k[0]?.classList.contains('tpg')?k.slice(1):k}
 async function epubImages(v,id){
@@ -1428,8 +1428,8 @@ function mdBook(b,lv='#'){
   for(const h of hs){s+='> '+h.t+'\n\n';if(h.n)s+=h.n.split(/\n+/).join('\n\n')+'\n\n';s+=`— page ${h.p}\n\n`}
   return s;
 }
-function mdAll(){const d=new Date();return`# Highlights from Folio\n\nExported ${d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}\n\n`+books.filter(b=>b.hl?.length).sort((a,b)=>a.title.localeCompare(b.title)).map(b=>mdBook(b,'##')).join('---\n\n')}
-const fname=t=>t.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim().slice(0,80)||'Folio';
+function mdAll(){const d=new Date();return`# Highlights from sread\n\nExported ${d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}\n\n`+books.filter(b=>b.hl?.length).sort((a,b)=>a.title.localeCompare(b.title)).map(b=>mdBook(b,'##')).join('---\n\n')}
+const fname=t=>t.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim().slice(0,80)||'sread';
 async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied');return true}catch(e){toast('Couldn’t copy here');return false}}
 
 
@@ -1518,9 +1518,9 @@ function dlCap(){if(!window.claude?.use)return Promise.resolve(null);if(!DLp)DLp
 async function saveOut(data,name,type){
   if(window.claude?.use){
     const d=await dlCap();
-    if(!d){toast('Saving files isn’t available in this view. Open Folio in Safari or on a computer.');return false}
+    if(!d){toast('Saving files isn’t available in this view. Open sread in Safari or on a computer.');return false}
     try{await d.save({filename:name,data});return true}
-    catch(e){if(e?.code==='declined')return false;if(e?.code==='rate_limited'){toast('One moment, then try again');return false}toast(e?.code==='host_unavailable'?'This app can’t save files. Open Folio in a browser to save it.':'Couldn’t save the file');return false}
+    catch(e){if(e?.code==='declined')return false;if(e?.code==='rate_limited'){toast('One moment, then try again');return false}toast(e?.code==='host_unavailable'?'This app can’t save files. Open sread in a browser to save it.':'Couldn’t save the file');return false}
   }
   const blob=data instanceof Blob?data:new Blob([data],{type});
   try{const f=new File([blob],name,{type});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return true}}catch(e){if(e?.name==='AbortError')return false}
@@ -1534,9 +1534,9 @@ let fdH=null,fdBusy=false;
 async function fdLoad(){try{fdH=(await S.file('folder:handle'))||null}catch(e){fdH=null}fdUI()}
 function fdUI(){
   const ok=fsOK();$('#fdLink').hidden=!ok||!!fdH;$('#fdSync').hidden=!fdH;$('#fdOff').hidden=!fdH;
-  $('#fdP').textContent=!ok?(window.top!==window?'Linking a folder works when Folio is opened from its own web address in Chrome or Edge on a computer. It isn’t available inside Claude, in Safari or on iPhone. Add PDFs and backups still work everywhere.':'Linking a folder needs Chrome or Edge on a computer. Safari and iPhone don’t allow it, but Add PDFs and backups still work.')
-    :fdH?`Linked to “${fdH.name}”. New PDFs saved there are added when you open Folio or come back to it. Folio can only read this folder.`
-    :'Pick a folder once, such as Documents › Folio, and any PDF you save there joins your shelf. Folio can only read that folder, and nothing is uploaded.';
+  $('#fdP').textContent=!ok?(window.top!==window?'Linking a folder works when sread is opened from its own web address in Chrome or Edge on a computer. It isn’t available inside Claude, in Safari or on iPhone. Add PDFs and backups still work everywhere.':'Linking a folder needs Chrome or Edge on a computer. Safari and iPhone don’t allow it, but Add PDFs and backups still work.')
+    :fdH?`Linked to “${fdH.name}”. New PDFs saved there are added when you open sread or come back to it. sread can only read this folder.`
+    :'Pick a folder once, such as Documents › sread, and any PDF you save there joins your shelf. sread can only read that folder, and nothing is uploaded.';
 }
 async function fdFiles(dir,depth=0,out=[]){for await(const h of dir.values()){if(h.kind==='file'&&/\.(pdf|epub)$/i.test(h.name))out.push(h);else if(h.kind==='directory'&&depth<2)await fdFiles(h,depth+1,out)}return out}
 async function fdSync(ask){
@@ -1558,7 +1558,7 @@ async function fdSync(ask){
   fdBusy=false;
 }
 $('#fdLink').onclick=async()=>{
-  try{fdH=await window.showDirectoryPicker({id:'folio',mode:'read'})}catch(e){if(e?.name!=='AbortError')toast('This browser wouldn’t let Folio open a folder');return}
+  try{fdH=await window.showDirectoryPicker({id:'folio',mode:'read'})}catch(e){if(e?.name!=='AbortError')toast('This browser wouldn’t let sread open a folder');return}
   try{await S.putFile('folder:handle',fdH)}catch(e){}
   fdUI();fdSync(true);
 };
@@ -1647,7 +1647,7 @@ async function bkBuild(){
     const man={app:'Folio',kind:'backup',v:1,created:new Date().toISOString(),prefs:P,books:list};
     ents.unshift({name:'folio.json',data:new TextEncoder().encode(JSON.stringify(man))});
     bkS('Checking the files…');
-    bkBlob=await makeZip(ents);bkName=`Folio backup ${today()}.zip`;
+    bkBlob=await makeZip(ents);bkName=`sread backup ${today()}.zip`;
     bkS(`Backup ready: ${books.length} book${books.length>1?'s':''}, ${mb(bkBlob.size)}.${miss?` ${miss} had no saved file.`:''} Tap Save file and keep it somewhere safe, like Files or iCloud Drive.`);
     btn.textContent='Save file';
   }catch(e){bkS('Couldn’t make the backup. '+(e?.name==='NotReadableError'?'':'Try again.'))}
@@ -1660,7 +1660,7 @@ async function bkSaveClick(){
 async function restore(f){
   let z,man;
   try{z=await readZip(f);const j=await z.get('folio.json',8<<20);if(!j)throw 0;man=JSON.parse(new TextDecoder().decode(j));if(!man||man.app!=='Folio'||!Array.isArray(man.books)||man.books.length>1000)throw 0}
-  catch(e){bkS('That file isn’t a valid Folio backup. Pick the .zip that Folio saved. Nothing was changed.');return}
+  catch(e){bkS('That file isn’t a valid sread backup. Pick the .zip that sread saved. Nothing was changed.');return}
   const recs=man.books.map(cleanBook).filter(Boolean),n=recs.length;
   if(!n){bkS('That backup has no books in it.');return}
   const news=recs.filter(b=>!books.some(x=>x.id===b.id)).length;
@@ -1707,7 +1707,7 @@ $('#bkm').addEventListener('click',e=>{if(e.target.id==='bkm')bkClose()});
 $('#bkSave').onclick=bkSaveClick;
 $('#bkLoad').onclick=()=>$('#bkf').click();
 $('#bkf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restore(f)};
-$('#bkMd').onclick=()=>saveOut(mdAll(),`Folio highlights ${today()}.md`,'text/markdown').then(ok=>ok&&bkS('Highlights saved as Markdown.'));
+$('#bkMd').onclick=()=>saveOut(mdAll(),`sread highlights ${today()}.md`,'text/markdown').then(ok=>ok&&bkS('Highlights saved as Markdown.'));
 
 /* ---------- events ---------- */
 const pick=()=>$('#file').click();
@@ -1729,7 +1729,7 @@ $('#q').oninput=e=>{Q.q=e.target.value;renderLib()};
 $('#sort').onchange=e=>{Q.s=e.target.value;renderLib()};
 $('#editB').onclick=()=>{edit=!edit;renderLib()};
 
-/* ---------- notebook: one plain page of the reader's own writing per book (never edited or suggested by Folio) ---------- */
+/* ---------- notebook: one plain page of the reader's own writing per book (never edited or suggested by sread) ---------- */
 const nbEl=$('#nb'),nbx=$('#nbx');let nbT=null,nbBook=null,nbDirty=false;
 const nbOn=()=>nbEl.classList.contains('on');
 async function nbSave(){clearTimeout(nbT);if(!nbBook||!nbDirty)return;nbDirty=false;try{await S.putFile(nbBook.id+':nb',nbx.value)}catch(e){nbDirty=true;$('#nbs').textContent=e?.name==='QuotaExceededError'?'Storage full':'Not saved';return}$('#nbs').textContent='Saved'}
@@ -1986,7 +1986,7 @@ async function ocPackLoad(){
   if(OC.pk)return OC.pk;
   let p=null;try{p=await S.file('ocr:pack')}catch(e){}
   if(p&&p.v===1&&p.esm&&p.wk&&p.core&&p.lang)return OC.pk=p;
-  if(!crypto?.subtle)throw new Error('This browser can’t check downloads securely, so Folio won’t fetch the reading software.');
+  if(!crypto?.subtle)throw new Error('This browser can’t check downloads securely, so sread won’t fetch the reading software.');
   const simd=simdOk(),list=[['esm',OCX.A.esm],['wk',OCX.A.wk],['core',simd?OCX.A.c1:OCX.A.c0],['lang',OCX.A.ln]];
   OC.all=list.reduce((s,[,x])=>s+x.n,0);OC.got=0;ocSet('dl');
   const o={v:1,simd};
@@ -2000,7 +2000,7 @@ async function ocEngine(p,n){
   const T=(await import(url(p.esm))).default;
   let wk=new TextDecoder().decode(p.wk);
   const fix='return"string"==typeof t?t:t.data}',to='return"string"==typeof t?t:t.code}';
-  if(wk.split(fix).length!==2)throw new Error('The reading software didn’t match what Folio expects.');
+  if(wk.split(fix).length!==2)throw new Error('The reading software didn’t match what sread expects.');
   wk=wk.replace(fix,to);
   const core=url(p.core);
   const shim=`(()=>{const o=self.importScripts;self.importScripts=function(...a){return o.apply(self,a.map(u=>/^folio-core:/.test(u)?${JSON.stringify(core)}:u))}})();\n`;
@@ -2084,7 +2084,7 @@ async function ocRun(id){
   }catch(e){
     const q=e?.name==='QuotaExceededError';
     OC.err=q?'This device ran out of storage space.':String(e?.message||OC.werr||e||'Something went wrong.').replace(/^Failed to fetch$/i,'Couldn’t reach the download server.').slice(0,200);
-    if(!q&&(OC.stage==='engine'||OC.pk===null||/fetch|network|Failed|download|software/i.test(OC.err)))OC.err+='\n\nSome sandboxed pages, such as the preview inside Claude, block downloads or background workers. The home-screen copy of Folio doesn’t.';OC.stage='';
+    if(!q&&(OC.stage==='engine'||OC.pk===null||/fetch|network|Failed|download|software/i.test(OC.err)))OC.err+='\n\nSome sandboxed pages, such as the preview inside Claude, block downloads or background workers. The home-screen copy of sread doesn’t.';OC.stage='';
     await ocStop();try{if(OC.id)await ocSaveQuiet()}catch(x){}
     ocSet('err');
   }
@@ -2125,12 +2125,12 @@ function ocRender(){
   go.hidden=false;pz.hidden=true;V.hidden=true;B.classList.remove('ind');pg.classList.add('still');x.textContent='Close';
   const title=ob?clip(ob.title,48):'';
   if(st==='idle'&&shown?.ocr?.st==='paused'){
-    H.textContent='Pick up reading the text';P_.textContent=`“${clip(shown.title,48)}”: ${shown.ocr.n} of ${shown.ocr.t} pages are already read and kept with the book. Folio will read the rest. Keep Folio open while it works.`;
+    H.textContent='Pick up reading the text';P_.textContent=`“${clip(shown.title,48)}”: ${shown.ocr.n} of ${shown.ocr.t} pages are already read and kept with the book. sread will read the rest. Keep sread open while it works.`;
     go.textContent='Resume';go.onclick=()=>ocRun(shown.id);
   }else if(st==='idle'){
     const nn=shown?.n||0;
     H.textContent='Make this book searchable';
-    P_.textContent=`This book is pictures of pages, so it can’t be searched, reflowed or highlighted. Folio can read the words on your ${matchMedia('(pointer:coarse)').matches?'phone':'device'} and keep them with the book. The PDF itself is never changed, and nothing leaves your device.\n\nThe first time, Folio downloads about 7 MB of reading software, then it works offline. ${nn?`Reading this book takes ${ocMin(nn*ocSpp()/60)} on a device like this one, `:'It takes a few seconds a page, '}in the background. Keep Folio open while it works.`;
+    P_.textContent=`This book is pictures of pages, so it can’t be searched, reflowed or highlighted. sread can read the words on your ${matchMedia('(pointer:coarse)').matches?'phone':'device'} and keep them with the book. The PDF itself is never changed, and nothing leaves your device.\n\nThe first time, sread downloads about 7 MB of reading software, then it works offline. ${nn?`Reading this book takes ${ocMin(nn*ocSpp()/60)} on a device like this one, `:'It takes a few seconds a page, '}in the background. Keep sread open while it works.`;
     go.textContent=OC.has?'Start':'Download and start';go.onclick=()=>{ocRun(shown.id)};
   }else if(st==='dl'){
     H.textContent='Getting ready';P_.textContent='Downloading the reading software. This only happens once.';V.hidden=false;pg.hidden=true;
@@ -2138,7 +2138,7 @@ function ocRender(){
   }else if(st==='prep'){
     H.textContent='Getting ready';P_.textContent=`Checking “${title}” for pages without text…`;V.hidden=false;pg.hidden=true;B.classList.add('ind');N.textContent='';go.hidden=true;
   }else if(st==='run'){
-    H.textContent=OC.stop?'Pausing…':'Reading the text';P_.textContent=`“${title}”. It keeps going if you close this or go back to your shelf. Keep Folio open while it works.`;
+    H.textContent=OC.stop?'Pausing…':'Reading the text';P_.textContent=`“${title}”. It keeps going if you close this or go back to your shelf. Keep sread open while it works.`;
     V.hidden=false;pg.hidden=false;pg.classList.toggle('still',!!OC.stop);$('#ocBar').style.width=(pc*100)+'%';
     N.textContent=`${done} of ${tot} pages read${OC.ts.length>2&&!OC.stop?` · ${ocMin((tot-done)*spp/60)} left`:''}`;
     go.hidden=true;pz.hidden=OC.stop;pz.onclick=ocPause;x.textContent='Hide';
