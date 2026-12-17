@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -306,7 +306,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
   <div class="cm" id="cm" role="menu" aria-label="View"></div>
   <div class="scrim" id="scrim"></div>
   <div class="pop" id="pop">
-    <p class="tsrc" id="scanNote" hidden style="padding:0 0 12px;opacity:.85">This book is scanned pictures of pages, so it has no text to reflow, search or highlight. A copy with a text layer (OCR) fixes that.</p>
+    <p class="tsrc" id="scanNote" hidden style="padding:0 0 12px;opacity:.85">This book is scanned pictures of pages, so it has no text to reflow, search or highlight. A text layer (OCR) fixes that, and Folio can make one on this device.<button class="scanb" id="scanOcr" type="button">Make text searchable</button></p>
     <h3>Theme</h3>
     <div class="ths">
       <button class="th" data-th="paper" style="background:#fff;color:#1b1b1b;box-shadow:inset 0 0 0 1px #ddd">Aa<small>Paper</small></button>
@@ -383,12 +383,34 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 .fold p{margin:0 0 12px;font-size:14px}
 .bcard{max-height:calc(100dvh - 40px);overflow:auto}
 .bcard .x{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);min-height:44px;padding:0 16px;font-weight:500}
+
+.ocp{position:fixed;left:50%;bottom:calc(18px + var(--sbt));transform:translateX(-50%);z-index:45;display:none;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Inter Tight",system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.18);white-space:nowrap;max-width:calc(100vw - 24px)}
+.ocp.on{display:flex}.ocp.rdr{bottom:calc(104px + var(--sbt))}
+.ocp svg{width:22px;height:22px;flex:none;transform:rotate(-90deg)}.ocp circle{fill:none;stroke-width:3}.ocp .tr{stroke:var(--line)}.ocp .pr{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:56.55;stroke-dashoffset:56.55;transition:stroke-dashoffset .5s}
+.ocp.spin svg{animation:ocr 1.4s linear infinite}@keyframes ocr{to{transform:rotate(270deg)}}
+.ocv{margin:0 0 18px}.ocv[hidden]{display:none}
+.ocpg{position:relative;width:132px;aspect-ratio:2/3;margin:2px auto 16px;background:#fff;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 10px 28px rgba(0,0,0,.22);overflow:hidden}
+.ocpg canvas{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.ocpg canvas.on{opacity:1}
+.ocpg.has .sk{display:none}.ocpg .sk{position:absolute;inset:12% 10%;background:repeating-linear-gradient(#e9e9ec 0 3px,transparent 3px 11px);border-radius:2px}
+.ocln{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(rgba(229,72,47,0),rgba(229,72,47,.3));border-bottom:2px solid var(--acc);animation:ocs 2.6s ease-in-out infinite alternate;will-change:transform}
+@keyframes ocs{from{transform:translateY(-100%)}to{transform:translateY(455%)}}
+.ocpg.still .ocln{animation:none;opacity:0}
+.ocb{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.ocb i{display:block;height:100%;width:0;border-radius:99px;background:var(--acc);transition:width .5s}
+.ocb.ind i{width:35%;animation:oci 1.3s ease-in-out infinite alternate}@keyframes oci{from{transform:translateX(-10%)}to{transform:translateX(185%)}}
+.ocn{margin-top:10px;font-size:14px;color:var(--mute);text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.ocln,.ocp.spin svg,.ocb.ind i{animation:none}}
+.scanb{display:block;margin-top:10px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font-weight:600}
 </style>
 <div class="modal" id="bkm" role="dialog" aria-labelledby="bkH"><div class="card bcard"><h3 id="bkH">Backup</h3><p>Your books live only in this browser. Save a backup file to keep them safe, or to move them to another copy of Folio.</p>
 <div class="stack"><button class="btn" id="bkSave">Save backup</button><button class="btn ghost" id="bkLoad">Restore from a backup</button><button class="btn ghost" id="bkMd">Export all highlights</button></div>
 <p id="bkS" role="status"></p>
 <div class="fold"><h4>Linked folder</h4><p id="fdP">Pick a folder once, such as Documents › Folio, and any PDF you save there joins your shelf. Folio can only read that folder.</p><div class="stack"><button class="btn ghost" id="fdLink">Link a folder</button><button class="btn ghost" id="fdSync" hidden>Check for new books</button><button class="x" id="fdOff" hidden>Unlink folder</button></div></div>
 <button class="x" id="bkX">Close</button></div></div>
+<div class="modal" id="ocm" role="dialog" aria-labelledby="ocH"><div class="card bcard"><h3 id="ocH">Make this book searchable</h3><p id="ocP"></p>
+<div class="ocv" id="ocV" hidden><div class="ocpg still" id="ocPg" aria-hidden="true"><span class="sk"></span><canvas id="ocC" width="264" height="396"></canvas><i class="ocln"></i></div><div class="ocb" id="ocB"><i id="ocBar"></i></div><div class="ocn" id="ocN" role="status"></div></div>
+<div class="stack"><button class="btn" id="ocGo">Start</button><button class="btn ghost" id="ocPz" hidden>Pause</button></div>
+<button class="x" id="ocX">Close</button></div></div>
+<button class="ocp" id="ocPill" aria-label="Text reading status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="9"/><circle class="pr" id="ocRing" cx="12" cy="12" r="9"/></svg><span id="ocT"></span></button>
 <input type="file" id="bkf" hidden>
 <div class="toast" id="toast" role="status"></div>
 <div class="drop" id="drop">Drop PDFs or EPUBs to add them</div>
@@ -422,7 +444,7 @@ const S={
   put:async b=>{if(!db){mem.books.set(b.id,b);return}try{await op('books','readwrite',s=>s.put(b))}catch(e){}},
   file:async id=>db?op('files','readonly',s=>s.get(id)):mem.files.get(id),
   putFile:async(id,buf)=>{if(!db){mem.files.set(id,buf);return}await op('files','readwrite',s=>s.put(buf,id))},
-  del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
+  del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3',':ocr'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
   delFile:async id=>{mem.files.delete(id);if(db)await op('files','readwrite',s=>s.delete(id)).catch(()=>{})}
 };
 let P={th:'paper',mode:'text',fit:'page',trim:true,fs:20,ff:'serif',lh:1.6,mg:'m',tf:'scroll',hc:'y',pz:1};
@@ -816,7 +838,7 @@ const rd=$('#rd');
 let saveT;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(()=>R.book&&S.put(R.book),600)};
 let hideT;
 let hov=false,hovT;
-function chrome(on,auto){R.chrome=on;hov=false;clearTimeout(hovT);rd.classList.toggle('chrome',on);clearTimeout(hideT);if(on&&auto)hideT=setTimeout(()=>{if(!busy())chrome(false)},2600)}
+function chrome(on,auto){R.chrome=on;ocUI();hov=false;clearTimeout(hovT);rd.classList.toggle('chrome',on);clearTimeout(hideT);if(on&&auto)hideT=setTimeout(()=>{if(!busy())chrome(false)},2600)}
 const busy=()=>['#sheet','#pop','#hle'].some(x=>$(x).classList.contains('on'));
 
 async function openBook(id,page){
@@ -829,13 +851,13 @@ async function openBook(id,page){
   b.opened=Date.now();b.marks=b.marks||[];b.hl=b.hl||[];S.put(b);
   $('#rtitle').textContent=b.title;$('#sl').max=R.n;
   rd.classList.add('on');document.body.style.overflow='hidden';
-  rd.classList.toggle('epub',b.fmt==='epub');applyPrefs();chrome(true,true);loadToc(b.id);
+  rd.classList.toggle('epub',b.fmt==='epub');applyPrefs();chrome(true,true);loadToc(b.id);ocUI();
 }
 function closeBook(){
   tick();if(R.book)S.put(R.book);closeSheets();$('#selBar').classList.remove('on');
   if(R.task)try{R.task.cancel()}catch(e){}
   io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';$('#txv').innerHTML='';
-  R.pdf?.destroy();R.pdf=null;R.book=null;(R.urls||[]).forEach(u=>URL.revokeObjectURL(u));R.urls=[];rd.classList.remove('epub');rd.classList.remove('on');document.body.style.overflow='';renderLib();
+  R.pdf?.destroy();R.pdf=null;R.book=null;(R.urls||[]).forEach(u=>URL.revokeObjectURL(u));R.urls=[];rd.classList.remove('epub');rd.classList.remove('on');document.body.style.overflow='';renderLib();ocUI();
 }
 function tick(np){const b=R.book;if(!b)return;const now=Date.now(),dt=Math.min((now-R.t0)/1000,120);if(np===R.page+1&&dt>2){b.secs+=dt;b.turns++}R.t0=now}
 function setPage(p){p=Math.min(Math.max(p,1),R.n);if(p===R.page)return false;tick(p);R.page=p;R.book.page=p;saveSoon();ui();return true}
@@ -917,12 +939,13 @@ function markChapters(){
   if(ch&&M()==='text'&&R.tpos)relayout();
 }
 async function extract(id){
-  const pdf=R.pdf,pages=[],v=$('#txv');
+  const pdf=R.pdf,pages=[],v=$('#txv');let ocrD=null;try{ocrD=await S.file(id+':ocr')}catch(e){}
   for(let i=1;i<=R.n;i++){
     if(R.book?.id!==id||R.pdf!==pdf)return null;
     let items=[];try{items=(await (await pdf.getPage(i)).getTextContent()).items}catch(e){}
     const lines=[];
-    for(const it of items){
+    if(ocrD?.pg?.[i]&&items.reduce((a,it)=>a+(it.str?it.str.trim().length:0),0)<25)for(const r of ocrD.pg[i])lines.push({x:r[0],xe:r[1],y:r[2],h:r[3],t:r[4]});
+    else for(const it of items){
       if(!it.str||!it.str.trim())continue;
       const t=it.transform,x=t[4],y=t[5],h=Math.hypot(t[2],t[3])||it.height||10;
       let L=null;for(let k=lines.length-1;k>=Math.max(0,lines.length-4);k--)if(Math.abs(lines[k].y-y)<h*.5){L=lines[k];break}
@@ -974,7 +997,7 @@ async function buildText(){
     v.innerHTML='<p class="prep">Preparing text…</p>';
     const bl=await getBlocks(id);if(!bl||R.book?.id!==id)return;
     const chars=bl.reduce((n,b)=>n+b.t.length,0);
-    if(R.book.fmt!=='epub'&&chars<Math.max(400,R.n*60)){R.noText=true;toast('This PDF is pictures of pages, not text, so showing the original pages');applyPrefs();return}
+    if(R.book.fmt!=='epub'&&chars<(R.book.ocr?.n?400:Math.max(400,R.n*60))){R.noText=true;toast('This PDF is pictures of pages, not text, so showing the original pages');applyPrefs();ocOffer();return}
   }
   if(M()!=='text')return;
   v.innerHTML=R.blocks.map(b=>b.k==='h'?`<h3 data-p="${b.p}">${esc(b.t)}</h3>`:b.k==='i'?`<figure data-p="${b.p}"><img data-src="${esc(b.src)}" alt="${esc(b.alt||'')}"></figure>`:`<p data-p="${b.p}"${b.l?' class="vs"':''}>${esc(b.t)}</p>`).join('');
@@ -1461,6 +1484,7 @@ function cleanBook(b){
     page:num(b.page,1,n,1),added:num(b.added,0,4e12,Date.now()),opened:num(b.opened,0,4e12,0),secs:num(b.secs,0,1e9,0),turns:num(b.turns,0,1e7,0),
     marks:[...new Set((Array.isArray(b.marks)?b.marks:[]).slice(0,5000).map(x=>num(x,0,n,0)).filter(x=>x>=1))],hl:[],ch:[],chSrc:['pdf','text','epub'].includes(b.chSrc)?b.chSrc:''};
   if(!r.title)r.title=niceName(r.name)||'Untitled';
+  if(b.ocr&&typeof b.ocr==='object')r.ocr={n:num(b.ocr.n,0,n,0),t:num(b.ocr.t,0,n,0),st:b.ocr.st==='done'?'done':'paused'};
   for(const h of(Array.isArray(b.hl)?b.hl:[]).slice(0,5000)){
     if(!h||typeof h.id!=='string'||!/^h[a-z0-9]{3,24}$/.test(h.id)||!['y','g','b','p'].includes(h.c))continue;
     const t=str(h.t,5000);if(!t)continue;
@@ -1480,7 +1504,8 @@ async function bkBuild(){
     const ents=[],list=[];let miss=0;
     for(let i=0;i<books.length;i++){const b=books[i];bkS(`Packing ${i+1} of ${books.length}: ${clip(b.title,40)}`);
       let buf=null;try{buf=await S.file(b.id)}catch(e){}
-      const ext=b.fmt==='epub'?'epub':'pdf';if(buf){ents.push({name:`books/${b.id}.${ext}`,data:new Uint8Array(buf)});list.push({...b,file:`books/${b.id}.${ext}`})}else{miss++;list.push({...b,file:null})}}
+      const ext=b.fmt==='epub'?'epub':'pdf';if(buf){ents.push({name:`books/${b.id}.${ext}`,data:new Uint8Array(buf)});list.push({...b,file:`books/${b.id}.${ext}`});
+        if(b.ocr?.n){let od=null;try{od=await S.file(b.id+':ocr')}catch(e){}if(od?.pg)ents.push({name:`ocr/${b.id}.json`,data:new TextEncoder().encode(JSON.stringify(od))})}}else{miss++;list.push({...b,file:null})}}
     const man={app:'Folio',kind:'backup',v:1,created:new Date().toISOString(),prefs:P,books:list};
     ents.unshift({name:'folio.json',data:new TextEncoder().encode(JSON.stringify(man))});
     bkS('Checking the files…');
@@ -1517,10 +1542,14 @@ async function restore(f){
           if(!b.cover&&rr.cover)b.cover=await epubThumb(rr.cover);await S.putFile(b.id,buf);await S.putFile(b.id+':txt3',rr.blocks)}
         else{v.pdf.destroy();b.n=Math.min(b.n,MAX_PAGES);b.safe=v.safe;await S.putFile(b.id,buf)}
       }
+      let ocrTook=false;
+      if(z.has(`ocr/${b.id}.json`)){try{const o=cleanOcr(JSON.parse(new TextDecoder().decode(await z.get(`ocr/${b.id}.json`,24<<20))),b.n);
+        if(o){let c0=null;try{c0=await S.file(b.id+':ocr')}catch(e){}const k=Object.keys(o.pg).length;if(k&&(!c0?.pg||Object.keys(c0.pg).length<k)){await S.putFile(b.id+':ocr',o);await S.delFile(b.id+':txt3');b.ocr={n:k,t:Math.max(b.ocr?.t||0,k),st:b.ocr?.st==='done'?'done':'paused'};ocrTook=true}}}catch(e){}}
       const rec=b;
       if(cur){
         const keep=(cur.opened||0)>=(rec.opened||0)?cur:rec;
         const out={...rec,...cur,page:keep.page,opened:Math.max(cur.opened||0,rec.opened||0),secs:Math.max(cur.secs||0,rec.secs||0),turns:Math.max(cur.turns||0,rec.turns||0),marks:[...new Set([...(cur.marks||[]),...rec.marks])]};
+        if(ocrTook)out.ocr=rec.ocr;
         const hm=new Map(rec.hl.map(h=>[h.id,h]));(cur.hl||[]).forEach(h=>hm.set(h.id,h));out.hl=[...hm.values()];
         await S.put(out);books[books.indexOf(cur)]=out;merged++;
       }else{await S.put(rec);books.push(rec);added++}
@@ -1611,6 +1640,240 @@ addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();dc=0;$('#drop').classList.remove('on');if(e.dataTransfer?.files?.length)addFiles(e.dataTransfer.files)});
 
 addEventListener('claude:export',e=>e.detail.setRows('#grid',books.map(b=>({Title:b.title,Author:b.author,Pages:String(b.n),Progress:pct(b)==null?'Unread':pct(b)+'%'}))));
+
+/* ---------- on-device OCR: Tesseract.js, downloaded once from jsDelivr (pinned + SHA-384 checked), then offline ---------- */
+const OCX={B:'https://cdn.jsdelivr.net/npm/',A:{
+  esm:{u:'tesseract.js@7.0.0/dist/tesseract.esm.min.js',n:63220,h:'sha384-fDdNU3AFf+hEiUiSjD96lSEFawtCYOWQFSrFyHZOkX2jhwuUQKiSOAgWNfuKg4B6'},
+  wk:{u:'tesseract.js@7.0.0/dist/worker.min.js',n:111307,h:'sha384-iUyp1FxLBc4DYaSwxT1/G6elMdSh3vvQffNSmMiySoXDpk2XfS9ZcM4RjPSiqiw3'},
+  c1:{u:'tesseract.js-core@7.0.0/tesseract-core-simd-lstm.wasm.js',n:3899472,h:'sha384-1PHRxr8cs/w6IDh6HZYHEHS+Li9cfjahWYKnioD1xvjs7wZD20qpwhD2+ZvhDmHU'},
+  c0:{u:'tesseract.js-core@7.0.0/tesseract-core-lstm.wasm.js',n:3896484,h:'sha384-ljppwjVnA7rpAU/v9enQiR6pXDStaEAYw9I+7ddiEynJcmDNnjHCmcvizBeO3cSA'},
+  ln:{u:'@tesseract.js-data/eng@1.0.0/4.0.0_best_int/eng.traineddata.gz',n:2952873,h:'sha384-JI+fraGAoc5GBGIliuqzHRnP1nJyrukg5ggNSBv/TO+YOVj+6Te6XXQOx7ia10xq'}}};
+const OC={st:'idle',id:null,done:0,total:0,got:0,all:0,err:'',stop:false,ts:[],ws:[],urls:[],pdf:null,th:null,lock:null,has:null,pk:null};
+const simdOk=()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))}catch(e){return false}};
+const ocLive=()=>['dl','prep','run'].includes(OC.st);
+const ocSpp=()=>{const v=+localStorage.getItem('folio:ocrspp');return v>0.3&&v<60?v:3};
+function ocSet(st,x){OC.st=st;if(x)Object.assign(OC,x);ocUI();ocRender()}
+async function ocFetch(a,on){
+  const r=await fetch(OCX.B+a.u,{credentials:'omit',referrerPolicy:'no-referrer',cache:'force-cache'});if(!r.ok)throw new Error('The download failed ('+r.status+').');
+  const parts=[];let got=0;
+  if(r.body?.getReader){const rd=r.body.getReader();for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;if(got>a.n)throw new Error('The download was the wrong size.');parts.push(value);on(value.length)}}
+  else{const u=new Uint8Array(await r.arrayBuffer());got=u.length;parts.push(u);on(got)}
+  if(got!==a.n)throw new Error('The download was the wrong size.');
+  const u=new Uint8Array(got);let o=0;for(const p of parts){u.set(p,o);o+=p.length}
+  const d=new Uint8Array(await crypto.subtle.digest('SHA-384',u));
+  if('sha384-'+btoa(String.fromCharCode(...d))!==a.h)throw new Error('A downloaded file didn’t match its checksum, so it was thrown away.');
+  return u.buffer;
+}
+async function ocPackLoad(){
+  if(OC.pk)return OC.pk;
+  let p=null;try{p=await S.file('ocr:pack')}catch(e){}
+  if(p&&p.v===1&&p.esm&&p.wk&&p.core&&p.lang)return OC.pk=p;
+  if(!crypto?.subtle)throw new Error('This browser can’t check downloads securely, so Folio won’t fetch the reading software.');
+  const simd=simdOk(),list=[['esm',OCX.A.esm],['wk',OCX.A.wk],['core',simd?OCX.A.c1:OCX.A.c0],['lang',OCX.A.ln]];
+  OC.all=list.reduce((s,[,x])=>s+x.n,0);OC.got=0;ocSet('dl');
+  const o={v:1,simd};
+  for(const[k,a]of list)o[k]=await ocFetch(a,n=>{OC.got+=n;ocProg()});
+  try{await S.putFile('ocr:pack',o)}catch(e){}
+  return OC.pk=o;
+}
+async function ocHas(){if(OC.pk)return true;try{const p=await S.file('ocr:pack');return!!(p&&p.v===1&&p.lang)}catch(e){return false}}
+async function ocEngine(p,n){
+  const url=b=>{const u=URL.createObjectURL(b instanceof Blob?b:new Blob([b],{type:'text/javascript'}));OC.urls.push(u);return u};
+  const T=(await import(url(p.esm))).default;
+  let wk=new TextDecoder().decode(p.wk);
+  const fix='return"string"==typeof t?t:t.data}',to='return"string"==typeof t?t:t.code}';
+  if(wk.split(fix).length!==2)throw new Error('The reading software didn’t match what Folio expects.');
+  wk=wk.replace(fix,to);
+  const core=url(p.core);
+  const shim=`(()=>{const o=self.importScripts;self.importScripts=function(...a){return o.apply(self,a.map(u=>/^folio-core:/.test(u)?${JSON.stringify(core)}:u))}})();\n`;
+  const wurl=url(new Blob([shim,wk],{type:'text/javascript'}));
+  for(let i=0;i<n;i++)OC.ws.push(await T.createWorker([{code:'eng',data:new Uint8Array(p.lang.slice(0))}],1,{workerPath:wurl,workerBlobURL:false,corePath:'folio-core:x.js',cacheMethod:'none',logger:()=>{},errorHandler:e=>{OC.werr=String(e)}}));
+}
+async function ocStop(){
+  const ws=OC.ws;OC.ws=[];for(const w of ws)try{await w.terminate()}catch(e){}
+  OC.urls.forEach(u=>URL.revokeObjectURL(u));OC.urls=[];
+  try{OC.pdf?.destroy()}catch(e){}OC.pdf=null;
+  try{OC.lock?.release()}catch(e){}OC.lock=null;
+}
+function ocLines(d,s,H){
+  const out=[];
+  for(const b of d?.blocks||[])for(const pa of b.paragraphs||[])for(const l of pa.lines||[]){
+    const t=(l.text||'').replace(/\s+/g,' ').trim();if(!t||!l.bbox)continue;
+    const flat=t.replace(/\s/g,''),ok=(flat.match(/[\p{L}\p{N}]/gu)||[]).length;
+    if(l.confidence<35||ok<flat.length*.5||(flat.length<3&&l.confidence<70))continue;
+    const by=l.baseline?Math.max(l.baseline.y0,l.baseline.y1):l.bbox.y1,h=(l.rowAttributes?.rowHeight||(l.bbox.y1-l.bbox.y0))/s;
+    out.push([+(l.bbox.x0/s).toFixed(1),+(l.bbox.x1/s).toFixed(1),+(H-by/s).toFixed(1),+h.toFixed(1),t.slice(0,600)]);
+  }
+  return out;
+}
+async function ocSave(b,data){
+  try{await S.putFile(b.id+':ocr',data)}catch(e){if(e?.name==='QuotaExceededError')throw e}
+  b.ocr={n:Object.keys(data.pg).length,t:Math.max(OC.total,b.ocr?.t||0),st:b.ocr?.st==='done'?'done':'paused'};await S.put(b);
+}
+async function ocRun(id){
+  if(ocLive()){return}
+  const b=books.find(x=>x.id===id);if(!b||b.fmt==='epub'||!L)return;
+  OC.id=id;OC.stop=false;OC.err='';OC.werr='';OC.ts=[];OC.done=0;OC.total=0;
+  try{
+    ocSet('prep');
+    const pack=await ocPackLoad();
+    ocSet('prep');
+    const buf=await S.file(id);if(!buf)throw new Error('This book’s file is missing.');
+    OC.pdf=await L.getDocument({data:new Uint8Array(buf.slice(0)),...OPTS}).promise;
+    let data=null;try{data=await S.file(id+':ocr')}catch(e){}
+    if(!data||data.v!==1||!data.pg||typeof data.pg!=='object')data={v:1,pg:{}};
+    /* which pages have no text of their own */
+    const n=OC.pdf.numPages,scan=[];
+    for(let i=1;i<=n;i++){
+      if(OC.stop)break;
+      let c=0;try{const tc=await (await OC.pdf.getPage(i)).getTextContent();for(const it of tc.items)c+=it.str?it.str.trim().length:0}catch(e){}
+      if(c<25)scan.push(i);
+      if(i%25===0)await new Promise(r=>setTimeout(r));
+    }
+    if(OC.stop){await ocFinish(b,data,true);return}
+    OC.total=scan.length;
+    const start=R.book?.id===id?R.page:b.page||1,todo=[...scan.filter(i=>i>=start),...scan.filter(i=>i<start)].filter(i=>!data.pg[i]);
+    OC.done=scan.length-todo.length;
+    if(!todo.length){await ocFinish(b,data,false);return}
+    b.ocr={...(b.ocr||{}),n:Object.keys(data.pg).length,t:OC.total,st:'paused'};
+    const nw=Math.min(2,Math.max(1,(navigator.hardwareConcurrency||2)>=8&&!matchMedia('(pointer:coarse)').matches?2:1),todo.length);
+    OC.stage='engine';await Promise.race([ocEngine(pack,nw),new Promise((_,rej)=>setTimeout(()=>rej(new Error('The reading software didn’t start.')),60000))]);OC.stage='';
+    try{OC.lock=await navigator.wakeLock?.request('screen')}catch(e){}
+    ocSet('run');
+    let k=0,last=Date.now(),bad=0;
+    const worker=async w=>{
+      while(!OC.stop){
+        const i=todo[k++];if(i==null)return;
+        const t0=Date.now();
+        try{
+          const pg=await OC.pdf.getPage(i),v0=pg.getViewport({scale:1}),long=Math.max(v0.width,v0.height),px=Math.min(3000,Math.max(1800,long/72*250)),s=px/long,vp=pg.getViewport({scale:s});
+          const c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+          await pg.render({canvasContext:c.getContext('2d'),viewport:vp,background:'#fff'}).promise;
+          ocThumb(c);
+          const r=await w.recognize(c,{},{blocks:true});
+          c.width=c.height=1;pg.cleanup();
+          if(OC.stop&&!r)return;
+          data.pg[i]=ocLines(r.data,s,v0.height);
+          OC.done++;OC.ts.push((Date.now()-t0)/nw);if(OC.ts.length>12)OC.ts.shift();
+          ocRender();
+        }catch(e){if(OC.stop)return;if(++bad>6)throw e;continue}
+        if(Date.now()-last>8000||OC.done%6===0){last=Date.now();await ocSave(b,data)}
+      }
+    };
+    await Promise.all(OC.ws.map(worker));
+    if(OC.ts.length>2)try{localStorage.setItem('folio:ocrspp',String(OC.ts.reduce((a,x)=>a+x,0)/OC.ts.length/1000))}catch(e){}
+    await ocFinish(b,data,OC.stop);
+  }catch(e){
+    const q=e?.name==='QuotaExceededError';
+    OC.err=q?'This device ran out of storage space.':String(e?.message||OC.werr||e||'Something went wrong.').replace(/^Failed to fetch$/i,'Couldn’t reach the download server.').slice(0,200);
+    if(!q&&(OC.stage==='engine'||OC.pk===null||/fetch|network|Failed|download|software/i.test(OC.err)))OC.err+='\n\nSome sandboxed pages, such as the preview inside Claude, block downloads or background workers. The home-screen copy of Folio doesn’t.';OC.stage='';
+    await ocStop();try{if(OC.id)await ocSaveQuiet()}catch(x){}
+    ocSet('err');
+  }
+}
+async function ocSaveQuiet(){const b=books.find(x=>x.id===OC.id);if(b)await S.put(b)}
+async function ocFinish(b,data,paused){
+  await ocStop();
+  try{await S.putFile(b.id+':ocr',data)}catch(e){}
+  const k=Object.keys(data.pg).length,full=!paused&&OC.done>=OC.total;
+  b.ocr={n:k,t:Math.max(OC.total,b.ocr?.t||0),st:full?'done':'paused'};await S.put(b);
+  await S.delFile(b.id+':txt3');
+  if(R.book?.id===b.id&&k){R.blocks=null;R.bp=null;R.noText=false;R.tpos=null;$('#txv').innerHTML='';applyPrefs();if(full)toast('Text is ready. Search and highlights now work.')}
+  ocSet(full?'done':'paused');
+}
+function ocThumb(c){
+  const t=OC.th||(OC.th=document.createElement('canvas'));t.width=264;t.height=396;
+  const x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,264,396);x.imageSmoothingQuality='high';const k=Math.max(264/c.width,396/c.height);
+  let src=c,sw=c.width,sh=c.height;while(sw>=2*c.width*k){const m=document.createElement('canvas');m.width=sw>>1;m.height=sh>>1;const g=m.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,m.width,m.height);if(src!==c)src.width=src.height=1;src=m;sw=m.width;sh=m.height}
+  x.drawImage(src,0,0,c.width*k,c.height*k);if(src!==c)src.width=src.height=1;
+  const o=$('#ocC');if(o){const g=o.getContext('2d');g.drawImage(t,0,0);o.classList.add('on');$('#ocPg').classList.add('has')}
+}
+function ocPause(){OC.stop=true;if(OC.st==='run')ocSet('run')}
+function ocOffer(){
+  const b=R.book;if(!b||b.fmt==='epub'||b.ocr||b.ocrAsked||OC.st!=='idle'||!R.noText)return;
+  b.ocrAsked=1;S.put(b);setTimeout(()=>{if(R.book===b&&R.noText&&!ocLive())ocOpen()},900);
+}
+function ocBookNow(){return OC.id?books.find(x=>x.id===OC.id):null}
+function ocOpen(){$('#toast').classList.remove('on');ocRender();ocHas().then(v=>{if(v!==OC.has){OC.has=v;ocRender()}});$('#ocm').classList.add('on')}
+function ocClose(){$('#ocm').classList.remove('on')}
+let ocRaf=0;
+function ocProg(){if(ocRaf)return;ocRaf=requestAnimationFrame(()=>{ocRaf=0;ocRender()})}
+const ocMin=m=>m<1?'under a minute':m<90?`about ${Math.max(1,Math.round(m))} min`:`about ${Math.round(m/6)/10} hours`;
+function ocRender(){
+  const cur=R.book,ob=ocBookNow(),mine=ob&&cur&&ob.id===cur.id,shown=cur&&(mine||OC.st==='idle')?cur:ob||cur;
+  const H=$('#ocH'),P_=$('#ocP'),V=$('#ocV'),B=$('#ocB'),N=$('#ocN'),go=$('#ocGo'),pz=$('#ocPz'),x=$('#ocX'),pg=$('#ocPg');
+  if(!H)return;
+  const st=OC.st,tot=OC.total,done=OC.done,pc=tot?Math.min(1,done/tot):0,spp=OC.ts.length>2?OC.ts.reduce((a,v)=>a+v,0)/OC.ts.length/1000:ocSpp();
+  go.hidden=false;pz.hidden=true;V.hidden=true;B.classList.remove('ind');pg.classList.add('still');x.textContent='Close';
+  const title=ob?clip(ob.title,48):'';
+  if(st==='idle'&&shown?.ocr?.st==='paused'){
+    H.textContent='Pick up reading the text';P_.textContent=`“${clip(shown.title,48)}”: ${shown.ocr.n} of ${shown.ocr.t} pages are already read and kept with the book. Folio will read the rest. Keep Folio open while it works.`;
+    go.textContent='Resume';go.onclick=()=>ocRun(shown.id);
+  }else if(st==='idle'){
+    const nn=shown?.n||0;
+    H.textContent='Make this book searchable';
+    P_.textContent=`This book is pictures of pages, so it can’t be searched, reflowed or highlighted. Folio can read the words on your ${matchMedia('(pointer:coarse)').matches?'phone':'device'} and keep them with the book. The PDF itself is never changed, and nothing leaves your device.\n\nThe first time, Folio downloads about 7 MB of reading software, then it works offline. ${nn?`Reading this book takes ${ocMin(nn*ocSpp()/60)} on a device like this one, `:'It takes a few seconds a page, '}in the background. Keep Folio open while it works.`;
+    go.textContent=OC.has?'Start':'Download and start';go.onclick=()=>{ocRun(shown.id)};
+  }else if(st==='dl'){
+    H.textContent='Getting ready';P_.textContent='Downloading the reading software. This only happens once.';V.hidden=false;pg.hidden=true;
+    $('#ocBar').style.width=(OC.all?OC.got/OC.all*100:0)+'%';N.textContent=`${(OC.got/1048576).toFixed(1)} of ${(OC.all/1048576).toFixed(1)} MB`;go.hidden=true;
+  }else if(st==='prep'){
+    H.textContent='Getting ready';P_.textContent=`Checking “${title}” for pages without text…`;V.hidden=false;pg.hidden=true;B.classList.add('ind');N.textContent='';go.hidden=true;
+  }else if(st==='run'){
+    H.textContent=OC.stop?'Pausing…':'Reading the text';P_.textContent=`“${title}”. It keeps going if you close this or go back to your shelf. Keep Folio open while it works.`;
+    V.hidden=false;pg.hidden=false;pg.classList.toggle('still',!!OC.stop);$('#ocBar').style.width=(pc*100)+'%';
+    N.textContent=`${done} of ${tot} pages read${OC.ts.length>2&&!OC.stop?` · ${ocMin((tot-done)*spp/60)} left`:''}`;
+    go.hidden=true;pz.hidden=OC.stop;pz.onclick=ocPause;x.textContent='Hide';
+  }else if(st==='paused'){
+    const k=ob?.ocr?.n||done,t=ob?.ocr?.t||tot;
+    H.textContent='Paused';P_.textContent=`“${title}”: ${k} of ${t} pages read. The text so far is already in the book. Pick up where you left off whenever you like.`;
+    go.textContent='Resume';go.onclick=()=>ocRun(OC.id);
+  }else if(st==='done'){
+    H.textContent='Text is ready';P_.textContent=`“${title}” is now searchable. Text layout, search and highlights work on all ${tot||ob?.ocr?.n||''} pages.`;
+    go.textContent='Done';go.onclick=ocClose;x.hidden=true;
+  }else if(st==='err'){
+    H.textContent='Couldn’t finish';P_.textContent=`${OC.err||'Something went wrong.'}${ob?.ocr?.n?` The ${ob.ocr.n} pages read so far are kept.`:''}\n\nIf this keeps happening, make sure you’re online for the first download.`;
+    go.textContent='Try again';go.onclick=()=>ocRun(OC.id);
+  }
+  if(st!=='done')x.hidden=false;
+  ocUI();
+}
+function ocUI(){
+  const p=$('#ocPill');if(!p)return;
+  const ob=ocBookNow(),inR=rd.classList.contains('on'),cur=R.book;
+  let t='',pc=0,spin=false,on=false;
+  if(['dl','prep','run','paused','err'].includes(OC.st)&&ob){
+    on=true;
+    if(OC.st==='dl'){t='Downloading… '+Math.round(OC.got/(OC.all||1)*100)+'%';pc=OC.got/(OC.all||1);spin=false}
+    else if(OC.st==='prep'){t='Getting ready…';spin=true;pc=.25}
+    else if(OC.st==='run'){t=`Reading text · ${OC.done} of ${OC.total}`;pc=OC.total?OC.done/OC.total:0}
+    else if(OC.st==='paused'){t=`Paused · ${ob.ocr?.n||OC.done} of ${ob.ocr?.t||OC.total}`;pc=OC.total?OC.done/OC.total:0}
+    else{t='Reading stopped';pc=0}
+  }else if(inR&&cur&&R.noText&&cur.fmt!=='epub'&&!cur.ocr&&OC.st==='idle'){on=true;t='Scanned pages · Make searchable'}
+  else if(inR&&cur&&cur.fmt!=='epub'&&cur.ocr?.st==='paused'&&OC.st==='idle'){on=true;t=`Resume reading text · ${cur.ocr.n} of ${cur.ocr.t}`}
+  if(on&&inR&&!rd.classList.contains('chrome'))on=false;
+  p.classList.toggle('on',on);p.classList.toggle('rdr',inR);p.classList.toggle('spin',spin);
+  if(on){$('#ocT').textContent=t;$('#ocRing').style.strokeDashoffset=String(56.55*(1-Math.min(1,pc)))}
+}
+$('#ocPill').onclick=async()=>{OC.has=await ocHas();ocOpen()};
+$('#ocX').onclick=ocClose;
+$('#ocm').addEventListener('click',e=>{if(e.target.id==='ocm')ocClose()});
+$('#scanOcr').onclick=async()=>{closeSheets();OC.has=await ocHas();ocOpen()};
+function cleanOcr(o,n){
+  if(!o||typeof o!=='object'||o.v!==1||!o.pg||typeof o.pg!=='object'||Array.isArray(o.pg))return null;
+  const r={v:1,pg:{}};let c=0;
+  for(const k of Object.keys(o.pg)){
+    const i=+k;if(!Number.isInteger(i)||i<1||i>n||String(i)!==k||!Array.isArray(o.pg[k])||++c>MAX_PAGES)continue;
+    const ls=[];for(const l of o.pg[k].slice(0,400)){
+      if(!Array.isArray(l)||l.length!==5||typeof l[4]!=='string')continue;
+      const v=l.slice(0,4);if(!v.every(x=>Number.isFinite(x)&&Math.abs(x)<1e6))continue;
+      const t=str(l[4],600);if(t)ls.push([...v,t]);
+    }
+    r.pg[i]=ls;
+  }
+  return Object.keys(r.pg).length?r:null;
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ocm').classList.contains('on')){ocClose();e.stopImmediatePropagation()}},true);
 
 /* ---------- boot ---------- */
 async function start(d){
