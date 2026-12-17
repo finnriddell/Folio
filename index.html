@@ -455,8 +455,10 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .drop{position:fixed;inset:12px;border:3px dashed var(--acc);border-radius:24px;background:color-mix(in srgb,var(--bg) 88%,transparent);z-index:80;display:none;place-items:center;font-family:Newsreader,serif;font-size:34px;font-weight:600}
 .drop.on{display:grid}
+.min{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;margin:0 0 14px}
+.hib{all:unset;cursor:pointer;border-radius:6px}.hib:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
-<div class="modal" id="modal"><div class="card"><h3 id="mT">Remove book?</h3><p id="mP"></p><div class="acts"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">Remove</button></div></div></div>
+<div class="modal" id="modal"><div class="card"><h3 id="mT">Remove book?</h3><p id="mP"></p><input id="mIn" class="min" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Your name" hidden><div class="acts"><button class="btn ghost" id="mNo">Cancel</button><button class="btn" id="mYes">Remove</button></div></div></div>
 <style>
 .bcard{max-width:400px}
 .bcard .stack{display:flex;flex-direction:column;gap:10px}
@@ -519,7 +521,7 @@ const libReady=new Promise(res=>{if(window.pdfjsLib||window.pdfjsFail)res();else
 /* ---------- toast & dialog ---------- */
 let tt;
 function toast(m,stay){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);if(!stay)tt=setTimeout(()=>t.classList.remove('on'),3400)}
-function ask(title,body,yes='Remove',o={}){return new Promise(r=>{$('#mT').textContent=title;$('#mP').textContent=body;$('#mYes').textContent=yes;$('#mNo').textContent=o.no||'Cancel';$('#mNo').hidden=!!o.info;$('#modal').classList.add('on');const done=v=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;r(v)};$('#mYes').onclick=()=>done(true);$('#mNo').onclick=()=>done(false);(o.focusNo&&!o.info?$('#mNo'):$('#mYes')).focus()})}
+function ask(title,body,yes='Remove',o={}){return new Promise(r=>{$('#mT').textContent=title;$('#mP').textContent=body;const mi=$('#mIn'),wi=typeof o.input==='string';mi.hidden=!wi;mi.value=wi?o.input:'';mi.onkeydown=wi?e=>{if(e.key==='Enter')$('#mYes').click()}:null;$('#mYes').textContent=yes;$('#mNo').textContent=o.no||'Cancel';$('#mNo').hidden=!!o.info;$('#modal').classList.add('on');const done=v=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=mi.onkeydown=null;r(v&&wi?mi.value:v)};$('#mYes').onclick=()=>done(true);$('#mNo').onclick=()=>done(false);(wi?mi:o.focusNo&&!o.info?$('#mNo'):$('#mYes')).focus()})}
 
 /* ---------- storage ---------- */
 const markChg=()=>{try{localStorage.setItem('folio:changed',String(Date.now()));if(!localStorage.getItem('folio:since'))localStorage.setItem('folio:since',String(Date.now()))}catch(e){}};
@@ -857,18 +859,22 @@ function theme(i,fade){
   if(fade){art.classList.add('fade');$('#qt')?.classList.add('fade');setTimeout(put,450)}else put();
   $('#dots').innerHTML=T.map((x,j)=>`<button data-th="${j}" aria-label="${esc(x.who)}" aria-current="${j===ti}"></button>`).join('');
 }
-const HERO_THEMES=false; /* keep the home hero plain for now. Set to true to bring back the rotating thinkers. */
+const HERO_THEMES=false; /* Keep the home hero plain for now. Set to true to bring back the rotating thinkers. */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function rotate(){clearInterval(rotT);if(HERO_THEMES&&!calm)rotT=setInterval(()=>{if(!document.hidden&&!rd.classList.contains('on'))theme(ti+1,true)},11000)}
 $('#dots').onclick=e=>{const b=e.target.closest('[data-th]');if(b){theme(+b.dataset.th,true);rotate()}};
-function greet(){const h=new Date().getHours();return`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}`}
+/* The reader's name is optional, typed by them, and kept only in this device's storage. It is never in the code, backups or any request. */
+function myName(){try{return(localStorage.getItem('folio:name')||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,40)}catch(e){return''}}
+function greet(){const h=new Date().getHours(),n=myName();return`<button class="hib" data-name title="${n?'Change your name':'Add your name'}">${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}${n?', '+esc(n):''}</button>`}
+const libTitle=()=>{const n=myName();return n?`${esc(n)}’s library`:'Your library'};
+async function setName(){const v=await ask('What should Folio call you?','Your name is only kept on this device, to greet you. Leave it empty for none.','Save',{no:'Cancel',input:myName()});if(typeof v!=='string')return;try{const n=v.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,40);n?localStorage.setItem('folio:name',n):localStorage.removeItem('folio:name')}catch(e){}renderLib()}
 const fmtH=s=>s<3600?`${Math.round(s/60)} min`:`${(s/3600).toFixed(1)} hr`;
 
 function bkRemind(){const el=$('#bkRem');if(!el)return;let show=false;try{const g=k=>+localStorage.getItem(k)||0,now=Date.now(),ch=g('folio:changed'),lb=g('folio:lastBackup'),base=lb||g('folio:since'),WK=7*864e5;show=books.length&&ch>lb&&base&&now-base>WK&&now>g('folio:remindAfter')}catch(e){}el.hidden=!show}
 function renderLib(){bkRemind();
   const hero=$('#hero');
   if(!books.length){
-    hero.innerHTML=`<div class="hi">${greet()}</div><h1>Your library</h1><p class="lead">Add PDF and EPUB books, papers and reports. Folio keeps them on this device, remembers your page and picks up where you left off.</p><button class="btn" data-add><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add your first book</button> <button class="btn ghost" data-restore>Restore a backup</button>`;
+    hero.innerHTML=`<div class="hi">${greet()}</div><h1>${libTitle()}</h1><p class="lead">Add PDF and EPUB books, papers and reports. Folio keeps them on this device, remembers your page and picks up where you left off.</p><button class="btn" data-add><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add your first book</button> <button class="btn ghost" data-restore>Restore a backup</button>`;
   }else{
     const cur=books.filter(b=>b.opened&&!done(b)).sort((a,b)=>b.opened-a.opened)[0];
     const h=cur||[...books].sort((a,b)=>b.added-a.added)[0];const p=pct(h)||0;
@@ -1723,6 +1729,7 @@ $('#file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 document.addEventListener('click',async e=>{
   const a=e.target.closest('[data-add]');if(a)return pick();
   if(e.target.closest('[data-restore]')){bkOpen();return $('#bkf').click()}
+  if(e.target.closest('[data-name]'))return setName();
   const hg=e.target.closest('[data-hgo]');if(hg){goHl(hg.dataset.hgo);if(innerWidth<700)closeSheets();chrome(false);return}
   const he=e.target.closest('[data-hed]');if(he){closeSheets();$('#sheet').dataset.back='1';hleOpen(he.dataset.hed);return}
   if(e.target.closest('#nMd')){const b=R.book;saveOut(mdBook(b),`${fname(b.title)} highlights.md`,'text/markdown');return}
