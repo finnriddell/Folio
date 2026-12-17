@@ -255,6 +255,27 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #rd.orn.text.nofr #tx::before,#rd.orn.text.tp0:not(.tscroll) #tx::before{display:none}
 #rd.orn.text.tscroll #tx::before{box-shadow:none}
 #txv{z-index:1}
+/* read aloud */
+#ra{position:absolute;left:50%;bottom:calc(14px + var(--sbt));transform:translateX(-50%);z-index:4;display:none;transition:bottom .25s}
+#ra.on{display:block}
+#rd.chrome #ra{bottom:calc(128px + var(--sbt))}
+@media(max-width:430px){.rt .ib.back{font-size:0;gap:0;padding-right:6px}}
+#ra .rac{display:flex;align-items:center;gap:0;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--pi) 14%,transparent);border-radius:999px;padding:3px 6px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#ra button{min-width:40px;height:40px;border:0;background:none;color:inherit;border-radius:999px;display:grid;place-items:center;padding:0}
+#ra button:hover{background:color-mix(in srgb,var(--pi) 8%,transparent)}
+#ra .raspd{font:600 14px "Inter Tight",system-ui,sans-serif;min-width:48px}
+#ra #raPl svg{fill:currentColor}#ra #raPl.pl svg{fill:none}
+#raP{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:min(320px,calc(100vw - 24px));box-sizing:border-box;background:var(--pg);color:var(--pi);border:1px solid color-mix(in srgb,var(--pi) 14%,transparent);border-radius:16px;padding:12px 14px 14px;box-shadow:0 10px 36px rgba(0,0,0,.2)}
+#raP[hidden]{display:none}
+#raP h4{margin:0 0 8px;font:600 12px "Inter Tight",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+#raP .rs{display:grid;grid-template-columns:repeat(6,1fr);background:color-mix(in srgb,var(--pi) 8%,transparent);border-radius:10px;padding:3px;margin-bottom:14px}
+#raP .rs button{min-width:0;height:38px;border-radius:8px;font-size:13px;font-weight:500}
+#raP .rs button[aria-pressed=true]{background:var(--pg);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#raV{width:100%;height:42px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pi) 16%,transparent);background:var(--pg);color:var(--pi);font:15px "Inter Tight",system-ui,sans-serif;padding:0 8px}
+#raB.on{color:var(--acc)}
+::highlight(ra-w){background-color:rgba(229,72,47,.30)}
+::highlight(ra-s){background-color:rgba(229,72,47,.12)}
+#txv .ra-cur{background:rgba(229,72,47,.10)}
 #txv .prep{text-align:center;opacity:.6;margin-top:30vh;font:15px "Inter Tight",sans-serif}
 .rb{position:absolute;left:0;right:0;z-index:3;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .25s,opacity .25s}
 .rt{top:0;display:flex;align-items:center;gap:2px;padding:calc(6px + var(--stp)) max(8px,var(--sr)) 6px max(8px,var(--sl));border-bottom:1px solid color-mix(in srgb,var(--pi) 10%,transparent)}
@@ -338,6 +359,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
   <div class="rb rt">
     <button class="ib back" id="back" aria-label="Back to library"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Library</button>
     <div id="rtitle"></div>
+    <button class="ib" id="raB" aria-label="Read aloud"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
     <button class="ib" id="nbB" aria-label="Notebook (Cmd or Ctrl + I)"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12M9 8h6"/></svg></button>
     <button class="ib" id="tocB" aria-label="Contents, bookmarks and search"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
     <button class="ib" id="aaB" aria-label="Display settings"><span class="aa">Aa</span></button>
@@ -349,6 +371,16 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <div class="rrow"><span id="pg"></span><span id="left"></span></div>
   </div>
   <div id="nb" role="dialog" aria-label="Notebook"><div class="nbh"><button class="ib back" id="nbBack" aria-label="Back to the book"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Book</button><div id="nbt">Notebook</div><span class="nbs" id="nbs"></span><button class="ib" id="nbCp" aria-label="Copy notebook"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button><button class="ib" id="nbSv" aria-label="Save notebook as a file"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4M5 20h14"/></svg></button></div><textarea id="nbx" spellcheck="true" autocapitalize="sentences" placeholder="Your own notes on this book. Nothing here is edited or suggested; it stays exactly as you write it." aria-label="Your notebook for this book" maxlength="2000000"></textarea></div>
+  <div id="ra" role="region" aria-label="Read aloud">
+    <div id="raP" hidden><h4>Speed</h4><div class="rs" id="raS"></div><h4>Voice</h4><select id="raV" aria-label="Voice"></select></div>
+    <div class="rac">
+      <button id="raPv" aria-label="Back one sentence"><svg class="i" viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button>
+      <button id="raPl" class="pl" aria-label="Play"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <button id="raNx" aria-label="Forward one sentence"><svg class="i" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+      <button id="raSp" class="raspd" aria-label="Speed and voice">1×</button>
+      <button id="raX" aria-label="Stop reading aloud"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
   <div id="foc" aria-hidden="true"></div><div id="warm" aria-hidden="true"></div>
   <div class="cm" id="cm" role="menu" aria-label="View"></div>
   <div class="scrim" id="scrim"></div>
@@ -906,7 +938,7 @@ async function openBook(id,page){
   rd.classList.add('on');document.body.style.overflow='hidden';
   rd.classList.toggle('epub',b.fmt==='epub');applyPrefs();chrome(true,true);loadToc(b.id);ocUI();
 }
-function closeBook(){if(rd.classList.contains("focus"))setFocus(false);nbEl?.classList.remove('on');
+function closeBook(){raStop();if(rd.classList.contains("focus"))setFocus(false);nbEl?.classList.remove('on');
   tick();if(R.book)S.put(R.book);closeSheets();$('#selBar').classList.remove('on');
   if(R.task)try{R.task.cancel()}catch(e){}
   io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';$('#txv').innerHTML='';
@@ -922,7 +954,7 @@ function go(p){const d=p>R.page?1:-1;if(M()==='text'&&TS()){const e=R.tpos?.find
 function turn(d){if(M()==='text'&&TS()){const v=$('#txv');v.scrollBy({top:d*v.clientHeight*.9,behavior:'smooth'});return}if(M()==='text')txShow(R.ts+d,d);else if(M()==='two'){const sp=spread(R.page);go(d>0?sp[sp.length-1]+1:sp[0]-1)}else go(R.page+d)}
 
 function applyPrefs(){
-  const m=M();
+  const m=M();if(RA&&RA.on&&m!=='text')raStop();
   rd.dataset.th=P.th;rd.classList.toggle('scroll',m==='scroll');rd.classList.toggle('text',m==='text');
   $('#scanNote').hidden=!R.noText;$('#txtOpts').hidden=m!=='text';$('#pdfOpts').hidden=m==='text';$('#fsV').textContent=P.fs+' px';$('#zV').textContent=Math.round((P.pz||1)*100)+'%';rd.classList.toggle('zoomed',m!=='text'&&(P.pz||1)>1);
   [['tfSeg',P.tf],['ffSeg',P.ff],['lhSeg',String(P.lh)],['mgSeg',P.mg]].forEach(([id,v])=>document.querySelectorAll('#'+id+' button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.v===v)));
@@ -1703,7 +1735,7 @@ const nbOn=()=>nbEl.classList.contains('on');
 async function nbSave(){clearTimeout(nbT);if(!nbBook||!nbDirty)return;nbDirty=false;try{await S.putFile(nbBook.id+':nb',nbx.value)}catch(e){nbDirty=true;$('#nbs').textContent=e?.name==='QuotaExceededError'?'Storage full':'Not saved';return}$('#nbs').textContent='Saved'}
 function nbFit(){const v=window.visualViewport;nbEl.style.height=(v?Math.round(v.height):innerHeight)+'px';nbEl.style.top=(v?Math.round(v.offsetTop):0)+'px'}
 async function nbOpen(){
-  const b=R.book;if(!b||nbOn())return;
+  const b=R.book;if(!b||nbOn())return;raPause();
   if(!window.visualViewport)nbEl.style.height='';closeSheets();$('#selBar').classList.remove('on');
   let t='';try{t=await S.file(b.id+':nb')}catch(e){}if(typeof t!=='string')t='';
   nbBook=b;nbx.value=t;nbDirty=false;$('#nbs').textContent='';$('#nbt').textContent=b.title;
@@ -1729,6 +1761,119 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&nbOn()){e.preventDefault();e.stopImmediatePropagation();nbClose()}
 },true);
 addEventListener('pagehide',()=>{nbSave()});
+/* ---------- read aloud: the device's own voices (speechSynthesis). Nothing is sent anywhere. ---------- */
+var RA={on:false,play:false,i:0,off:0,tok:0,rate:1,vuri:'',cur:null,w:null,hasW:false,st:0,lock:null,unl:false};
+const SY=window.speechSynthesis,HLA=!!(window.CSS?.highlights&&window.Highlight);
+try{const o=JSON.parse(localStorage.getItem('folio:ra')||'{}');if(Number.isFinite(o.rate))RA.rate=Math.min(2,Math.max(.5,o.rate));if(typeof o.v==='string')RA.vuri=o.v.slice(0,300)}catch(e){}
+const raSave=()=>{try{localStorage.setItem('folio:ra',JSON.stringify({rate:RA.rate,v:RA.vuri}))}catch(e){}};
+const RA_BAD=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Princess|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph)\b/;
+function raScore(v){const l=(v.lang||'').toLowerCase().replace('_','-'),n=v.name||'';return(l.startsWith('en')?10:0)+(l===(navigator.language||'').toLowerCase()?1:0)+(/premium/i.test(n)?6:0)+(/enhanced/i.test(n)?5:0)+(/siri/i.test(n)?4:0)+(v.localService?2:0)+(v.default?1:0)-(RA_BAD.test(n)?20:0)}
+const raSorted=()=>(SY?SY.getVoices():[]).slice().sort((a,b)=>raScore(b)-raScore(a));
+const raPick=()=>{const vs=raSorted();return vs.find(x=>x.voiceURI===RA.vuri)||vs[0]||null};
+function raChunks(t){
+  const parts=t.match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*\s*|$)|[.!?…]+["'”’)\]]*\s*/g)||[t],o=[];let p=0;
+  for(const x of parts){o.push({s:p,e:p+x.length});p+=x.length}
+  const m=[];for(const c of o){const l=m[m.length-1];if(l&&l.e-l.s<35)l.e=c.e;else m.push({s:c.s,e:c.e})}
+  const r=[];for(const c of m){let s=c.s;while(c.e-s>300){let k=t.lastIndexOf(' ',s+260);const cm=Math.max(t.lastIndexOf(', ',s+260),t.lastIndexOf('; ',s+260),t.lastIndexOf(': ',s+260));if(cm>s+80)k=cm+1;if(k<=s+40)k=s+260;r.push({s,e:k});s=k}r.push({s,e:c.e})}
+  return r;
+}
+function raRange(el,a,b){
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n,pos=0,sn=null,so=0,en=null,eo=0;
+  while((n=w.nextNode())){const l=n.length;if(!sn&&a<pos+l){sn=n;so=a-pos}if(sn&&b<=pos+l){en=n;eo=b-pos;break}pos+=l}
+  if(!sn||!en)return null;const r=document.createRange();r.setStart(sn,so);r.setEnd(en,eo);return r;
+}
+function raClear(){if(HLA){CSS.highlights.delete('ra-w');CSS.highlights.delete('ra-s')}document.querySelectorAll('#txv .ra-cur').forEach(e=>e.classList.remove('ra-cur'))}
+function raMark(k,r,el){if(HLA)CSS.highlights.set('ra-'+k,new Highlight(r));else if(k==='s')el.classList.add('ra-cur')}
+/* keep the spoken word on screen: turn the page, or scroll gently */
+function raFollow(r){
+  const v=$('#txv'),vr=v.getBoundingClientRect(),b=r.getBoundingClientRect();if(!b.width&&!b.height)return;
+  if(TS()){if(b.bottom>vr.bottom-130||b.top<vr.top+70)v.scrollTo({top:v.scrollTop+b.top-vr.top-vr.height*.3,behavior:'smooth'});return}
+  if(!R.tw)return;const s=Math.floor((b.left-vr.left+v.scrollLeft+2)/R.tw);if(s!==R.ts&&s>=0&&s<R.tN)txShow(s,s>R.ts?1:-1);
+}
+function raUI(){
+  const on=RA.on,pl=on&&RA.play;$('#ra').classList.toggle('on',on);$('#raB').classList.toggle('on',on);
+  const b=$('#raPl');b.classList.toggle('pl',!pl);b.setAttribute('aria-label',pl?'Pause':'Play');
+  b.querySelector('path').setAttribute('d',pl?'M8 5v14M16 5v14':'M8 5v14l11-7z');
+  $('#raSp').textContent=RA.rate+'×';
+  document.querySelectorAll('#raS button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.r===RA.rate));
+}
+async function raLock(on){try{if(on){if(!RA.lock&&!document.hidden)RA.lock=await navigator.wakeLock?.request('screen')}else{await RA.lock?.release();RA.lock=null}}catch(e){RA.lock=null}}
+function raSpeak(){
+  if(!RA.play||!SY)return;const tok=++RA.tok;
+  for(let g=0;g<2000;g++){
+    const el=TB()[RA.i];if(!el){raEnd();return}
+    const t=el.tagName==='FIGURE'?'':el.textContent;
+    if(RA.off>=t.length||!t.trim()){RA.i++;RA.off=0;continue}
+    const cs=raChunks(t),c=cs.find(x=>x.e>RA.off)||cs[cs.length-1],s=Math.max(c.s,RA.off),txt=t.slice(s,c.e);
+    if(!txt.trim()){RA.off=c.e;if(RA.off>=t.length){RA.i++;RA.off=0}continue}
+    const u=new SpeechSynthesisUtterance(txt),v=raPick();if(v){u.voice=v;u.lang=v.lang}else u.lang='en';u.rate=RA.rate;
+    RA.cur={el,s,e:c.e,t,cs};RA.w=null;RA.hasW=false;raClear();clearTimeout(RA.st);
+    const rg=raRange(el,s,c.e);
+    if(rg){raFollow(rg);RA.st=setTimeout(()=>{if(tok===RA.tok&&!RA.hasW)raMark('s',rg,el)},700)}
+    u.onboundary=ev=>{
+      if(tok!==RA.tok||(ev.name&&ev.name!=='word'))return;
+      const a=s+ev.charIndex;let l=ev.charLength;if(!l){const m=/^\S+/.exec(t.slice(a));l=m?m[0].length:0}
+      while(l>1&&/[.,;:!?"'”’)\]…]/.test(t[a+l-1]))l--;
+      if(!l||a>=c.e)return;RA.w=a;RA.hasW=true;clearTimeout(RA.st);if(HLA)CSS.highlights.delete('ra-s');
+      const r=raRange(el,a,Math.min(a+l,c.e));if(r){raMark('w',r,el);raFollow(r)}
+    };
+    u.onend=()=>{if(tok!==RA.tok)return;RA.off=c.e;if(RA.off>=t.length){RA.i++;RA.off=0}raSpeak()};
+    u.onerror=ev=>{if(tok!==RA.tok||ev.error==='interrupted'||ev.error==='canceled')return;raPause();toast('Couldn’t read aloud on this device')};
+    RA.u=u;try{SY.speak(u)}catch(e){raPause()}return;
+  }
+}
+function raEnd(){raPause();raStop();toast('Finished reading aloud')}
+/* where the voice is up to: the last spoken word, else the start of the sentence */
+function raPos(){if(RA.cur&&RA.cur.el.isConnected){const k=TB().indexOf(RA.cur.el);if(k>=0){RA.i=k;RA.off=RA.w!=null?RA.w:RA.cur.s}}}
+function raPause(){if(!RA.on)return;if(RA.play)raPos();RA.play=false;RA.tok++;clearTimeout(RA.st);try{SY?.cancel()}catch(e){}raLock(false);raUI()}
+function raRestart(){if(!RA.play)return;raPos();RA.tok++;try{SY.cancel()}catch(e){}setTimeout(raSpeak,70)}
+function raStop(){RA.on=false;RA.play=false;RA.tok++;clearTimeout(RA.st);try{SY?.cancel()}catch(e){}raClear();RA.cur=null;raLock(false);$('#raP').hidden=true;raUI()}
+function raStep(d){
+  if(!RA.on||!RA.cur)return;const c=RA.cur,t=c.t,k=TB().indexOf(c.el);if(k<0)return;let i=k,off;
+  if(d>0){off=c.e;if(off>=t.length){i=k+1;off=0}}
+  else if(RA.w!=null&&RA.w>c.s+12)off=c.s;
+  else if(c.s>0){const p=raChunks(t).filter(x=>x.e<=c.s).pop();off=p?p.s:0}
+  else{i=Math.max(0,k-1);const pe=TB()[i];const pc=pe?raChunks(pe.textContent):[];off=pc.length?pc[pc.length-1].s:0}
+  RA.i=i;RA.off=off;RA.cur=null;raClear();if(RA.play){RA.tok++;try{SY.cancel()}catch(e){}setTimeout(raSpeak,70)}else{RA.cur=null}
+}
+/* first block on the screen the reader is looking at */
+function raStart(){
+  const v=$('#txv'),vr=v.getBoundingClientRect(),k=TB();let i=0;
+  if(TS())i=k.findIndex(e=>e.getBoundingClientRect().bottom>vr.top+24);
+  else if(R.ts>0)i=k.findIndex(e=>e.getBoundingClientRect().right>vr.left+4);
+  return Math.max(0,i);
+}
+async function raOpen(){
+  if(!SY||!window.SpeechSynthesisUtterance){toast('This browser can’t read aloud');return}
+  if(!R.book)return;
+  if(RA.on){if(RA.play)raPause();else{RA.play=true;raUI();raLock(true);raSpeak()}return}
+  /* iOS only allows speech that starts from a tap: unlock it right now */
+  if(!RA.unl){RA.unl=true;try{const q=new SpeechSynthesisUtterance(' ');q.volume=0;SY.speak(q)}catch(e){}}
+  if(R.noText){toast('This book is only pictures of pages. Use Make searchable first');return}
+  if(M()!=='text'){P.mode='text';saveP();applyPrefs();toast('Switched to Text layout to read aloud')}
+  for(let n=0;n<100&&!(R.tpos&&R.tpos.length&&TB().length);n++){await new Promise(r=>setTimeout(r,100));if(R.noText||!R.book)return}
+  if(!TB().length)return;
+  closeSheets();chrome(false);
+  RA.on=true;RA.play=true;RA.i=raStart();RA.off=0;raUI();raLock(true);raSpeak();
+}
+function raPanel(){
+  const vs=SY.getVoices(),sel=$('#raV'),cur=raPick();
+  const en=raSorted().filter(v=>/^en/i.test(v.lang)),ot=raSorted().filter(v=>!/^en/i.test(v.lang));
+  const op=v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=`${v.name} (${v.lang})${v.localService?'':' · online'}`;if(cur&&v.voiceURI===cur.voiceURI)o.selected=true;return o};
+  sel.replaceChildren(...en.map(op));if(ot.length){const g=document.createElement('optgroup');g.label='Other languages';ot.forEach(v=>g.append(op(v)));sel.append(g)}
+  if(!vs.length){const o=document.createElement('option');o.textContent='Default voice';sel.append(o)}
+}
+$('#raS').innerHTML=[.75,1,1.25,1.5,1.75,2].map(r=>`<button data-r="${r}" aria-pressed="false">${r}×</button>`).join('');
+$('#raS').onclick=e=>{const r=+e.target.closest('button')?.dataset.r;if(!r)return;RA.rate=r;raSave();raUI();raRestart()};
+$('#raV').onchange=e=>{RA.vuri=e.target.value;raSave();raRestart()};
+$('#raSp').onclick=()=>{const h=$('#raP').hidden;if(h)raPanel();$('#raP').hidden=!h};
+$('#raPl').onclick=()=>{if(!RA.on)return;if(RA.play)raPause();else{RA.play=true;raUI();raLock(true);raSpeak()}};
+$('#raPv').onclick=()=>raStep(-1);$('#raNx').onclick=()=>raStep(1);$('#raX').onclick=raStop;
+$('#raB').onclick=raOpen;
+SY?.addEventListener?.('voiceschanged',()=>{if(!$('#raP').hidden)raPanel()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)raPause()});
+addEventListener('pagehide',()=>{try{SY?.cancel()}catch(e){}});
+document.addEventListener('keydown',e=>{if(!RA.on||!rd.classList.contains('on')||nbOn())return;if(e.key===' '&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement?.tagName||'')){e.preventDefault();$('#raPl').click()}},false);
 $('#back').onclick=()=>{nbSave();closeBook()};
 $('#tocB').onclick=()=>openSheet('toc');
 $('#shX').onclick=closeSheets;$('#scrim').onclick=closeSheets;
