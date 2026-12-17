@@ -250,7 +250,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #rd.orn.tscroll #txv h3.ch{border-top:0;padding-top:1.2em}
 #rd.orn #txv .tpg+h3.ch{break-before:auto;-webkit-column-break-before:auto;margin-top:.6em}
 #rd.orn.tscroll #txv .tpg+h3.ch{padding-top:0}
-#rd.orn.text #tx::before{content:"";position:absolute;pointer-events:none;z-index:0;top:-16px;bottom:-16px;left:var(--fx,10px);right:var(--fx,10px);border:1px dotted var(--orn2);box-shadow:inset 0 0 0 3px var(--pg),inset 0 0 0 4px color-mix(in srgb,var(--pi) 9%,var(--pg))}
+#rd.orn.text #tx::before{content:"";position:absolute;pointer-events:none;z-index:0;top:calc(-1*var(--fy,16px));bottom:calc(-1*var(--fy,16px));left:var(--fx,10px);right:var(--fx,10px);border:1px dotted var(--orn2);box-shadow:inset 0 0 0 3px var(--pg),inset 0 0 0 4px color-mix(in srgb,var(--pi) 9%,var(--pg))}
 #rd.orn.text.tscroll #tx::before{top:-8px;bottom:-30px;border-top:0;border-bottom:0}
 #rd.orn.text.nofr #tx::before,#rd.orn.text.tp0:not(.tscroll) #tx::before{display:none}
 #rd.orn.text.tscroll #tx::before{box-shadow:none}
@@ -345,10 +345,8 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 
 #warm{position:absolute;inset:0;z-index:60;pointer-events:none;background:#ffa24a;mix-blend-mode:multiply;opacity:0;transition:opacity .2s}
 #rd[data-th=night] #warm{mix-blend-mode:normal;background:#ff8a2a}
-#foc{position:absolute;inset:0;z-index:55;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse 78% 64% at 50% 50%,transparent 52%,rgba(0,0,0,var(--fv,.34)) 100%),linear-gradient(to bottom,rgba(0,0,0,calc(var(--fv,.34)*.9)),transparent 14%,transparent 86%,rgba(0,0,0,calc(var(--fv,.34)*.9)))}
+#foc{display:none}
 #rd[data-th=night]{--fv:.6}
-#rd.focus #foc{opacity:1}
-@media (min-width:900px){#rd.focus #foc{background:linear-gradient(to right,rgba(0,0,0,calc(var(--fv,.34)*1.5)),transparent 26%,transparent 74%,rgba(0,0,0,calc(var(--fv,.34)*1.5))),radial-gradient(ellipse 90% 70% at 50% 50%,transparent 60%,rgba(0,0,0,calc(var(--fv,.34)*.8)) 100%)}}
 .warmr{gap:10px;padding:3px 12px;font-size:12px;opacity:.9}.warmr input{flex:1;accent-color:var(--acc);min-height:40px}
 </style>
 <div id="rd" data-th="paper">
@@ -1071,11 +1069,12 @@ function markChapters(){
 }
 async function extract(id){
   const pdf=R.pdf,pages=[],v=$('#txv');let ocrD=null;try{ocrD=await S.file(id+':ocr')}catch(e){}
+  let scanTxt=!!R.book?.ocr;if(!scanTxt)try{const md=await pdf.getMetadata();scanTxt=/ocr|tesseract|abbyy|readiris|scan/i.test([md?.info?.Creator,md?.info?.Producer,md?.metadata?.get?.('xmp:creatortool')].join(' '))}catch(e){}
   for(let i=1;i<=R.n;i++){
     if(R.book?.id!==id||R.pdf!==pdf)return null;
     let items=[];try{items=(await (await pdf.getPage(i)).getTextContent()).items}catch(e){}
     const lines=[];
-    if(ocrD?.pg?.[i]&&items.reduce((a,it)=>a+(it.str?it.str.trim().length:0),0)<25)for(const r of ocrD.pg[i])lines.push({x:r[0],xe:r[1],y:r[2],h:r[3],t:r[4]});
+    if(ocrD?.pg?.[i]&&items.reduce((a,it)=>a+(it.str?it.str.trim().length:0),0)<25){for(const r of ocrD.pg[i])if(!ocJunk(String(r[4]||'')))lines.push({x:r[0],xe:r[1],y:r[2],h:r[3],t:r[4]})}
     else for(const it of items){
       if(!it.str||!it.str.trim())continue;
       const t=it.transform,x=t[4],y=t[5],h=Math.hypot(t[2],t[3])||it.height||10;
@@ -1085,7 +1084,7 @@ async function extract(id){
       if(x<L.x)L.x=x;L.t+=it.str;L.xe=Math.max(L.xe,x+(it.width||0));L.h=Math.max(L.h,h);L.y=y;
     }
     lines.forEach(l=>l.t=l.t.replace(/\s+/g,' ').trim());
-    pages.push(lines.filter(l=>l.t).sort((a,b)=>b.y-a.y||a.x-b.x));
+    pages.push(lines.filter(l=>l.t&&!(scanTxt&&ocJunk(l.t))).sort((a,b)=>b.y-a.y||a.x-b.x));
     if(i%4===0&&M()==='text')v.innerHTML=`<p class="prep">Preparing text… ${Math.round(i/R.n*100)}%</p>`;
   }
   const norm=t=>t.toLowerCase().replace(/\d+/g,'#').trim(),cnt={},cntR={};
@@ -1155,9 +1154,9 @@ async function epubImages(v,id){
 }
 function txLayout(p,anchor){
   const tx=$('#tx'),v=$('#txv');if(!v.firstChild||!R.blocks)return;
-  const mg={n:16,m:28,w:52}[P.mg]||28,W=Math.min(tx.clientWidth-2*mg,680);
+  const mg={n:16,m:28,w:52}[P.mg]||28,wide=tx.clientWidth>=900,W=Math.min(tx.clientWidth-2*mg,wide?720:680);
   Object.assign(v.style,{textAlign:W/P.fs>=21?'justify':'left',fontSize:P.fs+'px',lineHeight:P.lh,fontFamily:P.ff==='sans'?'"Inter Tight",system-ui,sans-serif':'Literata,Newsreader,Georgia,serif'});
-  {const fx=Math.max(6,(tx.clientWidth-W)/2-Math.min(18,mg*.62));tx.style.setProperty('--fx',fx+'px');rd.classList.toggle('nofr',(tx.clientWidth-W)/2-fx<10)}
+  {const fx=Math.max(6,(tx.clientWidth-W)/2-(wide?Math.min(46,mg*1.6):Math.min(18,mg*.62)));tx.style.setProperty('--fx',fx+'px');tx.style.setProperty('--fy',(wide?30:16)+'px');rd.classList.toggle('nofr',(tx.clientWidth-W)/2-fx<10)}
   if(P.tf==='scroll'){
     const pad=Math.max(mg,(tx.clientWidth-680)/2);
     Object.assign(v.style,{width:'100%',columnWidth:'auto',columnGap:'normal',padding:`16px ${pad}px 40vh`});rd.classList.add('tscroll');
@@ -1766,10 +1765,14 @@ var RA={on:false,play:false,i:0,off:0,tok:0,rate:1,vuri:'',cur:null,w:null,hasW:
 const SY=window.speechSynthesis,HLA=!!(window.CSS?.highlights&&window.Highlight);
 try{const o=JSON.parse(localStorage.getItem('folio:ra')||'{}');if(Number.isFinite(o.rate))RA.rate=Math.min(2,Math.max(.5,o.rate));if(typeof o.v==='string')RA.vuri=o.v.slice(0,300)}catch(e){}
 const raSave=()=>{try{localStorage.setItem('folio:ra',JSON.stringify({rate:RA.rate,v:RA.vuri}))}catch(e){}};
-const RA_BAD=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Princess|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph)\b/;
+const RA_BAD=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Superstar|Bahh|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Princess|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph)\b/;
 function raScore(v){const l=(v.lang||'').toLowerCase().replace('_','-'),n=v.name||'';return(l.startsWith('en')?10:0)+(l===(navigator.language||'').toLowerCase()?1:0)+(/premium/i.test(n)?6:0)+(/enhanced/i.test(n)?5:0)+(/siri/i.test(n)?4:0)+(v.localService?2:0)+(v.default?1:0)-(RA_BAD.test(n)?20:0)}
-const raSorted=()=>(SY?SY.getVoices():[]).slice().sort((a,b)=>raScore(b)-raScore(a));
-const raPick=()=>{const vs=raSorted();return vs.find(x=>x.voiceURI===RA.vuri)||vs[0]||null};
+const RA_GOOD=/^(Daniel|Jamie|Samantha|Karen|Moira|Tessa|Rishi|Serena|Oliver|Kate|Fiona|Alex|Allison|Ava|Susan|Tom|Matilda|Lee|Aaron|Nicky|Evan|Zoe|Stephanie|Martha|Arthur|Google UK|Google US)\b|premium|enhanced|siri|neural|natural/i;
+/* natural voices only: no novelty voices, and plain compact voices are hidden unless they're a known good one */
+const raNice=v=>!RA_BAD.test(v.name||'')&&RA_GOOD.test(v.name||'');
+const raSorted=()=>{const all=(SY?SY.getVoices():[]).filter(v=>!RA_BAD.test(v.name||'')),nice=all.filter(v=>!/^en/i.test(v.lang)||raNice(v));
+  return(nice.some(v=>/^en/i.test(v.lang))?nice:all).slice().sort((a,b)=>raScore(b)-raScore(a))};
+const raPick=()=>{const vs=raSorted();return vs.find(x=>x.voiceURI===RA.vuri)||vs.find(v=>/^Daniel/i.test(v.name)&&/^en/i.test(v.lang))||vs[0]||null};
 function raChunks(t){
   const parts=t.match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*\s*|$)|[.!?…]+["'”’)\]]*\s*/g)||[t],o=[];let p=0;
   for(const x of parts){o.push({s:p,e:p+x.length});p+=x.length}
@@ -2013,12 +2016,28 @@ async function ocStop(){
   try{OC.pdf?.destroy()}catch(e){}OC.pdf=null;
   try{OC.lock?.release()}catch(e){}OC.lock=null;
 }
+/* OCR junk filter: drops lines that are mostly not real words (ornaments and page edges read as letters) */
+const OC_COMMON=new Set('the of and to in a is that it was for on as with by at he she his her they we you i be are this from or an have not but had which were their one all so if no can has been there what when who will more would them its into than only other also then these may such some any our us do my me him up out about over after most very new man world work men time life must first even'.split(' '));
+function ocJunk(t){
+  const tk=t.split(/\s+/).map(w=>w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'')).filter(Boolean);if(!tk.length)return true;
+  let good=0,n=0;
+  for(const w of tk){
+    if(/^\p{N}+$/u.test(w)||/^[ivxlcdm]+$/i.test(w)&&w.length<8){continue}
+    n++;const lw=w.toLowerCase();
+    if(OC_COMMON.has(lw)){good++;continue}
+    if(!/^\p{L}+['’-]?\p{L}*$/u.test(w)||/\p{Ll}\p{Lu}/u.test(w)&&!/^(Mc|Mac)/.test(w))continue;
+    const L=w.replace(/[^\p{L}]/gu,''),v=(L.match(/[aeiouyàáâäèéêëìíîïòóôöùúûü]/gi)||[]).length,r=v/L.length;
+    if(L.length<4&&v&&!/^\p{Lu}+$/u.test(L)&&L.length>1){good++;continue}
+    if(L.length>=4&&L.length<=22&&r>=.13&&r<=.65&&!/[^aeiouy\s]{6,}/i.test(L)&&!/(.)\1\1/.test(lw))good++;
+  }
+  return n>0&&good<n*.5;
+}
 function ocLines(d,s,H){
   const out=[];
   for(const b of d?.blocks||[])for(const pa of b.paragraphs||[])for(const l of pa.lines||[]){
     const t=(l.text||'').replace(/\s+/g,' ').trim();if(!t||!l.bbox)continue;
     const flat=t.replace(/\s/g,''),ok=(flat.match(/[\p{L}\p{N}]/gu)||[]).length;
-    if(l.confidence<35||ok<flat.length*.5||(flat.length<3&&l.confidence<70))continue;
+    if(l.confidence<50||ok<flat.length*.5||(flat.length<3&&l.confidence<70)||ocJunk(t))continue;
     const by=l.baseline?Math.max(l.baseline.y0,l.baseline.y1):l.bbox.y1,h=(l.rowAttributes?.rowHeight||(l.bbox.y1-l.bbox.y0))/s;
     out.push([+(l.bbox.x0/s).toFixed(1),+(l.bbox.x1/s).toFixed(1),+(H-by/s).toFixed(1),+h.toFixed(1),t.slice(0,600)]);
   }
@@ -2150,9 +2169,13 @@ function ocRender(){
     H.textContent='Text is ready';P_.textContent=`“${title}” is now searchable. Text layout, search and highlights work on all ${tot||ob?.ocr?.n||''} pages.`;
     go.textContent='Done';go.onclick=ocClose;x.hidden=true;
   }else if(st==='err'){
-    H.textContent='Couldn’t finish';P_.textContent=`${OC.err||'Something went wrong.'}${ob?.ocr?.n?` The ${ob.ocr.n} pages read so far are kept.`:''}\n\nIf this keeps happening, make sure you’re online for the first download.`;
-    go.textContent='Try again';go.onclick=()=>ocRun(OC.id);
+    const sb=/sandboxed pages/.test(OC.err||'');
+    H.textContent=sb?'Not available in this preview':'Couldn’t finish';
+    P_.textContent=sb?`This preview inside Claude doesn’t allow the one-time download that reading the text needs. Nothing is wrong with your book. Open Folio from its home-screen icon or its own web address and tap Make searchable there.${ob?.ocr?.n?` The ${ob.ocr.n} pages already read are kept.`:''}`:`${OC.err||'Something went wrong.'}${ob?.ocr?.n?` The ${ob.ocr.n} pages read so far are kept.`:''}\n\nIf this keeps happening, make sure you’re online for the first download.`;
+    go.hidden=sb;go.textContent='Try again';go.onclick=()=>ocRun(OC.id);
+    x.textContent='Dismiss';x.onclick=()=>{ocSet('idle');ocClose();ocUI()};
   }
+  if(st!=='err'){x.textContent='Close';x.onclick=ocClose}
   if(st!=='done')x.hidden=false;
   ocUI();
 }
@@ -2166,7 +2189,7 @@ function ocUI(){
     else if(OC.st==='prep'){t='Getting ready…';spin=true;pc=.25}
     else if(OC.st==='run'){t=`Reading text · ${OC.done} of ${OC.total}`;pc=OC.total?OC.done/OC.total:0}
     else if(OC.st==='paused'){t=`Paused · ${ob.ocr?.n||OC.done} of ${ob.ocr?.t||OC.total}`;pc=OC.total?OC.done/OC.total:0}
-    else{t='Reading stopped';pc=0}
+    else{t='Couldn’t read text · details';pc=0}
   }else if(inR&&cur&&R.noText&&cur.fmt!=='epub'&&!cur.ocr&&OC.st==='idle'){on=true;t='Scanned pages · Make searchable'}
   else if(inR&&cur&&cur.fmt!=='epub'&&cur.ocr?.st==='paused'&&OC.st==='idle'){on=true;t=`Resume reading text · ${cur.ocr.n} of ${cur.ocr.t}`}
   if(on&&inR&&!rd.classList.contains('chrome'))on=false;
