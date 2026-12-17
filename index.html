@@ -402,7 +402,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <h3>Line spacing</h3>
     <div class="seg s3" id="lhSeg"><button data-v="1.4">Tight</button><button data-v="1.6">Normal</button><button data-v="1.85">Loose</button></div>
     <h3>Margins</h3>
-    <div class="seg s3" id="mgSeg"><button data-v="n">Narrow</button><button data-v="m">Normal</button><button data-v="w">Wide</button></div>
+    <div class="seg s3" id="mgSeg"><button data-v="n">Narrow (full width)</button><button data-v="m">Normal</button><button data-v="w">Wide</button></div>
     <h3>Page style</h3>
     <div class="seg" id="ornSeg"><button data-v="1">Folio (title page, borders)</button><button data-v="0">Plain</button></div>
     </div>
@@ -1154,11 +1154,11 @@ async function epubImages(v,id){
 }
 function txLayout(p,anchor){
   const tx=$('#tx'),v=$('#txv');if(!v.firstChild||!R.blocks)return;
-  const mg={n:16,m:28,w:52}[P.mg]||28,wide=tx.clientWidth>=900,W=Math.min(tx.clientWidth-2*mg,wide?720:680);
+  const mg={n:16,m:28,w:52}[P.mg]||28,wide=tx.clientWidth>=900,W=wide?Math.min(tx.clientWidth-2*Math.max(mg,20),Math.max(720,P.fs*({n:200,m:48,w:38}[P.mg]||48))):Math.min(tx.clientWidth-2*mg,680);
   Object.assign(v.style,{textAlign:W/P.fs>=21?'justify':'left',fontSize:P.fs+'px',lineHeight:P.lh,fontFamily:P.ff==='sans'?'"Inter Tight",system-ui,sans-serif':'Literata,Newsreader,Georgia,serif'});
   {const fx=Math.max(6,(tx.clientWidth-W)/2-(wide?Math.min(46,mg*1.6):Math.min(18,mg*.62)));tx.style.setProperty('--fx',fx+'px');tx.style.setProperty('--fy',(wide?30:16)+'px');rd.classList.toggle('nofr',(tx.clientWidth-W)/2-fx<10)}
   if(P.tf==='scroll'){
-    const pad=Math.max(mg,(tx.clientWidth-680)/2);
+    const pad=Math.max(mg,(tx.clientWidth-(wide?W:680))/2);
     Object.assign(v.style,{width:'100%',columnWidth:'auto',columnGap:'normal',padding:`16px ${pad}px 40vh`});rd.classList.add('tscroll');
     R.tpos=[...v.children].map(el=>({s:0,p:+el.dataset.p,el}));R.tN=1;
     const el=anchor||R.tpos.find(x=>x.p>=p)?.el;v.scrollTop=el?el.offsetTop-8:0;txScrolled();return;
