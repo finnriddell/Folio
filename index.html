@@ -137,6 +137,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
     <select id="sort" aria-label="Sort"><option value="recent">Recent</option><option value="title">Title</option><option value="added">Date added</option></select>
     <button class="chip" id="editB" aria-pressed="false">Edit</button>
   </div>
+  <div class="bkrem" id="bkRem" hidden><span>Your notes and highlights haven’t been backed up in a while.</span><button class="chip" id="bkRemGo">Save a backup</button><button class="x" id="bkRemX" aria-label="Remind me later">Later</button></div>
   <div class="grid" id="grid"></div>
 </main>
 <input type="file" id="file" accept="application/pdf,.pdf,application/epub+zip,.epub" multiple hidden>
@@ -193,6 +194,8 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 .nbh .ib{color:var(--pi)}.nbh .back{gap:2px;font-size:15px}
 #nbt{flex:1;min-width:0;text-align:center;font:600 15px/1.2 "Inter Tight",system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.8}
 .nbs{font:12px "Inter Tight",system-ui,sans-serif;opacity:.5;padding:0 14px 0 6px;min-width:48px;text-align:right}
+#bkRem{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--card);font-size:14px;color:var(--ink)}#bkRem[hidden]{display:none}#bkRem span{flex:1 1 220px}#bkRem .x{margin:0;color:var(--mute);border:0;background:none;padding:8px 6px;font:inherit}
+#nbn{font:12.5px/1.45 "Inter Tight",system-ui,sans-serif;padding:8px max(18px,var(--sl));background:color-mix(in srgb,var(--pi) 7%,transparent);color:var(--pi);opacity:.85}
 #nbx{flex:1;width:100%;max-width:44rem;margin:0 auto;border:0;outline:0;resize:none;background:transparent;color:var(--pi);padding:22px max(22px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));font-size:18px;line-height:1.7;-webkit-user-select:text;user-select:text;caret-color:var(--pi)}
 #nbx::placeholder{color:var(--pi);opacity:.35}
 .selbar button{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;padding:0;border-radius:50%}
@@ -368,7 +371,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <div class="edge" id="edge"><i id="eL"></i><i id="eR"></i><input type="range" id="sl" min="1" max="1" value="1" aria-label="Go to page"></div>
     <div class="rrow"><span id="pg"></span><span id="left"></span></div>
   </div>
-  <div id="nb" role="dialog" aria-label="Notebook"><div class="nbh"><button class="ib back" id="nbBack" aria-label="Back to the book"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Book</button><div id="nbt">Notebook</div><span class="nbs" id="nbs"></span><button class="ib" id="nbCp" aria-label="Copy notebook"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button><button class="ib" id="nbSv" aria-label="Save notebook as a file"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4M5 20h14"/></svg></button></div><textarea id="nbx" spellcheck="true" autocapitalize="sentences" placeholder="Your own notes on this book. Nothing here is edited or suggested; it stays exactly as you write it." aria-label="Your notebook for this book" maxlength="2000000"></textarea></div>
+  <div id="nb" role="dialog" aria-label="Notebook"><div class="nbh"><button class="ib back" id="nbBack" aria-label="Back to the book"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Book</button><div id="nbt">Notebook</div><span class="nbs" id="nbs"></span><button class="ib" id="nbCp" aria-label="Copy notebook"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button><button class="ib" id="nbSv" aria-label="Save notebook as a file"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4M5 20h14"/></svg></button></div><div id="nbn" hidden></div><textarea id="nbx" spellcheck="true" autocapitalize="sentences" placeholder="Your own notes on this book. Nothing here is edited or suggested; it stays exactly as you write it." aria-label="Your notebook for this book" maxlength="2000000"></textarea></div>
   <div id="ra" role="region" aria-label="Read aloud">
     <div id="raP" hidden><h4>Speed</h4><div class="rs" id="raS"></div><h4>Voice</h4><select id="raV" aria-label="Voice"></select></div>
     <div class="rac">
@@ -484,7 +487,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 @media (prefers-reduced-motion:reduce){.ocln,.ocp.spin svg,.ocb.ind i{animation:none}}
 .scanb{display:block;margin-top:10px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font-weight:600}
 </style>
-<div class="modal" id="bkm" role="dialog" aria-labelledby="bkH"><div class="card bcard"><h3 id="bkH">Backup</h3><p>Your books live only in this browser. Save a backup file to keep them safe, or to move them to another copy of Folio.</p>
+<div class="modal" id="bkm" role="dialog" aria-labelledby="bkH"><div class="card bcard"><h3 id="bkH">Backup</h3><p>Your books live only in this browser. Save a backup file to keep them safe, or to move them to another copy of Folio. A backup holds your books, highlights, notes and notebooks.</p><p id="bkW" hidden></p>
 <div class="stack"><button class="btn" id="bkSave">Save backup</button><button class="btn ghost" id="bkLoad">Restore from a backup</button><button class="btn ghost" id="bkMd">Export all highlights</button></div>
 <p id="bkS" role="status"></p>
 <div class="fold"><h4>Linked folder</h4><p id="fdP">Pick a folder once, such as Documents › Folio, and any PDF you save there joins your shelf. Folio can only read that folder.</p><div class="stack"><button class="btn ghost" id="fdLink">Link a folder</button><button class="btn ghost" id="fdSync" hidden>Check for new books</button><button class="x" id="fdOff" hidden>Unlink folder</button></div></div>
@@ -519,14 +522,16 @@ function toast(m,stay){const t=$('#toast');t.textContent=m;t.classList.add('on')
 function ask(title,body,yes='Remove',o={}){return new Promise(r=>{$('#mT').textContent=title;$('#mP').textContent=body;$('#mYes').textContent=yes;$('#mNo').textContent=o.no||'Cancel';$('#mNo').hidden=!!o.info;$('#modal').classList.add('on');const done=v=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;r(v)};$('#mYes').onclick=()=>done(true);$('#mNo').onclick=()=>done(false);(o.focusNo&&!o.info?$('#mNo'):$('#mYes')).focus()})}
 
 /* ---------- storage ---------- */
+const markChg=()=>{try{localStorage.setItem('folio:changed',String(Date.now()));if(!localStorage.getItem('folio:since'))localStorage.setItem('folio:since',String(Date.now()))}catch(e){}};
+let STO={persisted:null};
 let db=null;const mem={books:new Map(),files:new Map()};
-async function dbOpen(){try{db=await new Promise((res,rej)=>{const r=indexedDB.open('folio',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('books',{keyPath:'id'});d.createObjectStore('files')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej()})}catch(e){db=null}try{navigator.storage?.persist?.()}catch(e){}}
+async function dbOpen(){try{db=await new Promise((res,rej)=>{const r=indexedDB.open('folio',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('books',{keyPath:'id'});d.createObjectStore('files')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej()})}catch(e){db=null}try{STO.persisted=await navigator.storage?.persist?.()}catch(e){}}
 function op(store,mode,f){return new Promise((res,rej)=>{try{const t=db.transaction(store,mode),r=f(t.objectStore(store));t.oncomplete=()=>res(r?.result);t.onerror=t.onabort=()=>rej(t.error)}catch(e){rej(e)}})}
 const S={
   all:async()=>db?op('books','readonly',s=>s.getAll()):[...mem.books.values()],
-  put:async b=>{if(!db){mem.books.set(b.id,b);return}try{await op('books','readwrite',s=>s.put(b))}catch(e){}},
+  put:async b=>{markChg();if(!db){mem.books.set(b.id,b);return}try{await op('books','readwrite',s=>s.put(b))}catch(e){toast(e?.name==='QuotaExceededError'?'Storage is full, so your latest changes may not be saved':'Couldn’t save your latest changes')}},
   file:async id=>db?op('files','readonly',s=>s.get(id)):mem.files.get(id),
-  putFile:async(id,buf)=>{if(!db){mem.files.set(id,buf);return}await op('files','readwrite',s=>s.put(buf,id))},
+  putFile:async(id,buf)=>{if(!/:(txt2?3?|ocr)$/.test(id)&&!id.startsWith('ocr:')&&!id.startsWith('folder:'))markChg();if(!db){mem.files.set(id,buf);return}await op('files','readwrite',s=>s.put(buf,id))},
   del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3',':ocr',':nb'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
   delFile:async id=>{mem.files.delete(id);if(db)await op('files','readwrite',s=>s.delete(id)).catch(()=>{})}
 };
@@ -859,7 +864,8 @@ $('#dots').onclick=e=>{const b=e.target.closest('[data-th]');if(b){theme(+b.data
 function greet(){const h=new Date().getHours();return`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}`}
 const fmtH=s=>s<3600?`${Math.round(s/60)} min`:`${(s/3600).toFixed(1)} hr`;
 
-function renderLib(){
+function bkRemind(){const el=$('#bkRem');if(!el)return;let show=false;try{const g=k=>+localStorage.getItem(k)||0,now=Date.now(),ch=g('folio:changed'),lb=g('folio:lastBackup'),base=lb||g('folio:since'),WK=7*864e5;show=books.length&&ch>lb&&base&&now-base>WK&&now>g('folio:remindAfter')}catch(e){}el.hidden=!show}
+function renderLib(){bkRemind();
   const hero=$('#hero');
   if(!books.length){
     hero.innerHTML=`<div class="hi">${greet()}</div><h1>Your library</h1><p class="lead">Add PDF and EPUB books, papers and reports. Folio keeps them on this device, remembers your page and picks up where you left off.</p><button class="btn" data-add><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add your first book</button> <button class="btn ghost" data-restore>Restore a backup</button>`;
@@ -1632,7 +1638,9 @@ function cleanBook(b){
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 let bkBlob=null,bkName='';
 const bkS=t=>$('#bkS').textContent=t;
-function bkOpen(){bkBlob=null;fdUI();$('#bkSave').textContent='Save backup';bkS('');$('#bkMd').hidden=!books.some(b=>b.hl?.length);$('#bkSave').disabled=!books.length;$('#bkm').classList.add('on');dlCap()}
+$('#bkRemGo').onclick=()=>bkOpen();
+$('#bkRemX').onclick=()=>{try{localStorage.setItem('folio:remindAfter',String(Date.now()+3*864e5))}catch(e){}$('#bkRem').hidden=true};
+function bkOpen(){bkBlob=null;{const w=$('#bkW'),m=!db?'This view can’t keep anything after you close it, so save a backup before you leave.':window.claude?.use?'You’re in the preview inside Claude, where saved books and notes may not be kept and files can’t always be saved. For real use, open Folio from your home screen and keep backups there.':'';w.textContent=m;w.hidden=!m}fdUI();$('#bkSave').textContent='Save backup';bkS('');$('#bkMd').hidden=!books.some(b=>b.hl?.length);$('#bkSave').disabled=!books.length;$('#bkm').classList.add('on');dlCap()}
 function bkClose(){$('#bkm').classList.remove('on');bkBlob=null}
 async function bkBuild(){
   const btn=$('#bkSave');btn.disabled=true;
@@ -1654,7 +1662,7 @@ async function bkBuild(){
 }
 async function bkSaveClick(){
   if(!bkBlob)return bkBuild();
-  if(await saveOut(bkBlob,bkName,'application/zip')){bkS('Saved. To restore, tap Backup, then Restore from a backup, and pick this file.');localStorage.setItem('folio:lastBackup',String(Date.now()))}
+  if(await saveOut(bkBlob,bkName,'application/zip')){bkS('Saved. To restore, tap Backup, then Restore from a backup, and pick this file.');localStorage.setItem('folio:lastBackup',String(Date.now()));bkRemind()}
 }
 async function restore(f){
   let z,man;
@@ -1728,30 +1736,55 @@ $('#q').oninput=e=>{Q.q=e.target.value;renderLib()};
 $('#sort').onchange=e=>{Q.s=e.target.value;renderLib()};
 $('#editB').onclick=()=>{edit=!edit;renderLib()};
 
+/* common OCR slips inside words (never touches real slashes like and/or, or links) */
+const SLASH_OK=new Set('and/or his/her he/she him/her s/he yes/no on/off in/out up/down true/false read/write input/output either/or w/o n/a c/o km/h m/s b/w his/hers lb/in male/female pass/fail win/lose'.split(' '));
+function ocrFix(t){
+  if(typeof t!=='string')return t;
+  return t.split(/(\s+)/).map(w=>{
+    if(!w.trim()||/:\/\/|www\.|@|\.(com|org|net|edu|gov|io)\b/i.test(w))return w;
+    return w.replace(/^(\P{L}*)(\p{Ll}+)([\/|])(\p{Ll}+)(\P{L}*)$/u,(m,pre,l,sep,r,post)=>{
+      if(l.length<2&&r.length<2)return m;if(sep==='/'&&(SLASH_OK.has((l+'/'+r).toLowerCase())||(l.length>2&&r.length>2)))return m;
+      return pre+l+'l'+r+post});
+  }).join('').replace(/(\p{L})\|(?=\p{L})/gu,'$1l').replace(/\b(t he|th e|a nd|th at|t hat|w hich|wh ich|w ith|wi th|th is|t his|fr om|f rom|wh en|w hen|wh at|w hat|wh o|th ey|t hey|th ere|t here)\b/g,m=>m.replace(' ',''));
+}
+/* a quote the way a person would write it: “words” (p. 12), then a blank line, ready to keep writing */
+function quoteText(raw,pg){
+  let t=ocrFix(String(raw||'').replace(/(\p{L})[-\u00ad]\s*\n\s*(\p{Ll})/gu,'$1$2').replace(/\s+/g,' ').trim());
+  t=t.replace(/^[“"]([^“”"]*)[”"]$/,'$1').trim();
+  t=t.replace(/“/g,'‘').replace(/”/g,'’').replace(/"(?=\p{L})/gu,'‘').replace(/"/g,'’');
+  if(!t)return '';
+  return `“${t}” (p. ${pg})\n\n`}
 /* ---------- notebook: one plain page of the reader's own writing per book (never edited or suggested by Folio) ---------- */
 const nbEl=$('#nb'),nbx=$('#nbx');let nbT=null,nbBook=null,nbDirty=false;
 const nbOn=()=>nbEl.classList.contains('on');
-async function nbSave(){clearTimeout(nbT);if(!nbBook||!nbDirty)return;nbDirty=false;try{await S.putFile(nbBook.id+':nb',nbx.value)}catch(e){nbDirty=true;$('#nbs').textContent=e?.name==='QuotaExceededError'?'Storage full':'Not saved';return}$('#nbs').textContent='Saved'}
+async function nbSave(){clearTimeout(nbT);if(!nbBook||!nbDirty)return;const v=nbx.value,id=nbBook.id;nbDirty=false;try{await S.putFile(id+':nb',v);if(!nbDirty)nbDraft(id)}catch(e){nbDirty=true;$('#nbs').textContent=e?.name==='QuotaExceededError'?'Storage full':'Not saved';return}if(!nbDirty)$('#nbs').textContent=memOnly()?'Kept for now':'Saved'}
+const memOnly=()=>!db;
+/* a quick copy kept in step with every keystroke, so a closed tab or refresh can never lose the last words */
+function nbDraft(id,v){try{if(v==null)localStorage.removeItem('folio:nbd:'+id);else if(v.length<1500000)localStorage.setItem('folio:nbd:'+id,v)}catch(e){}}
+const claudeView=()=>!!window.claude?.use;
+function nbNote(){const n=$('#nbn');let m='';if(memOnly())m='This view can’t keep notes after you close it. Use Folio from your home screen or in a browser for real notes.';else if(claudeView())m='You’re in the preview inside Claude, where notes may not be kept. For real notes, use your home-screen copy of Folio.';n.textContent=m;n.hidden=!m}
 function nbFit(){const v=window.visualViewport;nbEl.style.height=(v?Math.round(v.height):innerHeight)+'px';nbEl.style.top=(v?Math.round(v.offsetTop):0)+'px'}
 async function nbOpen(){
   const b=R.book;if(!b||nbOn())return;raPause();
   if(!window.visualViewport)nbEl.style.height='';closeSheets();$('#selBar').classList.remove('on');
   let t='';try{t=await S.file(b.id+':nb')}catch(e){}if(typeof t!=='string')t='';
-  nbBook=b;nbx.value=t;nbDirty=false;$('#nbs').textContent='';$('#nbt').textContent=b.title;
+  try{const d=localStorage.getItem('folio:nbd:'+b.id);if(d!=null&&d!==t){t=d;S.putFile(b.id+':nb',d).then(()=>nbDraft(b.id)).catch(()=>{})}else if(d!=null)nbDraft(b.id)}catch(e){}
+  nbBook=b;nbx.value=t;nbDirty=false;$('#nbs').textContent='';nbNote();$('#nbt').textContent=b.title;
   nbx.style.fontFamily=P.ff==='sans'?'"Inter Tight",system-ui,sans-serif':'Literata,Newsreader,Georgia,serif';
   nbFit();nbEl.classList.add('on');
   if(matchMedia('(pointer:fine)').matches)setTimeout(()=>{nbx.focus();nbx.setSelectionRange(nbx.value.length,nbx.value.length);nbx.scrollTop=nbx.scrollHeight},30);
 }
 async function nbClose(){if(!nbOn())return;await nbSave();nbEl.classList.remove('on');nbx.blur();nbBook=null;chrome(true,true)}
 const nbToggle=()=>{if(!R.book&&!nbOn())return;nbOn()?nbClose():nbOpen()};
-nbx.addEventListener('input',()=>{nbDirty=true;$('#nbs').textContent='…';clearTimeout(nbT);nbT=setTimeout(nbSave,700)});
+nbx.addEventListener('input',()=>{nbDirty=true;if(nbBook)nbDraft(nbBook.id,nbx.value);$('#nbs').textContent='…';clearTimeout(nbT);nbT=setTimeout(nbSave,700)});
 nbx.addEventListener('blur',nbSave);
 visualViewport?.addEventListener('resize',()=>{if(nbOn())nbFit()});visualViewport?.addEventListener('scroll',()=>{if(nbOn())nbFit()});
 $('#nbB').onclick=nbOpen;$('#nbBack').onclick=nbClose;
 $('#nbCp').onclick=()=>{if(nbx.value.trim())copyText(nbx.value);else toast('Nothing written yet')};
 $('#nbSv').onclick=()=>{if(!nbx.value.trim()){toast('Nothing written yet');return}saveOut(`# Notes: ${nbBook.title}\n\n${nbx.value}\n`,`${(nbBook.title||'Notebook').replace(/[^\w .-]+/g,'').trim().slice(0,60)||'Notebook'} notes.md`,'text/markdown').then(ok=>ok&&toast('Notebook saved'))};
 $('#selNb').onclick=async()=>{const a=selA,b=R.book;if(!a||!b)return;let t='';try{t=await S.file(b.id+':nb')}catch(e){}if(typeof t!=='string')t='';
-  const q='> '+String(a.t||'').replace(/\n+/g,'\n> ')+`\n> (page ${a.p||R.page})\n\n`;await S.putFile(b.id+':nb',(t&&!/\n\n$/.test(t)?t+(t.endsWith('\n')?'\n':'\n\n'):t)+q);
+  const q=quoteText(a.t,a.p||R.page);if(!q)return;
+  try{await S.putFile(b.id+':nb',(t&&!/\n\n$/.test(t)?t+(t.endsWith('\n')?'\n':'\n\n'):t)+q)}catch(e){toast('Couldn’t add the quote');return}
   getSelection().removeAllRanges();selA=null;$('#selBar').classList.remove('on');toast('Quote added to your notebook')};
 $('#selNb').addEventListener('pointerdown',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{
@@ -1759,7 +1792,7 @@ document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&(e.key==='i'||e.key==='I'||e.code==='KeyI')){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)nbToggle();return}
   if(e.key==='Escape'&&nbOn()){e.preventDefault();e.stopImmediatePropagation();nbClose()}
 },true);
-addEventListener('pagehide',()=>{nbSave()});
+addEventListener('pagehide',()=>{nbSave()});document.addEventListener('visibilitychange',()=>{if(document.hidden)nbSave()});
 /* ---------- read aloud: the device's own voices (speechSynthesis). Nothing is sent anywhere. ---------- */
 var RA={on:false,play:false,i:0,off:0,tok:0,rate:1,vuri:'',cur:null,w:null,hasW:false,st:0,lock:null,unl:false};
 const SY=window.speechSynthesis,HLA=!!(window.CSS?.highlights&&window.Highlight);
@@ -2035,7 +2068,7 @@ function ocJunk(t){
 function ocLines(d,s,H){
   const out=[];
   for(const b of d?.blocks||[])for(const pa of b.paragraphs||[])for(const l of pa.lines||[]){
-    const t=(l.text||'').replace(/\s+/g,' ').trim();if(!t||!l.bbox)continue;
+    const t=ocrFix((l.text||'').replace(/\s+/g,' ').trim());if(!t||!l.bbox)continue;
     const flat=t.replace(/\s/g,''),ok=(flat.match(/[\p{L}\p{N}]/gu)||[]).length;
     if(l.confidence<50||ok<flat.length*.5||(flat.length<3&&l.confidence<70)||ocJunk(t))continue;
     const by=l.baseline?Math.max(l.baseline.y0,l.baseline.y1):l.bbox.y1,h=(l.rowAttributes?.rowHeight||(l.bbox.y1-l.bbox.y0))/s;
