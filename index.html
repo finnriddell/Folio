@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC0UlEQVR42u3dzUkkQRiA4ZqlznpbzMWjARiHsOEsbBzGYwLizQz2IMiCw6Jjdff387xHb1PzdP04DXW6ur0b0rl+GALBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIcEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEByCQ4JDcAgOwSE4BIfgEByCQ3BIcAgOJcLxen9j0LOM3jz2E14/PvvKwz5Opz0vHf7/5wQl2kDtgeMC+w2hBBylGXykyiuJvAmbicauDJQsu/KZdEzTQcl4TJsFHr6wULKf2w/D8f6Nfn8EQ0FZC2LhKKWcOf79OpNC2QiEZWXDB2VTKMsf5YCLY9A9x9rpZOHZuOokkXVDevi60wpE4tPKblDagqhwlN0USmcQRXBsukdpC6IgjgOhFP71Z47SffJs/PLw++Mff/751fx34zl6tGQ66fYiwRz9+hKUzq8gzdG7t+/+6QGL4e1zwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcGq7x2r63y9VclbX/bchp7ni74GZ5IDpeANgcShAQe+P45M2/Z0eqvJILTOw2JjP4k1FyOvnmJPF6f7PPUMykY5oOSsBVIxCOJReG54KyFsT+H3PmvVk+JpTsIGItKwWgVAIRd89xwbnmKCjL9xABF8egG9K108nCs3HVSSLraeXwdacViKxH2e2gvGxsIul/aOZI2/Klp/weohGOgFCK/bN/jnLtDKXwrz9zlG7t2biJifdOV7d3Y/hxHIh+M8dX153rx+ePfxnDa4ItOwvFO2l9lxUNb58LDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4NBm/QW8lghXPiP+DgAAAABJRU5ErkJggg==">
 <title>Folio</title>
-<meta name="claude:search" content="Folio is a personal PDF reading app: add PDF books and documents to a library shelf, then read them in a full-screen reader. It looks like Apple Books or Kindle, with cover thumbnails, a continue-reading card, paper, sepia and night themes, page or scroll layouts, contents, bookmarks, in-book search, a Kindle-style text mode with adjustable font size, highlights and notes with Markdown export, time-left estimates, and a backup file for the whole library. An ebook reader and digital bookshelf.">
+<meta name="claude:search" content="Folio is a personal PDF reading app: add PDF books and documents to a library shelf, then read them in a full-screen reader. It looks like Apple Books or Kindle, with cover thumbnails, a continue-reading card, paper, sepia and night themes, page or scroll layouts, contents, bookmarks, in-book search, a Kindle-style text mode with adjustable font size, a bookshelf of book spines, chapters found automatically, a page-thickness progress bar, highlights and notes with Markdown export, time-left estimates, and a backup file for the whole library. An ebook reader and digital bookshelf.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
@@ -45,13 +47,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </style>
 <header class="wrap top">
   <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>Folio</div>
-  <div class="tacts"><button class="rbtn" id="bkTop" aria-label="Back up or restore library"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg></button>
+  <div class="tacts"><button class="rbtn" id="bkTop" aria-label="Backup, restore and linked folder"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg></button>
   <button class="btn" id="addTop"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add PDFs</button></div>
 </header>
 
 <style>
 .band{--hbg:#0e3b43;--hfg:#e9f3ef;--hacc:#ff8a5b;background:var(--hbg);color:var(--hfg);transition:background .8s,color .8s}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(24px,5vw,56px) 18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(24px,5vw,56px) 18px}
 .hi{font-size:16px;opacity:.8;margin-bottom:18px}
 .cont{display:flex;gap:clamp(16px,3vw,28px);align-items:flex-end}
 .cvx{width:clamp(96px,16vw,170px);flex:none;cursor:pointer;border:0;padding:0;background:none}
@@ -62,25 +64,34 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .bar{height:6px;border-radius:9px;background:color-mix(in srgb,var(--hfg) 20%,transparent);overflow:hidden;margin:18px 0 8px;max-width:420px}
 .bar s{display:block;height:100%;background:var(--hacc);border-radius:9px}
 .hero .st{font-size:15px;opacity:.85;margin-bottom:18px}
+.hero .hch{font-size:15px;opacity:.8;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .btn{background:var(--hacc);color:var(--hbg)}
+.hero .btn.ghost{background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 45%,transparent)}
 .hero p.lead{font-size:17px;opacity:.85;max-width:42ch;margin:0 0 22px}
 .stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;font-size:14px;opacity:.85}
 .stats b{display:block;font-family:Newsreader,serif;font-size:30px;line-height:1;font-weight:600}
-.art{margin:0;transition:opacity .5s}
+.hero{position:relative}
+.band.plain .art,.band.plain .qt,.band.plain .dots{display:none}
+.band.plain .hero{padding-block:clamp(24px,4vw,44px) clamp(24px,4vw,40px)}
+.hcol{position:relative;z-index:1;max-width:640px}
+.art{margin:0;transition:opacity .5s;position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(46%,460px);opacity:.22;pointer-events:none}
+.qt{margin:28px 0 0;font-family:Newsreader,serif;font-size:17px;line-height:1.35;opacity:.85;max-width:46ch;transition:opacity .5s}
+.qt q{quotes:"“" "”"}.qt span{font-family:"Inter Tight",sans-serif;font-size:13px;opacity:.75;white-space:nowrap}
+.qt.fade{opacity:0}
 .art.fade{opacity:0}
 .art svg{width:100%;height:auto;display:block;max-height:340px}
 .art svg *{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .art svg .a{stroke:var(--hacc)}.art svg .fa{fill:var(--hacc);stroke:none}.art svg .ff{fill:currentColor;stroke:none}.art svg .t{opacity:.35}
-.art figcaption{margin-top:14px}
+.art figcaption{display:none}
 .art q{display:block;font-family:Newsreader,serif;font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:500;quotes:"“" "”"}
 .art span{display:block;font-size:14px;opacity:.75;margin-top:8px}
 .dots{display:flex;gap:2px;padding-bottom:14px;justify-content:flex-end}
 .dots button{width:30px;height:30px;border:0;background:none;display:grid;place-items:center;padding:0}
 .dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.3;transition:.3s}
 .dots button[aria-current=true]::after{opacity:1;background:var(--hacc);width:20px;border-radius:5px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.art{order:-1}.art svg{max-height:200px}.dots{justify-content:flex-start}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.art{top:4px;transform:none;width:50%;opacity:.1}.dots{justify-content:flex-start}}
 </style>
-<section class="band" id="heroBand"><div class="wrap"><div class="hero"><div id="hero"></div><figure class="art" id="art"></figure></div><div class="dots" id="dots" aria-label="Hero themes"></div></div></section>
+<section class="band" id="heroBand"><div class="wrap"><div class="hero"><div class="hcol"><div id="hero"></div><p class="qt" id="qt"></p></div><figure class="art" id="art" aria-hidden="true"></figure></div><div class="dots" id="dots" aria-label="Hero themes"></div></div></section>
 
 <style>
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-block:28px 18px}
@@ -93,27 +104,25 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .field input{border:0;background:none;outline:0;font-size:16px;width:150px}
 .field svg{width:18px;height:18px;color:var(--mute)}
 select{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:34px 22px;padding-bottom:80px}
-.bk{position:relative;display:flex;flex-direction:column;gap:10px}
-.bk .open{border:0;padding:0;background:none;text-align:left}
-.cv{aspect-ratio:2/3;display:flex;align-items:flex-end;justify-content:center}
-.cv img{max-width:100%;max-height:100%;display:block;border-radius:2px 5px 5px 2px;box-shadow:0 10px 24px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
-.bk .open:hover img{transform:translateY(-4px)}
-.fb{width:100%;aspect-ratio:2/3;border-radius:2px 5px 5px 2px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14% 12%;box-shadow:0 10px 24px rgba(0,0,0,.18);overflow:hidden;background-image:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.06) 4%,transparent 7%)}
-.fbt{font-family:Newsreader,serif;font-size:clamp(16px,2.4vw,24px);line-height:1.05;font-weight:600;overflow-wrap:break-word}
-.fb i{display:block;width:34%;height:3px;background:var(--fa);border-radius:2px}
-.fba{font-size:12px;opacity:.8}
-.meta{display:flex;flex-direction:column;gap:2px;padding-right:30px}
-.meta b{font-size:15px;line-height:1.25;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pr{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:4px}
-.pr i{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.pr i s{display:block;height:100%;background:var(--acc)}
-.pr em{font-style:normal;font-weight:600;color:var(--acc);font-size:12px}
-.more{position:absolute;right:-8px;bottom:22px;width:44px;height:44px;border:0;background:none;color:var(--mute);display:grid;place-items:center;border-radius:50%}
-.more:hover{background:var(--card)}
-.none{grid-column:1/-1;color:var(--mute)}
-@media(max-width:520px){.tools{gap:10px}.tools h2{width:100%;font-size:28px}.field{flex:1}.field input{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}.chips{width:100%;overflow-x:auto;flex-wrap:nowrap}.chip{flex:none}}
+/* the shelf: books stand spine-out on plain boards */
+.grid{--row:252px;--sh:light-dark(#e6dfd4,#45403a);--shf:light-dark(#d5cbbd,#34302a);display:flex;flex-wrap:wrap;align-items:flex-end;align-content:flex-start;gap:0 3px;padding:0 6px 80px;
+  background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--row) - 14px),var(--sh) calc(var(--row) - 14px) calc(var(--row) - 10px),var(--shf) calc(var(--row) - 10px) var(--row),light-dark(rgba(0,0,0,.07),rgba(0,0,0,.35)) var(--row),transparent calc(var(--row) + 12px) calc(var(--row) + 26px));background-size:100% calc(var(--row) + 26px);background-position:0 0}
+.bk{position:relative;height:var(--row);display:flex;align-items:flex-end;padding-bottom:14px;margin-bottom:26px}
+.spine{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;width:var(--w);height:var(--h);padding:16px 0 12px;border:0;border-radius:3px 3px 1px 1px;background:var(--sb);color:var(--sf);
+  box-shadow:inset 2px 0 0 rgba(255,255,255,.12),inset -3px 0 4px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.2);transition:transform .2s;cursor:pointer;overflow:hidden}
+.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:2px;background:color-mix(in srgb,var(--sf) 35%,transparent)}
+.spine::before{top:8px}.spine::after{bottom:8px}
+.spine:hover,.spine:focus-visible{transform:translateY(-8px)}
+.spine b{writing-mode:vertical-rl;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:15px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:calc(var(--h) - 40px)}
+.spine span{writing-mode:vertical-rl;font-size:10px;letter-spacing:.02em;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:58px;flex:none}
+.spine span:empty{display:none}
+.spine small{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:600 9px "Inter Tight",sans-serif;opacity:.7}
+.rib{position:absolute;top:calc(var(--row) - 14px - var(--h) - 7px);right:22%;width:7px;height:26px;background:var(--acc);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:1;pointer-events:none}
+.bk .x{display:none;position:absolute;top:calc(var(--row) - var(--h) - 26px);left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);place-items:center;padding:0;z-index:2}
+.grid.edit .bk .x{display:grid}
+#editB[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.none{width:100%;color:var(--mute);padding:20px 8px}
+@media(max-width:520px){.tools{gap:10px}.tools h2{width:100%;font-size:28px}.field{flex:1}.field input{width:100%}.grid{--row:224px}.spine b{font-size:14px}.chips{width:100%;overflow-x:auto;flex-wrap:nowrap}.chip{flex:none}}
 </style>
 <main class="wrap" id="libMain">
   <div class="tools">
@@ -126,6 +135,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
     </div>
     <label class="field"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search titles" aria-label="Search titles"></label>
     <select id="sort" aria-label="Sort"><option value="recent">Recent</option><option value="title">Title</option><option value="added">Date added</option></select>
+    <button class="chip" id="editB" aria-pressed="false">Edit</button>
   </div>
   <div class="grid" id="grid"></div>
 </main>
@@ -141,6 +151,17 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #rd[data-th=night] canvas{filter:invert(.9) hue-rotate(180deg)}
 #st{position:absolute;inset:0;overflow:auto;display:grid;place-items:center;padding:calc(16px + var(--stp)) 16px calc(16px + var(--sbt));touch-action:pan-y pinch-zoom;user-select:none}
 #pgv canvas{display:block}
+.pgw{position:relative;overflow:hidden;flex:none}.pgw canvas{display:block}
+#sc .pg{position:relative;overflow:hidden}
+.hlr{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hr{position:absolute;background:var(--hc);mix-blend-mode:multiply;border-radius:2px}
+.hr.nt{box-shadow:inset 0 -2px 0 var(--acc)}
+#rd[data-th=night] .hr{mix-blend-mode:normal;opacity:.6}
+.tl{position:absolute;z-index:2;line-height:1;text-size-adjust:none;transform-origin:0 0;--user-unit:1;--total-scale-factor:calc(var(--scale-factor)*var(--user-unit));-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.tl :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0 0}
+.tl span.markedContent{top:0;height:0}
+.tl ::selection{background:rgba(70,130,250,.32)}
+#rd.two #pgv{display:flex;gap:6px;align-items:center;justify-content:center}
 .in-r{animation:inR .22s ease-out}.in-l{animation:inL .22s ease-out}
 @keyframes inR{from{opacity:.2;transform:translateX(28px)}}@keyframes inL{from{opacity:.2;transform:translateX(-28px)}}
 #sc{position:absolute;inset:0;overflow:auto;display:none;padding:calc(64px + var(--stp)) 12px calc(120px + var(--sbt))}
@@ -151,8 +172,16 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #rd.tscroll #tx{top:calc(8px + var(--stp));bottom:calc(30px + var(--sbt))}
 #txv{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #rd.moving .pnum{opacity:0}
+#txv h3.ch{break-before:column;-webkit-column-break-before:always;margin-top:2.4em}
+#txv h3.ch:first-child{break-before:auto;-webkit-column-break-before:auto}
+#rd.tscroll #txv h3.ch{margin-top:2.6em;padding-top:1.6em;border-top:1px solid color-mix(in srgb,var(--pi) 14%,transparent)}
+#rd.tscroll #txv h3.ch:first-child{border-top:0;padding-top:0;margin-top:.6em}
+#rd.zoomed #st{display:block}
+#rd.zoomed #pgv{width:max-content;margin:0 auto}
+#rd.zoomed #sc .pg{max-width:none}
+.tsrc{padding:12px 20px 4px;font-size:13px;opacity:.6}
 #txv .hl{color:inherit;border-radius:2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:outline-color .3s;outline:2px solid transparent}
-.hl.y,.sw.y{--hc:rgba(255,206,46,.48)}.hl.g,.sw.g{--hc:rgba(98,212,120,.42)}.hl.b,.sw.b{--hc:rgba(96,176,250,.42)}.hl.p,.sw.p{--hc:rgba(245,118,166,.42)}
+.hl.y,.sw.y,.hr.y{--hc:rgba(255,206,46,.48)}.hl.g,.sw.g,.hr.g{--hc:rgba(98,212,120,.42)}.hl.b,.sw.b,.hr.b{--hc:rgba(96,176,250,.42)}.hl.p,.sw.p,.hr.p{--hc:rgba(245,118,166,.42)}
 #txv .hl{background:var(--hc)}
 #txv .hl.nt{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
 #txv .hl.flash{outline-color:var(--acc)}
@@ -199,7 +228,13 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #mk.on path{fill:var(--acc);stroke:var(--acc)}
 #rtitle{flex:1;text-align:center;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 #chap{font-family:Newsreader,serif;font-size:17px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sl{width:100%;accent-color:var(--acc);height:28px;margin:6px 0 2px}
+/* the book's thickness: pages read in the left hand, pages to come in the right */
+.edge{position:relative;display:flex;align-items:center;gap:5px;height:34px;margin:6px auto 4px;max-width:100%;--pe:color-mix(in srgb,var(--pi) 30%,transparent)}
+.edge i{display:block;height:14px;min-width:3px;flex:1 1 0;background:repeating-linear-gradient(90deg,var(--pe) 0 1px,transparent 1px 3px),color-mix(in srgb,var(--pi) 5%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pi) 12%,transparent);transition:flex-grow .25s}
+#eL{border-radius:4px 1px 1px 4px;position:relative;--pe:color-mix(in srgb,var(--pi) 42%,transparent)}
+#eR{border-radius:1px 4px 4px 1px}
+#eL::after{content:"";position:absolute;right:-4px;top:-7px;width:3px;height:28px;border-radius:2px;background:var(--acc)}
+#sl{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .rrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;opacity:.7}
 .pnum{position:absolute;bottom:calc(8px + var(--sbt));left:0;right:0;text-align:center;font-size:12px;opacity:.45;pointer-events:none;transition:opacity .2s}
 #rd.chrome .pnum{opacity:0}
@@ -231,11 +266,21 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 .seg button{border:0;background:none;min-height:40px;border-radius:8px;font-weight:500;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--pg);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .seg button:disabled{opacity:.35}
+#modeSeg{grid-template-rows:auto auto;gap:2px}
 .seg.s3{grid-template-columns:repeat(3,1fr)}
 .pop{max-height:calc(100% - 80px - var(--stp));overflow:auto}
 .size{display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--pi) 8%,transparent);border-radius:10px;padding:3px;margin-bottom:14px}
 .size button{width:72px;height:44px;border:0;background:var(--pg);border-radius:8px;font-family:Literata,Georgia,serif;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-#fsDn{font-size:14px}#fsUp{font-size:24px}#fsV{font-size:14px;opacity:.7}
+
+.cm{position:fixed;z-index:9;min-width:220px;padding:6px;border-radius:12px;background:var(--pg);color:var(--pi);border:1px solid color-mix(in srgb,var(--pi) 14%,transparent);box-shadow:0 14px 44px rgba(0,0,0,.28);display:none;font-size:14px}
+.cm.on{display:block}
+.cm button{display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:0 12px 0 28px;border:0;background:none;border-radius:8px;text-align:left;position:relative;white-space:nowrap}
+.cm button:hover,.cm button:focus-visible{background:var(--acc);color:#fff;outline:0}
+.cm button[aria-checked=true]::before{content:"✓";position:absolute;left:9px}
+.cm button:disabled{opacity:.4;pointer-events:none}
+.cm hr{border:0;border-top:1px solid color-mix(in srgb,var(--pi) 14%,transparent);margin:5px 2px}
+.cm kbd{margin-left:auto;padding-left:18px;font:inherit;opacity:.55}
+#fsDn{font-size:14px}#fsUp{font-size:24px}#fsV,#zV{font-size:14px;opacity:.7}#zDn,#zUp{font:600 22px "Inter Tight",sans-serif}
 </style>
 <div id="rd" data-th="paper">
   <div id="st"><div id="pgv"></div></div>
@@ -251,11 +296,13 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
   </div>
   <div class="rb rbt">
     <div id="chap"></div>
-    <input type="range" id="sl" min="1" max="1" value="1" aria-label="Go to page">
+    <div class="edge" id="edge"><i id="eL"></i><i id="eR"></i><input type="range" id="sl" min="1" max="1" value="1" aria-label="Go to page"></div>
     <div class="rrow"><span id="pg"></span><span id="left"></span></div>
   </div>
+  <div class="cm" id="cm" role="menu" aria-label="View"></div>
   <div class="scrim" id="scrim"></div>
   <div class="pop" id="pop">
+    <p class="tsrc" id="scanNote" hidden style="padding:0 0 12px;opacity:.85">This book is scanned pictures of pages, so it has no text to reflow, search or highlight. A copy with a text layer (OCR) fixes that.</p>
     <h3>Theme</h3>
     <div class="ths">
       <button class="th" data-th="paper" style="background:#fff;color:#1b1b1b;box-shadow:inset 0 0 0 1px #ddd">Aa<small>Paper</small></button>
@@ -263,7 +310,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
       <button class="th" data-th="night" style="background:#1a1a1a;color:#d4d4d4">Aa<small>Night</small></button>
     </div>
     <h3>Layout</h3>
-    <div class="seg s3" id="modeSeg"><button data-v="text">Text</button><button data-v="page">Pages</button><button data-v="scroll">Scroll</button></div>
+    <div class="seg" id="modeSeg"><button data-v="text">Text</button><button data-v="page">Single page</button><button data-v="scroll">Continuous</button><button data-v="two">Two pages</button></div>
     <div id="txtOpts">
     <h3>Reading</h3>
     <div class="seg" id="tfSeg"><button data-v="scroll">Scroll</button><button data-v="pages">Turn pages</button></div>
@@ -277,6 +324,8 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <div class="seg s3" id="mgSeg"><button data-v="n">Narrow</button><button data-v="m">Normal</button><button data-v="w">Wide</button></div>
     </div>
     <div id="pdfOpts">
+    <h3>Zoom</h3>
+    <div class="size"><button id="zDn" aria-label="Zoom out">−</button><span id="zV"></span><button id="zUp" aria-label="Zoom in">+</button></div>
     <h3>Page size</h3>
     <div class="seg" id="fitSeg"><button data-v="page">Whole page</button><button data-v="width">Fit width</button></div>
     <h3>Page margins</h3>
@@ -294,8 +343,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <div class="sh">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-t="toc">Contents</button>
-        <button class="tab" role="tab" data-t="marks">Bookmarks</button>
-        <button class="tab" role="tab" data-t="notes">Notes</button>
+        <button class="tab" role="tab" data-t="marks">Bookmarks &amp; notes</button>
         <button class="tab" role="tab" data-t="find">Search</button>
       </div>
       <button class="ib" id="shX" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -310,7 +358,8 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 #modal{z-index:65}
 .card{background:var(--bg);border-radius:18px;padding:24px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
 .card h3{font-size:24px;margin-bottom:8px}
-.card p{margin:0 0 20px;color:var(--mute)}
+.card p{margin:0 0 20px;color:var(--mute);white-space:pre-line;overflow-wrap:anywhere}
+.card .btn[hidden]{display:none}
 .card .acts{display:flex;gap:10px;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--sbt));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -325,28 +374,40 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 .bcard .btn.ghost{border-color:var(--line)}
 #bkS{min-height:1.4em;font-size:14px;color:var(--mute);margin:12px 0 0}
 #bkS:empty{display:none}
+.fold{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.fold h4{margin:0 0 4px;font-size:15px}
+.fold p{margin:0 0 12px;font-size:14px}
+.bcard{max-height:calc(100dvh - 40px);overflow:auto}
 .bcard .x{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);min-height:44px;padding:0 16px;font-weight:500}
 </style>
 <div class="modal" id="bkm" role="dialog" aria-labelledby="bkH"><div class="card bcard"><h3 id="bkH">Backup</h3><p>Your books live only in this browser. Save a backup file to keep them safe, or to move them to another copy of Folio.</p>
 <div class="stack"><button class="btn" id="bkSave">Save backup</button><button class="btn ghost" id="bkLoad">Restore from a backup</button><button class="btn ghost" id="bkMd">Export all highlights</button></div>
-<p id="bkS" role="status"></p><button class="x" id="bkX">Close</button></div></div>
+<p id="bkS" role="status"></p>
+<div class="fold"><h4>Linked folder</h4><p id="fdP">Pick a folder once, such as Documents › Folio, and any PDF you save there joins your shelf. Folio can only read that folder.</p><div class="stack"><button class="btn ghost" id="fdLink">Link a folder</button><button class="btn ghost" id="fdSync" hidden>Check for new books</button><button class="x" id="fdOff" hidden>Unlink folder</button></div></div>
+<button class="x" id="bkX">Close</button></div></div>
 <input type="file" id="bkf" hidden>
 <div class="toast" id="toast" role="status"></div>
 <div class="drop" id="drop">Drop PDFs to add them</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script type="importmap">{"imports":{"pdfjs":"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs","pdfjs-worker":"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"},"integrity":{"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs":"sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW","https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs":"sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs" integrity="sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW" crossorigin="anonymous">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs" integrity="sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6" crossorigin="anonymous">
+<!-- pdf.js 4.10.38 (fixes CVE-2024-4367), pinned and integrity-checked. The worker runs on the main thread on purpose: the page sandbox blocks cross-site workers. -->
+<script type="module">
+try{const[lib,w]=await Promise.all([import('pdfjs'),import('pdfjs-worker')]);globalThis.pdfjsWorker=w;window.pdfjsLib=lib}catch(e){window.pdfjsFail=String(e&&e.message||e)}
+dispatchEvent(new Event('pdfjs-ready'));
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L=window.pdfjsLib;
-if(L)L.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let L=null;
+const libReady=new Promise(res=>{if(window.pdfjsLib||window.pdfjsFail)res();else addEventListener('pdfjs-ready',res,{once:true});setTimeout(res,30000)});
 
 /* ---------- toast & dialog ---------- */
 let tt;
 function toast(m,stay){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);if(!stay)tt=setTimeout(()=>t.classList.remove('on'),3400)}
-function ask(title,body,yes='Remove'){return new Promise(r=>{$('#mT').textContent=title;$('#mP').textContent=body;$('#mYes').textContent=yes;$('#modal').classList.add('on');const done=v=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;r(v)};$('#mYes').onclick=()=>done(true);$('#mNo').onclick=()=>done(false);$('#mYes').focus()})}
+function ask(title,body,yes='Remove',o={}){return new Promise(r=>{$('#mT').textContent=title;$('#mP').textContent=body;$('#mYes').textContent=yes;$('#mNo').textContent=o.no||'Cancel';$('#mNo').hidden=!!o.info;$('#modal').classList.add('on');const done=v=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=null;r(v)};$('#mYes').onclick=()=>done(true);$('#mNo').onclick=()=>done(false);(o.focusNo&&!o.info?$('#mNo'):$('#mYes')).focus()})}
 
 /* ---------- storage ---------- */
 let db=null;const mem={books:new Map(),files:new Map()};
@@ -357,12 +418,102 @@ const S={
   put:async b=>{if(!db){mem.books.set(b.id,b);return}try{await op('books','readwrite',s=>s.put(b))}catch(e){}},
   file:async id=>db?op('files','readonly',s=>s.get(id)):mem.files.get(id),
   putFile:async(id,buf)=>{if(!db){mem.files.set(id,buf);return}await op('files','readwrite',s=>s.put(buf,id))},
-  del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id+':txt')).catch(()=>{})}}
+  del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
+  delFile:async id=>{mem.files.delete(id);if(db)await op('files','readwrite',s=>s.delete(id)).catch(()=>{})}
 };
-let P={th:'paper',mode:'text',fit:'page',trim:true,fs:20,ff:'serif',lh:1.6,mg:'m',tf:'scroll',hc:'y'};
-try{Object.assign(P,JSON.parse(localStorage.getItem('folio:prefs')||'{}'))}catch(e){}
+let P={th:'paper',mode:'text',fit:'page',trim:true,fs:20,ff:'serif',lh:1.6,mg:'m',tf:'scroll',hc:'y',pz:1};
+const inn=(v,a)=>a.includes(v);
+function cleanPrefs(o){const r={};if(!o||typeof o!=='object'||Array.isArray(o))return r;
+  if(inn(o.th,['paper','sepia','night']))r.th=o.th;if(inn(o.mode,['text','page','scroll','two']))r.mode=o.mode;if(inn(o.fit,['page','width']))r.fit=o.fit;
+  if(typeof o.trim==='boolean')r.trim=o.trim;if(Number.isFinite(o.fs))r.fs=Math.min(34,Math.max(14,Math.round(o.fs)));
+  if(inn(o.ff,['serif','sans']))r.ff=o.ff;if(inn(o.lh,[1.4,1.6,1.85]))r.lh=o.lh;if(inn(o.mg,['n','m','w']))r.mg=o.mg;
+  if(inn(o.tf,['scroll','pages']))r.tf=o.tf;if(inn(o.hc,['y','g','b','p']))r.hc=o.hc;if(inn(o.pz,[.75,1,1.25,1.5,2,2.5,3]))r.pz=o.pz;return r}
+try{Object.assign(P,cleanPrefs(JSON.parse(localStorage.getItem('folio:prefs')||'{}')))}catch(e){}
 const saveP=()=>{try{localStorage.setItem('folio:prefs',JSON.stringify(P))}catch(e){}};
 
+
+/* ---------- safety check: every PDF is inspected before it is stored, and PDF code is never run ---------- */
+const mb=n=>n<1e6?`${Math.max(1,Math.round(n/1e3))} KB`:`${(n/1e6).toFixed(n<1e7?1:0)} MB`;
+const MAX_BYTES=250*1024*1024,MAX_PAGES=10000;
+const OPTS={isEvalSupported:false,enableXfa:false,disableFontFace:true,useSystemFonts:false,maxImageSize:16777216,stopAtErrors:false,verbosity:0};
+/* Only what matters if the file is ever opened in another viewer (Acrobat, Preview): Folio itself never runs any of it. */
+const RISK=[
+  ['js','scripts (JavaScript)',/\/(?:JavaScript|JS)(?![A-Za-z0-9])/,/\/JavaScript(?![A-Za-z0-9])/],
+  ['launch','a command to launch another program',/\/Launch(?![A-Za-z0-9])/],
+  ['embed','hidden embedded files',/\/EmbeddedFiles?(?![A-Za-z0-9])/]
+].map(r=>[r[0],r[1],r[2],r[3]||r[2]]);
+const hexName=t=>t.replace(/#([0-9A-Fa-f]{2})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+const MAGIC=[[[0x4d,0x5a],'a Windows program'],[[0x7f,0x45,0x4c,0x46],'a program'],[[0x50,0x4b,3,4],'a ZIP archive'],[[0x52,0x61,0x72,0x21],'a RAR archive'],[[0x23,0x21],'a script'],[[0xcf,0xfa,0xed,0xfe],'a program'],[[0xca,0xfe,0xba,0xbe],'a program'],[[0x3c,0x21,0x44,0x4f],'a web page'],[[0x3c,0x68,0x74,0x6d],'a web page'],[[0x3c,0x73,0x63,0x72],'a script'],[[0xd0,0xcf,0x11,0xe0],'an Office file']];
+async function rawScan(buf){
+  const u=new Uint8Array(buf),out={fatal:'',flags:new Set(),odd:[]};
+  if(u.length<32){out.fatal='The file is empty or far too small to be a PDF.';return out}
+  if(u.length>MAX_BYTES){out.fatal=`The file is ${mb(u.length)}, bigger than the ${mb(MAX_BYTES)} Folio accepts.`;return out}
+  for(const[m,what]of MAGIC)if(m.every((b,i)=>u[i]===b)){out.fatal=`This isn’t a PDF. It’s ${what} with a .pdf name.`;return out}
+  const head=new TextDecoder('latin1').decode(u.subarray(0,1024)),hi=head.indexOf('%PDF-');
+  if(hi<0){out.fatal='This isn’t a PDF: it has no PDF signature at the start.';return out}
+  if(hi>0)out.odd.push('extra data before the PDF signature (a trick used to hide other file types)');
+  await scanBody(u,out);
+  return out;
+}
+
+/* Reads the structure of the file and skips the data inside streams (images, fonts, page content), because
+   compressed bytes can spell anything by chance. Object streams, where real PDFs hide dictionaries, are inflated
+   and read. Inside other streams only long tokens are checked, which random bytes can't produce. */
+async function inflate(bytes,max=96<<20){
+  if(typeof DecompressionStream==='undefined')return null;
+  try{const r=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader(),parts=[];let n=0;
+    for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>max){r.cancel();return null}parts.push(value)}
+    const o=new Uint8Array(n);let k=0;for(const x of parts){o.set(x,k);k+=x.length}return o}catch(e){return null}
+}
+async function scanBody(u,out){
+  const N=u.length,dec=new TextDecoder('latin1'),flags=out.flags,C=4<<20,OV=64;
+  const test=(t,full)=>{t=hexName(t);for(const[k,,re,rl]of RISK)if(!flags.has(k)&&(full?re:rl).test(t))flags.add(k)};
+  let last=Date.now();const tick=async()=>{if(Date.now()-last>40){await new Promise(r=>setTimeout(r));last=Date.now()}};
+  const chunked=async(a,b,full,arr=u)=>{for(let o=a;o<b;o+=C){test(dec.decode(arr.subarray(o,Math.min(b,o+C+OV))),full);await tick()}};
+  const find=(nd,from)=>{let i=from;const n=nd.length;for(;;){i=u.indexOf(nd[0],i);if(i<0||i+n>N)return -1;let ok=true;for(let k=1;k<n;k++)if(u[i+k]!==nd[k]){ok=false;break}if(ok)return i;i++}};
+  const ST=[115,116,114,101,97,109],ES=[101,110,100,115,116,114,101,97,109],ws=c=>c===32||c===10||c===13||c===9||c===12||c===0;
+  const startOK=i=>{if(i>=3&&u[i-3]===101&&u[i-2]===110&&u[i-1]===100)return false;let k=i-1;while(k>0&&ws(u[k]))k--;if(!(u[k]===62&&u[k-1]===62))return false;
+    return u[i+6]===10||(u[i+6]===13&&u[i+7]===10)};
+  let pos=0,budget=64<<20;
+  while(pos<N){
+    let i=find(ST,pos);while(i>=0&&!startOK(i))i=find(ST,i+6);
+    if(i<0){await chunked(pos,N,true);break}
+    await chunked(pos,i,true);
+    let dt=dec.decode(u.subarray(Math.max(pos,i-3000),i));dt=dt.slice(dt.lastIndexOf('obj')+3);
+    const ds=i+(u[i+6]===13?8:7),lm=/\/Length\s+(\d+)(?!\d)(?!\s+\d+\s+R)/.exec(dt),L=lm?+lm[1]:-1;
+    let end=-1;
+    if(L>=0&&ds+L<=N){let k=ds+L;while(k<N&&k<ds+L+4&&ws(u[k]))k++;if(ES.every((b,x)=>u[k+x]===b))end=ds+L}
+    if(end<0){const e=find(ES,ds);end=e<0?N:e}
+    if(/\/Type\s*\/ObjStm/.test(dt)){
+      if(/\/Filter\s*(?:\[\s*)?\/(?:FlateDecode|Fl)(?![A-Za-z])/.test(dt)){const o=await inflate(u.subarray(ds,end));if(o)await chunked(0,o.length,true,o);else out.unscanned=true}
+      else if(!/\/Filter/.test(dt))await chunked(ds,end,true);
+      else out.unscanned=true;
+    }else if(!/\/Subtype\s*\/Image|\/(?:DCT|JPX|CCITTFax|JBIG2)Decode/.test(dt)&&(budget-=end-ds)>0)await chunked(ds,end,false);
+    pos=end;
+  }
+}
+async function pdfScan(pdf,out){
+  if(pdf.numPages>MAX_PAGES){out.fatal=`It has ${pdf.numPages} pages, more than the ${MAX_PAGES} Folio accepts.`;return}
+  try{const js=await pdf.getJavaScript();if(js&&js.length)out.flags.add('js')}catch(e){}
+  try{const a=await pdf.getAttachments();if(a&&Object.keys(a).length)out.flags.add('embed')}catch(e){}
+}
+const flagList=o=>[...[...o.flags].map(k=>RISK.find(r=>r[0]===k)[1]),...o.odd];
+class Refused extends Error{constructor(m,fatal){super(m);this.name='FolioRefused';this.fatal=fatal}}
+async function sha256(buf){try{if(!crypto?.subtle)return'';return[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return''}}
+/* open: parse with the hardened options. quiet=true means no questions: risky files are skipped. */
+async function vet(buf,name,quiet){
+  const o=await rawScan(buf);
+  if(o.fatal)throw new Refused(o.fatal,true);
+  const nm=niceName(name);
+  const askRisk=async()=>{const l=flagList(o);if(!l.length)return true;if(quiet)throw new Refused('Skipped: '+l.join(', '),false);
+    return ask('Unusual PDF',`“${nm}” contains ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}.\n\nFolio never runs a PDF’s code, so it can’t act on any of this, but real books almost never have it. Only add it if you trust where it came from.`,'Add anyway',{no:'Don’t add',focusNo:true})};
+  if(flagList(o).length&&!(await askRisk()))return null;
+  let pdf;try{pdf=await L.getDocument({data:new Uint8Array(buf.slice(0)),...OPTS}).promise}catch(e){throw e}
+  const before=o.flags.size;await pdfScan(pdf,o);
+  if(o.fatal){pdf.destroy();throw new Refused(o.fatal,true)}
+  if(o.flags.size>before&&!(await askRisk())){pdf.destroy();return null}
+  return{pdf,safe:{v:flagList(o).length?'warn':'ok',notes:flagList(o),at:Date.now(),sha:await sha256(buf)}};
+}
 /* ---------- library ---------- */
 let books=[];const Q={q:'',f:'all',s:'recent'};
 const hues=['#12343b','#7a2e1f','#2d3a6b','#4b3a2a','#5a2a4a','#1f4d3a','#33363d'];
@@ -371,6 +522,7 @@ const pct=b=>b.opened?Math.min(100,Math.round(b.page/b.n*100)):null;
 const done=b=>b.opened&&b.page>=b.n;
 function cover(b){if(b.cover)return`<img src="${esc(b.cover)}" alt="">`;const t=T[parseInt(hash(b.id),36)%T.length];return`<div class="fb" style="background:${t.bg};color:${t.fg};--fa:${t.acc}"><span class="fbt">${esc(b.title)}</span><i></i><span class="fba">${esc(b.author||'')}</span></div>`}
 function leftText(b,p=b.page){const pages=b.n-p;if(pages<=0)return'End of book';if(b.turns>=3){const m=Math.round(pages*(b.secs/b.turns)/60);if(m<1)return'Under a minute left';return m<60?`${m} min left in book`:`${Math.floor(m/60)} hr ${m%60} min left in book`}return`${pages} page${pages>1?'s':''} left`}
+const chOf=(list,p)=>{let c=null;for(const t of list||[])if(t.p&&t.p<=p&&(!c||t.p>=c.p))c=t;return c};
 const tidy=t=>t.replace(/\s*[\(\[][^)\]]{1,40}[\)\]]\s*$/,'').trim()||t;
 function niceName(n){return tidy(n.replace(/\.pdf$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim())}
 function cleanTitle(t){t=(t||'').trim();if(!t||t.length<2||/^(untitled|microsoft|document\d*$|title$)|\.(docx?|pdf|indd|tex)$/i.test(t))return'';return tidy(t)}
@@ -399,12 +551,13 @@ let ti=(()=>{const d=new Date();return(d.getFullYear()*400+d.getMonth()*32+d.get
 function theme(i,fade){
   ti=(i+T.length)%T.length;const t=T[ti],band=$('#heroBand'),art=$('#art');
   band.style.setProperty('--hbg',t.bg);band.style.setProperty('--hfg',t.fg);band.style.setProperty('--hacc',t.acc);
-  const put=()=>{art.innerHTML=`<svg viewBox="0 0 400 290" role="img" aria-label="A simple drawing of an idea from ${esc(t.who)}">${t.svg}</svg><figcaption><q>${esc(t.q)}</q><span>${esc(t.who)}${t.src?', '+esc(t.src):''}</span></figcaption>`;art.classList.remove('fade')};
-  if(fade){art.classList.add('fade');setTimeout(put,450)}else put();
+  const put=()=>{const qt=$('#qt');if(qt){qt.innerHTML=`<q>${esc(t.q)}</q> <span>— ${esc(t.who)}</span>`;qt.classList.remove('fade')}art.innerHTML=`<svg viewBox="0 0 400 290" role="img" aria-label="A simple drawing of an idea from ${esc(t.who)}">${t.svg}</svg><figcaption><q>${esc(t.q)}</q><span>${esc(t.who)}${t.src?', '+esc(t.src):''}</span></figcaption>`;art.classList.remove('fade')};
+  if(fade){art.classList.add('fade');$('#qt')?.classList.add('fade');setTimeout(put,450)}else put();
   $('#dots').innerHTML=T.map((x,j)=>`<button data-th="${j}" aria-label="${esc(x.who)}" aria-current="${j===ti}"></button>`).join('');
 }
+const HERO_THEMES=false; /* keep the home hero plain for now. Set to true to bring back the rotating thinkers. */
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function rotate(){clearInterval(rotT);if(!calm)rotT=setInterval(()=>{if(!document.hidden&&!rd.classList.contains('on'))theme(ti+1,true)},11000)}
+function rotate(){clearInterval(rotT);if(HERO_THEMES&&!calm)rotT=setInterval(()=>{if(!document.hidden&&!rd.classList.contains('on'))theme(ti+1,true)},11000)}
 $('#dots').onclick=e=>{const b=e.target.closest('[data-th]');if(b){theme(+b.dataset.th,true);rotate()}};
 function greet(){const h=new Date().getHours();return`${h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}`}
 const fmtH=s=>s<3600?`${Math.round(s/60)} min`:`${(s/3600).toFixed(1)} hr`;
@@ -417,41 +570,49 @@ function renderLib(){
     const cur=books.filter(b=>b.opened&&!done(b)).sort((a,b)=>b.opened-a.opened)[0];
     const h=cur||[...books].sort((a,b)=>b.added-a.added)[0];const p=pct(h)||0;
     const secs=books.reduce((s,b)=>s+(b.secs||0),0),fin=books.filter(done).length;
-    hero.innerHTML=`<div class="hi">${greet()}</div><div class="cont"><button class="cvx" data-open="${esc(h.id)}" aria-label="Open ${esc(h.title)}">${cover(h)}</button><div><small>${cur?'Continue reading':'Newly added'}</small><h1>${esc(h.title)}</h1><div class="au">${esc(h.author||`${h.n} pages`)}</div></div></div><div class="bar"><s style="width:${p}%"></s></div><div class="st">${cur?`Page ${h.page} of ${h.n} · ${esc(leftText(h))}`:`${h.n} pages · not started`}</div><button class="btn" data-open="${esc(h.id)}">${cur?'Resume':'Start reading'}</button><div class="stats"><div><b>${books.length}</b>on the shelf</div><div><b>${fin}</b>finished</div><div><b>${fmtH(secs)}</b>spent reading</div></div>`;
+    hero.innerHTML=`<div class="hi">${greet()}</div><div class="cont"><button class="cvx" data-open="${esc(h.id)}" aria-label="Open ${esc(h.title)}">${cover(h)}</button><div><small>${cur?'Continue reading':'Newly added'}</small><h1>${esc(h.title)}</h1><div class="au">${esc(h.author||`${h.n} pages`)}</div>${cur&&h.ch?.length?(c=>c?`<div class="hch">${esc(c.t)}</div>`:'')(chOf(h.ch,h.page)):''}</div></div><div class="bar"><s style="width:${p}%"></s></div><div class="st">${cur?`Page ${h.page} of ${h.n} · ${esc(leftText(h))}`:`${h.n} pages · not started`}</div><button class="btn" data-open="${esc(h.id)}">${cur?'Resume':'Start reading'}</button><div class="stats"><div><b>${books.length}</b>on the shelf</div><div><b>${fin}</b>finished</div><div><b>${fmtH(secs)}</b>spent reading</div></div>`;
   }
   const q=Q.q.toLowerCase();
   const list=books.filter(b=>(Q.f==='all'||(Q.f==='reading'&&b.opened&&!done(b))||(Q.f==='new'&&!b.opened)||(Q.f==='done'&&done(b)))&&(!q||(b.title+' '+b.author).toLowerCase().includes(q)))
     .sort(Q.s==='title'?(a,b)=>a.title.localeCompare(b.title):Q.s==='added'?(a,b)=>b.added-a.added:(a,b)=>(b.opened||b.added)-(a.opened||a.added));
   $('#count').textContent=books.length?`${books.length} book${books.length>1?'s':''}`:'';
   $('#libMain').style.display=books.length?'':'none';
-  $('#grid').innerHTML=list.map(b=>{const p=pct(b);return`<article class="bk"><button class="open" data-open="${esc(b.id)}" aria-label="Open ${esc(b.title)}"><div class="cv">${cover(b)}</div></button><div class="meta"><b>${esc(b.title)}</b><span>${esc(b.author||`${b.n} pages`)}</span><div class="pr">${p==null?'<em>New</em>':done(b)?'Finished':`<i><s style="width:${p}%"></s></i>${p}%`}</div></div><button class="more" data-del="${esc(b.id)}" aria-label="Remove ${esc(b.title)}"><svg class="i" viewBox="0 0 24 24" style="stroke-width:3"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></article>`}).join('')||'<p class="none">No books match.</p>';
-  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===Q.f));
+  const mob=innerWidth<520;
+  $('#grid').innerHTML=list.map(b=>{const p=pct(b),k=parseInt(hash(b.id),36),t=SP[k%SP.length],h=(mob?158:184)+k%5*(mob?8:10),w=Math.round(Math.min(72,Math.max(36,28+(b.n||100)*.07)));
+    return`<article class="bk" style="--w:${w}px;--h:${h}px"><button class="spine" data-open="${esc(b.id)}" style="--sb:${t[0]};--sf:${t[1]}" aria-label="Open ${esc(b.title)}${b.author?', '+esc(b.author):''}${p==null?', new':done(b)?', finished':`, ${p}% read`}" title="${esc(b.title)}"><b>${esc(b.title)}</b><span>${esc(b.author||'')}</span></button>${p!=null&&!done(b)?'<i class="rib"></i>':''}<button class="x" data-del="${esc(b.id)}" aria-label="Remove ${esc(b.title)}"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;stroke-width:2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button></article>`}).join('')||'<p class="none">No books match.</p>';
+  $('#grid').classList.toggle('edit',edit);$('#editB').setAttribute('aria-pressed',edit);$('#editB').textContent=edit?'Done':'Edit';
+  document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===Q.f));
 }
+let edit=false;
+const SP=[['#12343b','#efe6d2'],['#7a2e1f','#f6e3d0'],['#2d3a6b','#e8e4f4'],['#e9e1cf','#2b2620'],['#4b3a2a','#f1e4cc'],['#5a2a4a','#f6e2ee'],['#1f4d3a','#e6f0e3'],['#c99a2e','#2a2112'],['#33363d','#ecebe8'],['#d8d3c8','#3a2f25'],['#8a4b2a','#fbeadb']];
+let shT,mobW=innerWidth<520;addEventListener('resize',()=>{clearTimeout(shT);shT=setTimeout(()=>{if((innerWidth<520)!==mobW){mobW=innerWidth<520;if(!rd.classList.contains('on'))renderLib()}},150)});
 
 async function thumb(pdf){const p=await pdf.getPage(1),v=p.getViewport({scale:1}),vp=p.getViewport({scale:360/v.width}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const ctx=c.getContext('2d',{willReadFrequently:true});await p.render({canvasContext:ctx,viewport:vp}).promise;
   const d=ctx.getImageData(0,0,c.width,c.height).data;let ink=0;for(let i=0;i<d.length;i+=16)if(d[i]+d[i+1]+d[i+2]<690)ink++;
   if(ink/(d.length/16)<.03)return'';
   return c.toDataURL('image/jpeg',.82)}
-async function addOne(f){
+async function addOne(f,quiet){
   const id='b'+hash(f.name+f.size);
-  if(books.some(b=>b.id===id)){toast(`“${niceName(f.name)}” is already on your shelf`);return 0}
+  if(books.some(b=>b.id===id)){if(!quiet)toast(`“${niceName(f.name)}” is already on your shelf`);return 0}
+  if(f.size>MAX_BYTES)throw new Refused(`The file is ${mb(f.size)}, bigger than the ${mb(MAX_BYTES)} Folio accepts.`,true);
   const buf=await f.arrayBuffer();
-  const pdf=await L.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
+  const v=await vet(buf,f.name,quiet);if(!v)return 0;
+  const{pdf,safe}=v;
   const meta=await pdf.getMetadata().catch(()=>({}));
   let cv='';try{cv=await thumb(pdf)}catch(e){}
-  const b={id,name:f.name,title:cleanTitle(meta.info?.Title)||niceName(f.name),author:(meta.info?.Author||'').trim(),n:pdf.numPages,cover:cv,page:1,marks:[],hl:[],added:Date.now(),opened:0,secs:0,turns:0};
+  const b={id,name:f.name,title:cleanTitle(meta.info?.Title)||niceName(f.name),author:(meta.info?.Author||'').trim(),n:pdf.numPages,cover:cv,page:1,marks:[],hl:[],added:Date.now(),opened:0,secs:0,turns:0,safe};
   pdf.destroy();
-  await S.putFile(id,buf);await S.put(b);books.push(b);return 1;
+  await S.putFile(id,buf);await S.put(b);books.push(b);return safe.v==='ok'?1:2;
 }
 async function addFiles(list){
   if(!L){toast('The PDF engine didn’t load. Check your connection and reload.');return}
   const fs=[...list].filter(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name));
   if(!fs.length){toast('Folio reads PDF files only');return}
-  let ok=0;
-  for(let i=0;i<fs.length;i++){const f=fs[i];toast(`Adding ${fs.length>1?`${i+1} of ${fs.length}: `:''}${niceName(f.name)}…`,true);
-    try{ok+=await addOne(f)}catch(e){toast(e?.name==='PasswordException'?`“${niceName(f.name)}” is password-protected`:e?.name==='QuotaExceededError'?'Out of storage space on this device':`Couldn’t open “${niceName(f.name)}”`);await new Promise(r=>setTimeout(r,1600))}
+  let ok=0,warn=0;
+  for(let i=0;i<fs.length;i++){const f=fs[i];toast(`Checking ${fs.length>1?`${i+1} of ${fs.length}: `:''}${niceName(f.name)}…`,true);
+    try{const r=await addOne(f);if(r)ok++;if(r===2)warn++}catch(e){if(e?.name==='FolioRefused'){$('#toast').classList.remove('on');await ask(e.fatal?'Not added':'Skipped',`“${niceName(f.name)}”\n${e.message}`,'OK',{info:true})}else toast(e?.name==='PasswordException'?`“${niceName(f.name)}” is password-protected`:e?.name==='QuotaExceededError'?'Out of storage space on this device':`Couldn’t open “${niceName(f.name)}”`);await new Promise(r=>setTimeout(r,1600))}
     renderLib()}
-  if(ok)toast(ok>1?`Added ${ok} books`:'Added to your shelf');
+  if(ok)toast((ok>1?`Added ${ok} books`:'Added to your shelf')+(warn?' (with warnings)':' · safety check passed'));
 }
 
 /* ---------- reader ---------- */
@@ -459,15 +620,16 @@ const R={book:null,pdf:null,page:1,n:1,toc:[],seq:0,task:null,t0:0,text:{},chrom
 const rd=$('#rd');
 let saveT;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(()=>R.book&&S.put(R.book),600)};
 let hideT;
-function chrome(on,auto){R.chrome=on;rd.classList.toggle('chrome',on);clearTimeout(hideT);if(on&&auto)hideT=setTimeout(()=>{if(!busy())chrome(false)},2600)}
+let hov=false,hovT;
+function chrome(on,auto){R.chrome=on;hov=false;clearTimeout(hovT);rd.classList.toggle('chrome',on);clearTimeout(hideT);if(on&&auto)hideT=setTimeout(()=>{if(!busy())chrome(false)},2600)}
 const busy=()=>['#sheet','#pop','#hle'].some(x=>$(x).classList.contains('on'));
 
 async function openBook(id,page){
   const b=books.find(x=>x.id===id);if(!b||!L)return;
   let buf;try{buf=await S.file(id)}catch(e){}
   if(!buf){toast('This book’s file is missing. Try adding it again.');return}
-  try{R.pdf=await L.getDocument({data:new Uint8Array(buf.slice(0))}).promise}catch(e){toast('Couldn’t open this PDF');return}
-  R.book=b;R.n=R.pdf.numPages;b.n=R.n;R.page=Math.min(Math.max(page||b.page||1,1),R.n);R.toc=[];R.text={};R.blocks=null;R.noText=false;R.tpos=null;R.tN=0;R.ts=0;R.t0=Date.now();
+  try{R.pdf=await L.getDocument({data:new Uint8Array(buf.slice(0)),...OPTS}).promise}catch(e){toast('Couldn’t open this PDF');return}
+  R.book=b;R.n=R.pdf.numPages;b.n=R.n;R.page=Math.min(Math.max(page||b.page||1,1),R.n);R.toc=[];R.tocSrc='';R.bp=null;R.text={};R.blocks=null;R.noText=false;R.tpos=null;R.tN=0;R.ts=0;R.t0=Date.now();
   b.opened=Date.now();b.marks=b.marks||[];b.hl=b.hl||[];S.put(b);
   $('#rtitle').textContent=b.title;$('#sl').max=R.n;
   rd.classList.add('on');document.body.style.overflow='hidden';
@@ -481,43 +643,78 @@ function closeBook(){
 }
 function tick(np){const b=R.book;if(!b)return;const now=Date.now(),dt=Math.min((now-R.t0)/1000,120);if(np===R.page+1&&dt>2){b.secs+=dt;b.turns++}R.t0=now}
 function setPage(p){p=Math.min(Math.max(p,1),R.n);if(p===R.page)return false;tick(p);R.page=p;R.book.page=p;saveSoon();ui();return true}
-const M=()=>P.mode==='text'&&R.noText?(P.tf==='scroll'?'scroll':'page'):P.mode;
+const M=()=>P.mode==='text'&&R.noText?(P.tf==='scroll'?'scroll':'page'):P.mode==='two'&&innerWidth<700?'page':P.mode;
+const spread=p=>M()!=='two'?[p]:p<=1?[1]:(l=>l+1<=R.n?[l,l+1]:[l])(p%2===0?p:p-1);
+const spl=p=>spread(p)[0];
 const TS=()=>rd.classList.contains('tscroll');
-function go(p){const d=p>R.page?1:-1;if(M()==='text'&&TS()){const e=R.tpos?.find(x=>x.p>=p);if(e)$('#txv').scrollTop=e.el.offsetTop-8;return}if(M()==='text'){txShow(screenOf(Math.min(Math.max(p,1),R.n)),d);return}if(!setPage(p))return;if(M()==='page')renderPage(d);else scrollTo(p)}
-function turn(d){if(M()==='text'&&TS()){const v=$('#txv');v.scrollBy({top:d*v.clientHeight*.9,behavior:'smooth'});return}if(M()==='text')txShow(R.ts+d,d);else go(R.page+d)}
+function go(p){const d=p>R.page?1:-1;if(M()==='text'&&TS()){const e=R.tpos?.find(x=>x.p>=p);if(e)$('#txv').scrollTop=e.el.offsetTop-8;return}if(M()==='text'){txShow(screenOf(Math.min(Math.max(p,1),R.n)),d);return}if(M()==='two')p=spl(p);if(!setPage(p))return;if(M()==='page'||M()==='two')renderPage(d);else scrollTo(p)}
+function turn(d){if(M()==='text'&&TS()){const v=$('#txv');v.scrollBy({top:d*v.clientHeight*.9,behavior:'smooth'});return}if(M()==='text')txShow(R.ts+d,d);else if(M()==='two'){const sp=spread(R.page);go(d>0?sp[sp.length-1]+1:sp[0]-1)}else go(R.page+d)}
 
 function applyPrefs(){
   const m=M();
   rd.dataset.th=P.th;rd.classList.toggle('scroll',m==='scroll');rd.classList.toggle('text',m==='text');
-  $('#txtOpts').hidden=m!=='text';$('#pdfOpts').hidden=m==='text';$('#fsV').textContent=P.fs+' px';
+  $('#scanNote').hidden=!R.noText;$('#txtOpts').hidden=m!=='text';$('#pdfOpts').hidden=m==='text';$('#fsV').textContent=P.fs+' px';$('#zV').textContent=Math.round((P.pz||1)*100)+'%';rd.classList.toggle('zoomed',m!=='text'&&(P.pz||1)>1);
   [['tfSeg',P.tf],['ffSeg',P.ff],['lhSeg',String(P.lh)],['mgSeg',P.mg]].forEach(([id,v])=>document.querySelectorAll('#'+id+' button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.v===v)));
   document.querySelectorAll('.th').forEach(t=>t.setAttribute('aria-pressed',t.dataset.th===P.th));
   document.querySelectorAll('#modeSeg button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.v===P.mode));
   document.querySelectorAll('#trimSeg button').forEach(t=>t.setAttribute('aria-pressed',(t.dataset.v==='1')===P.trim));
   document.querySelectorAll('#fitSeg button').forEach(t=>{t.setAttribute('aria-pressed',t.dataset.v===P.fit);t.disabled=m==='scroll'});
   if(!R.pdf)return;
-  if(m==='page'){io?.disconnect();$('#sc').innerHTML='';renderPage(0)}
+  rd.classList.toggle('two',m==='two');
+  if(m==='page'||m==='two'){io?.disconnect();$('#sc').innerHTML='';renderPage(0)}
   else if(m==='scroll'){$('#pgv').innerHTML='';buildScroll()}
   else{io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';if(R.tpos)relayout();else buildText()}
   ui();
 }
 
 async function renderPage(dir){
-  const my=++R.seq,p=await R.pdf.getPage(R.page);if(my!==R.seq)return;
-  const st=$('#st'),cs=getComputedStyle(st),W=st.clientWidth-32,H=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const bx=await box(p,R.page);if(my!==R.seq)return;
-  const s=P.fit==='width'?Math.min(W,1000)/bx.w:Math.min(W/bx.w,H/bx.h);
-  const dpr=Math.min(window.devicePixelRatio||1,2.5),k=s*dpr,vp=p.getViewport({scale:k,offsetX:-bx.x*k,offsetY:-bx.y*k});
-  const c=document.createElement('canvas');c.width=Math.floor(bx.w*k);c.height=Math.floor(bx.h*k);c.style.width=Math.floor(bx.w*s)+'px';c.style.height=Math.floor(bx.h*s)+'px';
-  if(R.task)try{R.task.cancel()}catch(e){}
-  R.task=p.render({canvasContext:c.getContext('2d'),viewport:vp});
-  try{await R.task.promise}catch(e){return}
+  const my=++R.seq,nums=spread(R.page),pgs=await Promise.all(nums.map(n=>R.pdf.getPage(n)));if(my!==R.seq)return;
+  const st=$('#st'),cs=getComputedStyle(st),gap=nums.length>1?6:0,W=st.clientWidth-32-gap,H=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const bxs=[];for(let k=0;k<nums.length;k++){if(nums.length>1){const v=pgs[k].getViewport({scale:1});bxs.push({x:0,y:0,w:v.width,h:v.height})}else bxs.push(await box(pgs[k],nums[k]))}if(my!==R.seq)return;
+  const sw=bxs.reduce((a,b)=>a+b.w,0),mh=Math.max(...bxs.map(b=>b.h));
+  const s=(P.fit==='width'?Math.min(W,nums.length>1?1800:1000)/sw:Math.min(W/sw,H/mh))*(P.pz||1);
+  const dpr=Math.min(window.devicePixelRatio||1,2.5),k=s*dpr;
+  for(const t of R.tasks||[])try{t.cancel()}catch(e){}
+  const cvs=pgs.map((pg,n)=>{const bx=bxs[n],vp=pg.getViewport({scale:k,offsetX:-bx.x*k,offsetY:-bx.y*k});
+    const c=document.createElement('canvas');c.width=Math.floor(bx.w*k);c.height=Math.floor(bx.h*k);const cw=Math.floor(bx.w*s),ch=Math.floor(bx.h*s);c.style.width=cw+'px';c.style.height=ch+'px';
+    const w=document.createElement('div');w.className='pgw';w.dataset.pn=nums[n];w.style.width=cw+'px';w.style.height=ch+'px';w.append(c);
+    return{c,w,pg,bx,t:pg.render({canvasContext:c.getContext('2d'),viewport:vp})}});
+  R.tasks=cvs.map(x=>x.t);R.task=R.tasks[0];
+  try{await Promise.all(R.tasks.map(t=>t.promise))}catch(e){return}
   if(my!==R.seq)return;
-  if(dir)c.className=dir>0?'in-r':'in-l';
-  $('#pgv').replaceChildren(c);st.scrollTop=0;
+  if(dir)cvs.forEach(x=>x.w.className='pgw '+(dir>0?'in-r':'in-l'));
+  $('#pgv').replaceChildren(...cvs.map(x=>x.w));st.scrollTop=0;
+  cvs.forEach(x=>textLayer(x.w,x.pg,s,x.bx));
 }
 
 /* ---------- text mode: pull words out of the PDF and re-lay them like an ebook ---------- */
+const CHRE=/^(?:(?:chapter|chap\.|book|part|canto|letter|volume|vol\.|act|stave|section)\s+(?:[0-9]+|[ivxlcdm]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[a-z]+teen|twenty[a-z-]*|thirty[a-z-]*|forty[a-z-]*|fifty[a-z-]*|first|second|third|[a-z]+th|the\s+[a-z]+)\b|(?:preface|introduction|prologue|epilogue|foreword|afterword|conclusion|appendix|postscript)\b[.:]?\s*$)/i;
+function getBlocks(id){
+  if(R.blocks)return Promise.resolve(R.blocks);if(R.bp)return R.bp;
+  const pr=R.bp=(async()=>{
+    let bl=null;try{bl=await S.file(id+':txt3')}catch(e){}
+    if(!Array.isArray(bl)){bl=await extract(id);if(!bl)return null;try{await S.putFile(id+':txt3',bl);S.delFile(id+':txt');S.delFile(id+':txt2')}catch(e){}}
+    if(R.book?.id!==id)return null;R.blocks=bl;tocFromText();return bl;
+  })().finally(()=>{if(R.bp===pr)R.bp=null});
+  return pr;
+}
+function tocFromText(){
+  if(!R.blocks||R.tocSrc==='pdf')return;
+  let hs=R.blocks.filter(b=>b.k==='h').filter((b,i,a)=>!i||a[i-1].p!==b.p);
+  if(hs.length>150)hs=hs.filter(b=>CHRE.test(b.t));
+  const toc=hs.length>=2?hs.map(b=>({t:clip(b.t,90),d:0,p:b.p,bi:R.blocks.indexOf(b)})):[];
+  R.toc=toc;R.tocSrc=toc.length?'text':'';
+  if(R.book){R.book.ch=toc.map(({t,p})=>({t,p}));R.book.chSrc=R.tocSrc;S.put(R.book)}
+  markChapters();ui();if($('#sheet').classList.contains('on')&&curTab==='toc')sheet('toc');
+}
+function markChapters(){
+  const v=$('#txv'),kids=v.children;if(!R.blocks||kids.length!==R.blocks.length)return;
+  const set=new Set();
+  if(R.tocSrc==='text')R.toc.forEach(t=>set.add(t.bi));
+  else if(R.tocSrc==='pdf'){const pg=new Set(R.toc.filter(t=>t.d<=(R.chd||0)&&t.p).map(t=>t.p));R.blocks.forEach((b,i)=>{if(b.k==='h'&&pg.has(b.p)){set.add(i);pg.delete(b.p)}})}
+  let ch=false;for(let i=0;i<kids.length;i++){const on=set.has(i);if(kids[i].classList.contains('ch')!==on){kids[i].classList.toggle('ch',on);ch=true}}
+  if(ch&&M()==='text'&&R.tpos)relayout();
+}
 async function extract(id){
   const pdf=R.pdf,pages=[],v=$('#txv');
   for(let i=1;i<=R.n;i++){
@@ -530,24 +727,32 @@ async function extract(id){
       let L=null;for(let k=lines.length-1;k>=Math.max(0,lines.length-4);k--)if(Math.abs(lines[k].y-y)<h*.5){L=lines[k];break}
       if(!L){L={y,x,xe:x,h,t:''};lines.push(L)}
       if(L.t&&!/\s$/.test(L.t)&&!/^\s/.test(it.str)&&x-L.xe>h*.12)L.t+=' ';
-      if(x<L.x)L.x=x;L.t+=it.str;L.xe=Math.max(L.xe,x+(it.width||0));L.h=Math.max(L.h,h);
+      if(x<L.x)L.x=x;L.t+=it.str;L.xe=Math.max(L.xe,x+(it.width||0));L.h=Math.max(L.h,h);L.y=y;
     }
     lines.forEach(l=>l.t=l.t.replace(/\s+/g,' ').trim());
     pages.push(lines.filter(l=>l.t).sort((a,b)=>b.y-a.y||a.x-b.x));
     if(i%4===0&&M()==='text')v.innerHTML=`<p class="prep">Preparing text… ${Math.round(i/R.n*100)}%</p>`;
   }
-  const norm=t=>t.toLowerCase().replace(/\d+/g,'#').trim(),cnt={};
-  for(const ls of pages)new Set([ls[0],ls[1],ls[ls.length-1],ls[ls.length-2]].filter(Boolean).map(l=>norm(l.t))).forEach(k=>cnt[k]=(cnt[k]||0)+1);
-  const rep=k=>cnt[k]>=3&&cnt[k]>=pages.length*.2,all=pages.flat(),q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(a.length*f)]};
+  const norm=t=>t.toLowerCase().replace(/\d+/g,'#').trim(),cnt={},cntR={};
+  for(const ls of pages){const e=[ls[0],ls[1],ls[ls.length-1],ls[ls.length-2]].filter(Boolean);new Set(e.map(l=>norm(l.t))).forEach(k=>cnt[k]=(cnt[k]||0)+1);new Set(e.map(l=>l.t.toLowerCase())).forEach(k=>cntR[k]=(cntR[k]||0)+1)}
+  const rep=k=>cnt[k]>=3&&cnt[k]>=pages.length*.2,repR=k=>cntR[k]>=3&&cntR[k]>=pages.length*.2,all=pages.flat(),q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(a.length*f)]};
   const body=q(all.map(l=>l.h),.5)||10,bl=all.filter(l=>Math.abs(l.h-body)<body*.15);
   const full=q(bl.map(l=>l.xe-l.x),.8)||300,left=q(bl.map(l=>l.x),.2)||0;
+  /* the left margin differs between facing pages, so measure it page by page */
+  const pl=pages.map(ls=>{const xs=ls.filter(l=>Math.abs(l.h-body)<body*.15).map(l=>l.x);return xs.length>=4?q(xs,.25):left});
   const gaps=[];pages.forEach(ls=>{for(let k=1;k<ls.length;k++){const g=ls[k-1].y-ls[k].y;if(g>0&&g<body*3)gaps.push(g)}});
-  const lg=q(gaps,.5)||body*1.3,end=/[.!?:"”’)\]]$/;
-  const out=[];let cur=null,prev=null;
-  pages.forEach((ls,pi)=>{const pn=pi+1;ls.forEach((l,li)=>{
-    if((li<2||li>=ls.length-2)&&(/^\s*(\d+|[ivxlc]{1,6})\s*$/i.test(l.t)||rep(norm(l.t))))return;
-    if(l.h>body*1.25&&l.t.length<140){
-      if(cur&&cur.k==='h'&&prev&&prev.pg===pn&&prev.y-l.y<l.h*2.2)cur.t+=' '+l.t;else{cur={k:'h',t:l.t,p:pn};out.push(cur)}
+  const lg=q(gaps,.5)||body*1.3,end=/[.!?:"”’)\]]$/,cntB={};
+  for(const ls of pages)new Set([ls[0],ls[1],ls[ls.length-1],ls[ls.length-2]].filter(l=>l&&l.h>body*1.25).map(l=>l.t.toLowerCase())).forEach(k=>cntB[k]=(cntB[k]||0)+1);
+  const repB=k=>cntB[k]>=3&&cntB[k]>=pages.length*.2,cx=left+full/2;
+  const out=[];let cur=null,prev=null,lastH=null;
+  pages.forEach((ls,pi)=>{const pn=pi+1,left=pl[pi];ls.forEach((l,li)=>{
+    const big=l.h>body*1.25&&l.t.length<140,nx=ls[li+1],pv=ls[li-1],w=l.xe-l.x;
+    const cen=!big&&li<4&&l.t.length<70&&/[a-z]/i.test(l.t)&&w<full*.88&&Math.abs((l.x+l.xe)/2-cx)<body*1.5&&(!/[a-z]/.test(l.t)||(m=>m.filter(x=>/^[A-Z0-9]/.test(x)).length>=m.length*.6)(l.t.split(/\s+/).filter(x=>x.length>3)))&&(!nx||l.y-nx.y>lg*1.5)&&(!pv||li<2||pv.y-l.y>lg*1.5)&&!/[,;]$/.test(l.t);
+    const chl=!big&&l.t.length<90&&(cen||CHRE.test(l.t)&&(!prev||prev.pg!==pn||end.test(prev.t)||prev.w<full*.72));
+    if((li<2||li>=ls.length-2)&&((!big&&/^\s*(\d+|[ivxlc]{1,6})\s*$/i.test(l.t))||(big?repB(l.t.toLowerCase()):chl?repR(l.t.toLowerCase()):rep(norm(l.t)))))return;
+    if((big||chl)&&lastH&&(li<2||li>=ls.length-2)&&pn>lastH.p&&l.t.toLowerCase()===lastH.t)return; /* same heading again at the top of a later page: a running header */
+    if(big||chl){
+      if(cur&&cur.k==='h'&&prev&&prev.pg===pn&&prev.y-l.y<l.h*2.2)cur.t+=' '+l.t;else{cur={k:'h',t:l.t,p:pn};out.push(cur);lastH={t:l.t.toLowerCase(),p:pn}}
       prev={y:l.y,t:l.t,w:full,pg:pn};return}
     let np=!cur||cur.k==='h';
     if(!np&&prev){
@@ -566,15 +771,14 @@ async function buildText(){
   const v=$('#txv'),id=R.book.id;
   if(!R.blocks){
     v.innerHTML='<p class="prep">Preparing text…</p>';
-    let bl=null;try{bl=await S.file(id+':txt')}catch(e){}
-    if(!Array.isArray(bl)){bl=await extract(id);if(!bl)return;try{await S.putFile(id+':txt',bl)}catch(e){}}
-    if(R.book?.id!==id)return;R.blocks=bl;
+    const bl=await getBlocks(id);if(!bl||R.book?.id!==id)return;
     const chars=bl.reduce((n,b)=>n+b.t.length,0);
     if(chars<Math.max(400,R.n*60)){R.noText=true;toast('This PDF is pictures of pages, not text, so showing the original pages');applyPrefs();return}
   }
   if(M()!=='text')return;
   v.innerHTML=R.blocks.map(b=>b.k==='h'?`<h3 data-p="${b.p}">${esc(b.t)}</h3>`:`<p data-p="${b.p}">${esc(b.t)}</p>`).join('');
   paintHl();
+  R.tpos=null;markChapters();
   txLayout(R.page,null);
   document.fonts?.ready.then(()=>{if(M()==='text'&&R.tpos)relayout()});
 }
@@ -631,7 +835,7 @@ async function box(p,n){
 }
 let io,W0=0;
 async function buildScroll(){
-  const sc=$('#sc');W0=Math.min(sc.clientWidth-24,1000);
+  const sc=$('#sc');W0=Math.round(Math.min(sc.clientWidth-24,1000)*(P.pz||1));
   const v=(await R.pdf.getPage(1)).getViewport({scale:1}),h=Math.round(W0*v.height/v.width);
   sc.innerHTML=Array.from({length:R.n},(_,i)=>`<div class="pg" data-p="${i+1}" style="width:${W0}px;height:${h}px"></div>`).join('');
   io?.disconnect();
@@ -645,7 +849,44 @@ async function draw(el){
   el.style.height=Math.round(bx.h*s)+'px';
   const c=document.createElement('canvas');c.width=Math.floor(bx.w*k);c.height=Math.floor(bx.h*k);
   try{await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}catch(e){return}
-  if(el.dataset.r===tok)el.replaceChildren(c);
+  if(el.dataset.r===tok){el.replaceChildren(c);textLayer(el,p,s,bx)}
+}
+/* selectable text over the page picture (Single, Continuous, Two pages) + highlight rectangles */
+async function textLayer(w,pg,s,bx){
+  if(!L?.TextLayer||w.querySelector('.tl'))return;
+  const hr=document.createElement('div');hr.className='hlr';
+  const tl=document.createElement('div');tl.className='tl';tl.style.setProperty('--scale-factor',s);tl.style.left=(-bx.x*s)+'px';tl.style.top=(-bx.y*s)+'px';
+  w.append(hr,tl);
+  try{await new L.TextLayer({textContentSource:pg.streamTextContent(),container:tl,viewport:pg.getViewport({scale:s})}).render()}catch(e){tl.remove();return}
+  if(w.isConnected)paintPage(w);
+}
+const strip=t=>t.replace(/\s+/g,'');
+function rangeAt(tl,a,z){
+  const wk=document.createTreeWalker(tl,NodeFilter.SHOW_TEXT);let pos=0,n,r=document.createRange(),ok=false;
+  while(n=wk.nextNode()){const l=n.length;if(!ok&&a<pos+l){r.setStart(n,Math.max(0,a-pos));ok=true}if(ok&&z<=pos+l){r.setEnd(n,Math.max(0,z-pos));return r}pos+=l}
+  if(!ok)return null;const last=tl.lastChild;r.setEndAfter(last);return r;
+}
+/* where does highlight h sit on this page's text? [a,z] in the text layer, or null */
+function hlSpan(h,tl){
+  const txt=tl.textContent,q=strip(h.t||'');if(!q)return null;
+  if(h.pa&&h.pa[1]<=txt.length&&strip(txt.slice(h.pa[0],h.pa[1]))===q)return h.pa;
+  const map=[];let st='';for(let i=0;i<txt.length;i++)if(!/\s/.test(txt[i])){map.push(i);st+=txt[i]}
+  const key=q.slice(0,40),j=st.indexOf(key);if(j<0)return null;
+  const e=Math.min(st.length,j+q.length);return[map[j],map[e-1]+1];
+}
+function paintPage(w){
+  const tl=w.querySelector('.tl'),hr=w.querySelector('.hlr');if(!tl||!hr)return;hr.replaceChildren();
+  const pn=+(w.dataset.pn||w.dataset.p),wr=w.getBoundingClientRect();
+  for(const h of R.book?.hl||[]){
+    if(h.p!==pn)continue;const sp=hlSpan(h,tl);if(!sp)continue;const r=rangeAt(tl,sp[0],sp[1]);if(!r)continue;
+    for(const q of r.getClientRects()){if(q.width<2||q.height<2)continue;const d=document.createElement('div');d.className='hr '+h.c+(h.n?' nt':'');d.dataset.h=h.id;
+      d.style.cssText=`left:${q.left-wr.left}px;top:${q.top-wr.top}px;width:${q.width}px;height:${q.height}px`;hr.append(d)}
+  }
+}
+const repaintAll=()=>document.querySelectorAll('#pgv .pgw,#sc .pg').forEach(w=>{if(w.querySelector('.tl'))paintPage(w)});
+function hlHit(e){
+  for(const d of document.querySelectorAll('#pgv .hr,#sc .hr')){const q=d.getBoundingClientRect();if(e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom)return d.dataset.h}
+  return null;
 }
 function scrollTo(p){const el=$(`#sc .pg[data-p="${p}"]`);if(el)$('#sc').scrollTop=el.offsetTop-60}
 let raf=0;
@@ -653,18 +894,23 @@ $('#sc').addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(
 
 /* contents */
 async function loadToc(id){
-  const o=await R.pdf.getOutline().catch(()=>null);if(!o||R.book?.id!==id)return;
+  const o=await R.pdf.getOutline().catch(()=>null);if(R.book?.id!==id)return;
+  const pages=o?.length?(await Promise.all(o.slice(0,6).map(async it=>{try{let d=it.dest;if(typeof d==='string')d=await R.pdf.getDestination(d);return Array.isArray(d)&&d[0]!=null?1:0}catch(e){return 0}}))).reduce((a,b)=>a+b,0):0;
+  if(R.book?.id!==id)return;
+  const named=o?.length?o.filter(it=>/[a-z]{2}/i.test(it.title||'')&&!/^\s*(page\s*)?\d+\s*$/i.test(it.title)).length:0;
+  if(!o?.length||(o.length<3&&!o.some(it=>it.items?.length>=2))||!pages||named<o.length/2){const b=R.book;if(b.ch?.length&&b.chSrc==='text'&&!R.toc.length){R.toc=b.ch.map(c=>({...c,d:0}));ui()}if(R.noText===false)getBlocks(id);return}
   const out=[];
   const walk=async(items,d)=>{for(const it of items){let pg=null;try{let dest=it.dest;if(typeof dest==='string')dest=await R.pdf.getDestination(dest);if(Array.isArray(dest)&&dest[0]!=null)pg=typeof dest[0]==='object'?await R.pdf.getPageIndex(dest[0])+1:Number.isInteger(dest[0])?dest[0]+1:null}catch(e){}out.push({t:it.title,d,p:pg});if(it.items?.length&&d<2)await walk(it.items,d+1)}};
-  await walk(o,0);if(R.book?.id!==id)return;R.toc=out;ui();if($('#sheet').classList.contains('on'))sheet(curTab);
+  await walk(o,0);if(R.book?.id!==id)return;R.toc=out;R.tocSrc='pdf';R.chd=out.filter(t=>t.d===0&&t.p).length>=2?0:1;R.book.ch=out.filter(t=>t.d<=R.chd&&t.p).map(({t,p})=>({t,p}));R.book.chSrc='pdf';S.put(R.book);markChapters();ui();if($('#sheet').classList.contains('on'))sheet(curTab);
 }
 function chapter(p){let c=null;for(const t of R.toc)if(t.p&&t.p<=p&&(!c||t.p>=c.p))c=t;return c}
+function edge(p){const n=Math.max(R.n,2),f=Math.min(1,Math.max(0,(p-1)/(n-1)));$('#eL').style.flexGrow=f;$('#eR').style.flexGrow=1-f;$('#edge').style.width=`clamp(140px,${Math.round(60+R.n*.6)}px,100%)`}
 function ui(){
   const b=R.book;if(!b)return;const p=R.page,c=chapter(p);
   let chLeft='';if(c){const nx=R.toc.filter(t=>t.p>p).map(t=>t.p);if(nx.length){const k=Math.min(...nx)-p;chLeft=` · ${k} page${k>1?'s':''} left in chapter`}}
   $('#chap').textContent=c?c.t:b.title;
-  $('#sl').value=p;$('#pg').textContent=`Page ${p} of ${R.n}${chLeft}`;$('#left').textContent=leftText(b);
-  $('#pnum').textContent=M()==='text'&&R.tpos?`${Math.max(0,Math.round(R.tpct||0))}% · page ${p} of ${R.n}`:`${p} of ${R.n}`;
+  $('#sl').value=p;edge(p);const sp=spread(p),lab=sp.length>1?`${sp[0]}–${sp[1]}`:p;$('#pg').textContent=`Page ${lab}`;$('#left').textContent=chLeft?chLeft.slice(3):leftText(b);
+  $('#pnum').textContent=`page ${lab}${chLeft}`;
   $('#mk').classList.toggle('on',b.marks.includes(p));
 }
 
@@ -673,9 +919,11 @@ let curTab='toc',findQ='',findTok=0,findRes=[],findMsg='';
 function sheet(t){
   curTab=t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));
   const sb=$('#sb'),c=chapter(R.page);
-  if(t==='toc'){sb.innerHTML=R.toc.length?R.toc.map(x=>`<button class="row${x===c?' cur':''}" ${x.p?`data-go="${x.p}"`:''} style="padding-left:${20+x.d*18}px"><span>${esc(x.t)}</span><span>${x.p??''}</span></button>`).join(''):`<p class="msg">This PDF has no table of contents. Use the slider or Search to find your way.</p>`;sb.querySelector('.cur')?.scrollIntoView({block:'center'})}
-  else if(t==='marks'){const m=[...R.book.marks].sort((a,b)=>a-b);sb.innerHTML=m.length?m.map(p=>`<button class="row" data-go="${p}"><span>Page ${p}<small>${esc(chapter(p)?.t||R.book.title)}</small></span><span>${Math.round(p/R.n*100)}%</span></button>`).join(''):`<p class="msg">No bookmarks yet. Tap the ribbon at the top to mark a page.</p>`}
-  else if(t==='notes'){const hs=sortHl(R.book);sb.innerHTML=hs.length?`<div class="nbar"><button id="nMd">Export as Markdown</button><button id="nCp">Copy all</button></div>`+hs.map(h=>`<div class="hrow"><button class="row" data-hgo="${esc(h.id)}"><span class="hq sw ${esc(h.c)}">${esc(clip(h.t,220))}${h.n?`<small>${esc(h.n)}</small>`:''}</span><span>${h.p}</span></button><button class="ib" data-hed="${esc(h.id)}" aria-label="Edit highlight"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></div>`).join(''):`<p class="msg">No highlights yet. ${M()==='text'?'Press and hold on a word, drag to select a passage, then pick a colour or add a note.':'Highlighting works in the Text layout. Switch to it under Aa, then press and hold on a word.'}</p>`}
+  if(t==='toc'){sb.innerHTML=(R.tocSrc==='text'?`<p class="tsrc">${R.toc.length} chapters found in the text</p>`:'')+(R.toc.length?R.toc.map(x=>`<button class="row${x===c?' cur':''}" ${x.p?`data-go="${x.p}"`:''} style="padding-left:${20+x.d*18}px"><span>${esc(x.t)}</span><span>${x.p??''}</span></button>`).join(''):(R.bp?`<p class="msg">Looking for chapters in the text…</p>`:`<p class="msg">No chapters found in this PDF. Use the slider or Search to find your way.</p>`));sb.querySelector('.cur')?.scrollIntoView({block:'center'})}
+  else if(t==='marks'){
+    const it=[...R.book.marks.map(p=>({p,m:1})),...sortHl(R.book).map(h=>({p:h.p,h}))].sort((a,b)=>a.p-b.p||(a.m?-1:1));
+    const hs=R.book.hl.length;
+    sb.innerHTML=it.length?(hs?`<div class="nbar"><button id="nMd">Export notes as Markdown</button><button id="nCp">Copy all</button></div>`:'')+it.map(x=>x.m?`<button class="row" data-go="${x.p}"><span>Page ${x.p}<small>${esc(chapter(x.p)?.t||R.book.title)}</small></span><span>${Math.round(x.p/R.n*100)}%</span></button>`:`<div class="hrow"><button class="row" data-hgo="${esc(x.h.id)}"><span class="hq sw ${esc(x.h.c)}">${esc(clip(x.h.t,220))}${x.h.n?`<small>${esc(x.h.n)}</small>`:''}</span><span>${x.h.p}</span></button><button class="ib" data-hed="${esc(x.h.id)}" aria-label="Edit highlight"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></button></div>`).join(''):`<p class="msg">No bookmarks or highlights yet. Tap the ribbon at the top to bookmark a page. To highlight, press and hold on a word (or drag with a mouse), then pick a colour or add a note.${R.noText?' This book is scanned pictures of pages, so there is no text to select; a copy with a text layer (OCR) would let you highlight.':''}</p>`}
   else{sb.innerHTML=`<label class="sf"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fq" type="search" placeholder="Search this book" value="${esc(findQ)}" aria-label="Search this book"></label><div id="fr"></div>`;showFind();const i=$('#fq');i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find(i.value)}});if(!findQ)setTimeout(()=>i.focus(),250)}
 }
 function showFind(){const fr=$('#fr');if(!fr)return;const ql=findQ.toLowerCase();fr.innerHTML=(findMsg?`<p class="msg">${esc(findMsg)}</p>`:'')+findRes.map(r=>{const i=r.s.toLowerCase().indexOf(ql);return`<button class="row" data-go="${r.p}"><span>${esc(r.s.slice(0,i))}<mark>${esc(r.s.slice(i,i+ql.length))}</mark>${esc(r.s.slice(i+ql.length))}</span><span>${r.p}</span></button>`}).join('')}
@@ -696,7 +944,7 @@ function closeSheets(){$('#sheet').classList.remove('on');$('#pop').classList.re
 /* ---------- highlights & notes (Text layout) ---------- */
 const clip=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+'…':t;
 const uid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function sortHl(b){return[...(b?.hl||[])].sort((x,y)=>x.b1-y.b1||x.s1-y.s1)}
+function sortHl(b){return[...(b?.hl||[])].sort((x,y)=>x.p-y.p||(x.b1||0)-(y.b1||0)||(x.s1||0)-(y.s1||0)||(x.pa?.[0]||0)-(y.pa?.[0]||0))}
 function wrapIn(el,a,z,h){
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),segs=[];let pos=0,n;
   while(n=w.nextNode()){const l=n.length,x=Math.max(a,pos),y=Math.min(z,pos+l);if(x<y)segs.push([n,x-pos,y-pos]);pos+=l}
@@ -728,18 +976,40 @@ const selSoon=()=>{clearTimeout(selT);selT=setTimeout(selCheck,180)};
 document.addEventListener('selectionchange',selSoon);
 function selCheck(){
   const bar=$('#selBar'),s=getSelection();
-  if(!R.book||M()!=='text'||!R.tpos||!s.rangeCount||s.isCollapsed||busy()){bar.classList.remove('on');return}
-  const r=s.getRangeAt(0);if(!$('#txv').contains(r.commonAncestorContainer)){bar.classList.remove('on');return}
-  const a=anchorOf(r);if(!a){bar.classList.remove('on');return}
+  if(!R.book||(M()==='text'&&!R.tpos)||!s.rangeCount||s.isCollapsed||busy()){bar.classList.remove('on');return}
+  const r=s.getRangeAt(0);let a;
+  if(M()==='text'){if(!$('#txv').contains(r.commonAncestorContainer)){bar.classList.remove('on');return}a=anchorOf(r)}
+  else a=pageAnchor(r);if(!a){bar.classList.remove('on');return}
   selA=a;const rs=r.getClientRects(),last=rs[rs.length-1]||r.getBoundingClientRect(),first=rs[0]||last;
   bar.classList.add('on');const bw=bar.offsetWidth,bh=bar.offsetHeight;
   let top=last.bottom+14;if(top+bh>innerHeight-20)top=Math.max(10,first.top-bh-60);
   bar.style.top=top+'px';bar.style.left=Math.min(Math.max(8,(last.left+last.right)/2-bw/2),innerWidth-bw-8)+'px';
 }
+function spanText(tl,r){
+  let out='',pv=null;
+  for(const sp of tl.querySelectorAll('span:not(.markedContent)')){
+    if(!r.intersectsNode(sp))continue;
+    const q=document.createRange();q.selectNodeContents(sp);
+    if(r.compareBoundaryPoints(Range.START_TO_START,q)>0)q.setStart(r.startContainer,r.startOffset);
+    if(r.compareBoundaryPoints(Range.END_TO_END,q)<0)q.setEnd(r.endContainer,r.endOffset);
+    const x=q.toString();if(!x)continue;const b=sp.getBoundingClientRect();
+    if(pv&&!/\s$/.test(out)&&!/^\s/.test(x)&&(b.left-pv.right>b.height*.18||b.top>pv.bottom-b.height*.5))out+=' ';
+    out+=x;pv=b;
+  }
+  return out;
+}
+function pageAnchor(r){
+  const sc=r.startContainer,el=sc.nodeType===1?sc:sc.parentNode,tl=el.closest?.('.tl');if(!tl)return null;
+  const w=tl.parentNode,rr=r.cloneRange();if(!tl.contains(rr.endContainer))rr.setEnd(tl,tl.childNodes.length);
+  const pre=document.createRange();pre.selectNodeContents(tl);pre.setEnd(rr.startContainer,rr.startOffset);
+  const a=pre.toString().length,z=a+rr.toString().length;if(z<=a)return null;
+  const t=nrm(spanText(tl,rr));if(!t)return null;
+  return{p:+(w.dataset.pn||w.dataset.p),pa:[a,z],t:t.slice(0,5000)};
+}
 function addHl(c,note){
   const a=selA,b=R.book;if(!a||!b)return null;
-  const h={id:uid(),...a,c,n:'',p:R.blocks?.[a.b1]?.p||R.page,at:Date.now()};
-  b.hl.push(h);S.put(b);wrapHl(h);P.hc=c;saveP();
+  const h={id:uid(),...a,c,n:'',p:a.p||R.blocks?.[a.b1]?.p||R.page,at:Date.now()};
+  b.hl.push(h);S.put(b);if(M()==='text')wrapHl(h);else repaintAll();P.hc=c;saveP();
   getSelection().removeAllRanges();selA=null;$('#selBar').classList.remove('on');
   if(note)hleOpen(h.id);else toast('Highlighted');return h;
 }
@@ -758,12 +1028,12 @@ function hleOpen(id){
 }
 function hleSave(){
   const h=R.book?.hl.find(x=>x.id===hleId);if(!h)return;const n=$('#hleN').value.trim();
-  if(n!==(h.n||'')){h.n=n;S.put(R.book);document.querySelectorAll(`#txv .hl[data-h="${h.id}"]`).forEach(m=>m.classList.toggle('nt',!!n))}
+  if(n!==(h.n||'')){h.n=n;S.put(R.book);document.querySelectorAll(`#txv .hl[data-h="${h.id}"]`).forEach(m=>m.classList.toggle('nt',!!n));repaintAll()}
 }
-function hleClose(){hleSave();hleId=null;$('#hle').classList.remove('on');$('#scrim').classList.remove('on');$('#hleN').blur();if($('#sheet').dataset.back){delete $('#sheet').dataset.back;openSheet('notes')}}
-$('#hleC').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c,h=R.book?.hl.find(x=>x.id===hleId);if(!c||!h)return;h.c=c;P.hc=c;saveP();S.put(R.book);$('#hleQ').className='sw '+c;document.querySelectorAll('#hleC button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));document.querySelectorAll(`#txv .hl[data-h="${h.id}"]`).forEach(m=>m.className='hl '+c+(h.n?' nt':''))};
+function hleClose(){hleSave();hleId=null;$('#hle').classList.remove('on');$('#scrim').classList.remove('on');$('#hleN').blur();if($('#sheet').dataset.back){delete $('#sheet').dataset.back;openSheet('marks')}}
+$('#hleC').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c,h=R.book?.hl.find(x=>x.id===hleId);if(!c||!h)return;h.c=c;P.hc=c;saveP();S.put(R.book);$('#hleQ').className='sw '+c;document.querySelectorAll('#hleC button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));document.querySelectorAll(`#txv .hl[data-h="${h.id}"]`).forEach(m=>m.className='hl '+c+(h.n?' nt':''));repaintAll()};
 $('#hleOk').onclick=hleClose;
-$('#hleDel').onclick=()=>{const b=R.book,i=b?.hl.findIndex(x=>x.id===hleId);if(i==null||i<0)return;unwrapHl(hleId);b.hl.splice(i,1);S.put(b);hleId=null;hleClose();toast('Highlight deleted')};
+$('#hleDel').onclick=()=>{const b=R.book,i=b?.hl.findIndex(x=>x.id===hleId);if(i==null||i<0)return;unwrapHl(hleId);b.hl.splice(i,1);S.put(b);repaintAll();hleId=null;hleClose();toast('Highlight deleted')};
 function goHl(id){
   const h=R.book?.hl.find(x=>x.id===id);if(!h)return;
   const m=M()==='text'&&R.tpos&&$(`#txv .hl[data-h="${id}"]`);if(!m){go(h.p);return}
@@ -782,10 +1052,85 @@ function mdAll(){const d=new Date();return`# Highlights from Folio\n\nExported $
 const fname=t=>t.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim().slice(0,80)||'Folio';
 async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied');return true}catch(e){toast('Couldn’t copy here');return false}}
 
+
+/* ---------- zoom: pinch, ctrl/cmd + scroll, cmd +/-/0 ---------- */
+const ZS=[.75,1,1.25,1.5,2,2.5,3];let zT;
+function zoomBy(d){
+  if(!R.pdf)return;
+  if(M()==='text'){const fs=d?Math.min(34,Math.max(14,P.fs+2*d)):20;if(fs===P.fs)return;P.fs=fs;toast(`Text size ${fs} px`)}
+  else{let i=ZS.indexOf(P.pz||1);if(i<0)i=1;const z=d?ZS[Math.min(ZS.length-1,Math.max(0,i+d))]:1;if(z===(P.pz||1))return;P.pz=z;toast(`Zoom ${Math.round(z*100)}%`)}
+  saveP();$('#fsV').textContent=P.fs+' px';$('#zV').textContent=Math.round(P.pz*100)+'%';
+  clearTimeout(zT);zT=setTimeout(applyPrefs,140);
+}
+$('#zDn').onclick=()=>zoomBy(-1);$('#zUp').onclick=()=>zoomBy(1);
+let zAcc=0;
+rd.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zAcc+=e.deltaY;if(Math.abs(zAcc)>=40){zoomBy(zAcc<0?1:-1);zAcc=0}},{passive:false});
+const fine=matchMedia('(pointer:fine)');let g0=1;
+rd.addEventListener('gesturestart',e=>{if(fine.matches){e.preventDefault();g0=1}});
+rd.addEventListener('gesturechange',e=>{if(!fine.matches)return;e.preventDefault();if(e.scale/g0>1.18){zoomBy(1);g0=e.scale}else if(e.scale/g0<.85){zoomBy(-1);g0=e.scale}});
+
+/* ---------- mouse near the top or bottom shows the bars ---------- */
+rd.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||busy())return;
+  const near=e.clientY<72||e.clientY>innerHeight-96||e.target.closest('.rb');
+  if(near){clearTimeout(hovT);if(!R.chrome)chrome(true);else clearTimeout(hideT);hov=true}
+  else if(hov&&R.chrome){clearTimeout(hovT);hovT=setTimeout(()=>{if(hov&&!busy())chrome(false)},600)}
+});
+rd.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&hov&&R.chrome&&!busy()){clearTimeout(hovT);hovT=setTimeout(()=>{if(hov)chrome(false)},600)}});
+
+/* ---------- right-click menu: the views a PDF reader offers ---------- */
+const mac=/Mac/.test(navigator.platform),mod=mac?'⌘':'Ctrl ';
+function cmItems(){
+  const m=P.mode,pdf=!R.noText;
+  const chk=(v)=>m===v;
+  return[
+   ['view','text','Text (reflowed)',chk('text'),'',!pdf&&false],['view','page','Single page',chk('page')],['view','scroll','Continuous scroll',chk('scroll')],['view','two','Two pages',chk('two'),'',innerWidth<700],
+   '-',
+   ['zoom','in','Zoom in',false,mod+'+'],['zoom','out','Zoom out',false,mod+'−'],['zoom','reset','Actual size',false,mod+'0'],
+   ['fit','page','Fit whole page',P.fit==='page'&&m!=='text','',m==='text'||m==='scroll'],['fit','width','Fit width',P.fit==='width'&&m!=='text','',m==='text'||m==='scroll'],
+   '-',
+   ['act','mark',R.book?.marks.includes(R.page)?'Remove bookmark':'Bookmark this page',false,''],['act','toc','Contents and notes',false,''],['act','aa','Display settings',false,'']
+  ];
+}
+function cmOpen(x,y){
+  const cm=$('#cm');cm.innerHTML=cmItems().map(it=>it==='-'?'<hr>':`<button role="menuitemradio" aria-checked="${!!it[3]}" data-k="${it[0]}" data-v="${it[1]}"${it[5]?' disabled':''}>${esc(it[2])}${it[4]?`<kbd>${esc(it[4])}</kbd>`:''}</button>`).join('');
+  cm.classList.add('on');const w=cm.offsetWidth,h=cm.offsetHeight;cm.style.left=Math.max(6,Math.min(x,innerWidth-w-6))+'px';cm.style.top=Math.max(6,Math.min(y,innerHeight-h-6))+'px';cm.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+}
+const cmClose=()=>$('#cm').classList.remove('on');
+rd.addEventListener('contextmenu',e=>{
+  if(matchMedia('(pointer:coarse)').matches||e.target.closest('input,textarea,.sheet,.pop,.hle,.rb,.cm'))return;
+  if(hasSel()||e.target.closest('.hl'))return;
+  e.preventDefault();cmOpen(e.clientX,e.clientY);
+});
+$('#cm').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,v=b.dataset.v;cmClose();
+  if(k==='view'){if(v!==P.mode){P.mode=v;saveP();applyPrefs()}}
+  else if(k==='zoom')zoomBy(v==='in'?1:v==='out'?-1:0);
+  else if(k==='fit'){P.fit=v;saveP();applyPrefs()}
+  else if(v==='mark')$('#mk').click();
+  else if(v==='toc')openSheet('toc');
+  else if(v==='aa')$('#aaB').click();
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#cm'))cmClose()},true);
+addEventListener('blur',cmClose);
+$('#cm').addEventListener('keydown',e=>{const bs=[...$('#cm').querySelectorAll('button:not(:disabled)')],i=bs.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();bs[(i+1)%bs.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();bs[(i-1+bs.length)%bs.length].focus()}else if(e.key==='Escape'){e.stopPropagation();cmClose()}});
 /* ---------- immersive scrolling: everything else disappears ---------- */
 let mvT;
 function quiet(){if(R.chrome&&!busy())chrome(false);rd.classList.add('moving');clearTimeout(mvT);mvT=setTimeout(()=>rd.classList.remove('moving'),1100)}
-for(const el of [$('#txv'),$('#sc')]){const f=()=>{if(el.id==='sc'||TS())quiet()};el.addEventListener('touchmove',f,{passive:true});el.addEventListener('wheel',f,{passive:true})}
+/* scrolling down hides everything; scrolling back up a little brings the bars back, like Safari and Apple Books */
+let uT=0,upAcc=0;const lastY=new Map();
+for(const el of [$('#txv'),$('#sc')]){
+  const u=()=>{uT=Date.now()};
+  el.addEventListener('touchstart',u,{passive:true});el.addEventListener('touchmove',u,{passive:true});el.addEventListener('touchend',u,{passive:true});
+  el.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)u()},{passive:true});
+  el.addEventListener('scroll',()=>{
+    const y=el.scrollTop,d=y-(lastY.get(el)??y);lastY.set(el,y);
+    if(!d||Date.now()-uT>1500||!(el.id==='sc'||TS())||busy())return;
+    if(d>0){upAcc=0;quiet()}
+    else{upAcc-=d;rd.classList.add('moving');clearTimeout(mvT);mvT=setTimeout(()=>rd.classList.remove('moving'),1100);if(upAcc>50&&!R.chrome)chrome(true)}
+  },{passive:true});
+}
 
 /* ---------- saving files: Claude download, share sheet, or plain download ---------- */
 let DLp;
@@ -802,6 +1147,44 @@ async function saveOut(data,name,type){
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true;
 }
 
+
+/* ---------- linked folder: read-only access to one folder, new PDFs there join the shelf ---------- */
+const fsOK=()=>'showDirectoryPicker' in window&&(()=>{try{return window.top===window}catch(e){return false}})();
+let fdH=null,fdBusy=false;
+async function fdLoad(){try{fdH=(await S.file('folder:handle'))||null}catch(e){fdH=null}fdUI()}
+function fdUI(){
+  const ok=fsOK();$('#fdLink').hidden=!ok||!!fdH;$('#fdSync').hidden=!fdH;$('#fdOff').hidden=!fdH;
+  $('#fdP').textContent=!ok?(window.top!==window?'Linking a folder works when Folio is opened from its own web address in Chrome or Edge on a computer. It isn’t available inside Claude, in Safari or on iPhone. Add PDFs and backups still work everywhere.':'Linking a folder needs Chrome or Edge on a computer. Safari and iPhone don’t allow it, but Add PDFs and backups still work.')
+    :fdH?`Linked to “${fdH.name}”. New PDFs saved there are added when you open Folio or come back to it. Folio can only read this folder.`
+    :'Pick a folder once, such as Documents › Folio, and any PDF you save there joins your shelf. Folio can only read that folder, and nothing is uploaded.';
+}
+async function fdFiles(dir,depth=0,out=[]){for await(const h of dir.values()){if(h.kind==='file'&&/\.pdf$/i.test(h.name))out.push(h);else if(h.kind==='directory'&&depth<2)await fdFiles(h,depth+1,out)}return out}
+async function fdSync(ask){
+  if(!fdH||fdBusy||!L)return;
+  let perm='prompt';try{perm=await fdH.queryPermission({mode:'read'});if(perm!=='granted'&&ask)perm=await fdH.requestPermission({mode:'read'})}catch(e){}
+  if(perm!=='granted'){if(!ask)toast('Open Backup and tap Check for new books to reconnect your folder');return}
+  fdBusy=true;let added=0;const skip=[];
+  try{
+    const hs=await fdFiles(fdH);
+    for(const h of hs){const f=await h.getFile();if(books.some(b=>b.id==='b'+hash(f.name+f.size)))continue;
+      toast(`Adding ${niceName(f.name)} from ${fdH.name}…`,true);
+      try{added+=(await addOne(f,true))?1:0}catch(e){if(e?.name==='FolioRefused')skip.push(f.name)}}
+    renderLib();
+    const seen=(()=>{try{return new Set(JSON.parse(localStorage.getItem('folio:skipped')||'[]'))}catch(e){return new Set()}})(),fresh=skip.filter(x=>!seen.has(x));
+    if(fresh.length){try{localStorage.setItem('folio:skipped',JSON.stringify([...seen,...fresh].slice(-200)))}catch(e){}}
+    const sk=fresh.length?` Skipped ${fresh.length} that failed the safety check: ${fresh.slice(0,2).map(x=>'“'+clip(niceName(x),24)+'”').join(', ')}.`:'';
+    if(added||sk)toast((added?`Added ${added} book${added>1?'s':''} from “${fdH.name}”.`:'')+sk);else if(ask)toast(`No new PDFs in “${fdH.name}”`);
+  }catch(e){toast('Couldn’t read the linked folder. Try linking it again.')}
+  fdBusy=false;
+}
+$('#fdLink').onclick=async()=>{
+  try{fdH=await window.showDirectoryPicker({id:'folio',mode:'read'})}catch(e){if(e?.name!=='AbortError')toast('This browser wouldn’t let Folio open a folder');return}
+  try{await S.putFile('folder:handle',fdH)}catch(e){}
+  fdUI();fdSync(true);
+};
+$('#fdSync').onclick=()=>fdSync(true);
+$('#fdOff').onclick=async()=>{await S.delFile('folder:handle');fdH=null;fdUI();toast('Folder unlinked. Your books stay on the shelf.')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&fdH&&!rd.classList.contains('on'))fdSync(false)});
 /* ---------- backup & restore: one .zip with every PDF plus a manifest ---------- */
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 async function crc32(u){let c=~0;for(let i=0;i<u.length;i++){c=CRCT[(c^u[i])&255]^(c>>>8);if((i&0x3fffff)===0x3fffff)await new Promise(r=>setTimeout(r))}return(~c)>>>0}
@@ -818,24 +1201,58 @@ async function makeZip(entries,prog){
   return new Blob([...parts,...cd,E.buffer],{type:'application/zip'});
 }
 async function readZip(f){
+  const bad=()=>{throw new Error('notzip')};
+  if(f.size<22||f.size>6*MAX_BYTES)bad();
   const tail=new DataView(await f.slice(Math.max(0,f.size-65557)).arrayBuffer());let e=-1;
   for(let i=tail.byteLength-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){e=i;break}
-  if(e<0)throw new Error('notzip');
+  if(e<0)bad();
   const n=tail.getUint16(e+10,true),cs=tail.getUint32(e+12,true),co=tail.getUint32(e+16,true);
-  const cd=new DataView(await f.slice(co,co+cs).arrayBuffer()),dec=new TextDecoder(),out={};let p=0;
-  for(let k=0;k<n&&p+46<=cd.byteLength;k++){
-    if(cd.getUint32(p,true)!==0x02014b50)break;
-    const meth=cd.getUint16(p+10,true),sz=cd.getUint32(p+20,true),nl=cd.getUint16(p+28,true),xl=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true),lo=cd.getUint32(p+42,true);
-    const name=dec.decode(new Uint8Array(cd.buffer,p+46,nl));out[name]={meth,sz,lo};p+=46+nl+xl+cl;
+  if(n===0xffff||cs===0xffffffff||co===0xffffffff||n>2100||co+cs>f.size||cs>4<<20)bad();
+  const cd=new DataView(await f.slice(co,co+cs).arrayBuffer()),dec=new TextDecoder('utf-8',{fatal:false}),ents=new Map();let p=0;
+  for(let k=0;k<n;k++){
+    if(p+46>cd.byteLength||cd.getUint32(p,true)!==0x02014b50)bad();
+    const flags=cd.getUint16(p+8,true),meth=cd.getUint16(p+10,true),crc=cd.getUint32(p+16,true),csz=cd.getUint32(p+20,true),sz=cd.getUint32(p+24,true),nl=cd.getUint16(p+28,true),xl=cd.getUint16(p+30,true),cl=cd.getUint16(p+32,true),lo=cd.getUint32(p+42,true);
+    if(p+46+nl>cd.byteLength)bad();
+    const name=dec.decode(new Uint8Array(cd.buffer,p+46+cd.byteOffset,nl));p+=46+nl+xl+cl;
+    if(ents.has(name))bad();
+    ents.set(name,{meth,crc,sz,csz,lo,enc:flags&1});
   }
-  out.get=async name=>{const x=out[name];if(!x)return null;if(x.meth!==0)throw new Error('packed');const lh=new DataView(await f.slice(x.lo,x.lo+30).arrayBuffer()),st=x.lo+30+lh.getUint16(26,true)+lh.getUint16(28,true);return f.slice(st,st+x.sz).arrayBuffer()};
-  return out;
+  return{
+    has:name=>ents.has(name),
+    /* only stored (uncompressed) entries of a sane size, with a valid header and a matching checksum */
+    async get(name,max){
+      const x=ents.get(name);if(!x)return null;
+      if(x.meth!==0||x.enc||x.sz!==x.csz||x.sz>max||x.lo+30+x.sz>f.size)throw new Error('bad entry');
+      const lh=new DataView(await f.slice(x.lo,x.lo+30).arrayBuffer());
+      if(lh.getUint32(0,true)!==0x04034b50)throw new Error('bad entry');
+      const st=x.lo+30+lh.getUint16(26,true)+lh.getUint16(28,true);if(st+x.sz>f.size)throw new Error('bad entry');
+      const buf=await f.slice(st,st+x.sz).arrayBuffer();
+      if(await crc32(new Uint8Array(buf))!==x.crc)throw new Error('checksum');
+      return buf;
+    }
+  };
 }
-const mb=n=>n<1e6?`${Math.max(1,Math.round(n/1e3))} KB`:`${(n/1e6).toFixed(n<1e7?1:0)} MB`;
+const str=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').slice(0,n):'';
+const num=(v,lo,hi,d)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,Math.round(v))):d;
+function cleanBook(b){
+  if(!b||typeof b!=='object'||typeof b.id!=='string'||!/^b[a-z0-9]{1,16}$/.test(b.id))return null;
+  const n=num(b.n,1,MAX_PAGES,1),r={id:b.id,name:str(b.name,300),title:str(b.title,300),author:str(b.author,200),n,
+    cover:typeof b.cover==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]{20,700000}$/.test(b.cover)?b.cover:'',
+    page:num(b.page,1,n,1),added:num(b.added,0,4e12,Date.now()),opened:num(b.opened,0,4e12,0),secs:num(b.secs,0,1e9,0),turns:num(b.turns,0,1e7,0),
+    marks:[...new Set((Array.isArray(b.marks)?b.marks:[]).slice(0,5000).map(x=>num(x,0,n,0)).filter(x=>x>=1))],hl:[],ch:[],chSrc:['pdf','text'].includes(b.chSrc)?b.chSrc:''};
+  if(!r.title)r.title=niceName(r.name)||'Untitled';
+  for(const h of(Array.isArray(b.hl)?b.hl:[]).slice(0,5000)){
+    if(!h||typeof h.id!=='string'||!/^h[a-z0-9]{3,24}$/.test(h.id)||!['y','g','b','p'].includes(h.c))continue;
+    const t=str(h.t,5000);if(!t)continue;
+    r.hl.push({...(Array.isArray(h.pa)&&h.pa.length===2?{pa:[num(h.pa[0],0,1e7,0),num(h.pa[1],0,1e7,0)]}:{}),id:h.id,b1:num(h.b1,0,1e7,0),s1:num(h.s1,0,1e8,0),b2:num(h.b2,0,1e7,0),e2:num(h.e2,0,1e8,0),t,c:h.c,n:str(h.n,5000),p:num(h.p,1,n,1),at:num(h.at,0,4e12,0)});
+  }
+  for(const c of(Array.isArray(b.ch)?b.ch:[]).slice(0,3000))if(c&&typeof c.t==='string')r.ch.push({t:str(c.t,160),p:num(c.p,1,n,1)});
+  return r;
+}
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 let bkBlob=null,bkName='';
 const bkS=t=>$('#bkS').textContent=t;
-function bkOpen(){bkBlob=null;$('#bkSave').textContent='Save backup';bkS('');$('#bkMd').hidden=!books.some(b=>b.hl?.length);$('#bkSave').disabled=!books.length;$('#bkm').classList.add('on');dlCap()}
+function bkOpen(){bkBlob=null;fdUI();$('#bkSave').textContent='Save backup';bkS('');$('#bkMd').hidden=!books.some(b=>b.hl?.length);$('#bkSave').disabled=!books.length;$('#bkm').classList.add('on');dlCap()}
 function bkClose(){$('#bkm').classList.remove('on');bkBlob=null}
 async function bkBuild(){
   const btn=$('#bkSave');btn.disabled=true;
@@ -859,18 +1276,26 @@ async function bkSaveClick(){
 }
 async function restore(f){
   let z,man;
-  try{z=await readZip(f);const j=await z.get('folio.json');if(!j)throw 0;man=JSON.parse(new TextDecoder().decode(j));if(man.app!=='Folio'||!Array.isArray(man.books))throw 0}
-  catch(e){bkS('That file isn’t a Folio backup. Pick the .zip that Folio saved.');return}
-  const n=man.books.length,news=man.books.filter(b=>!books.some(x=>x.id===b.id)).length;
-  const ok=await ask('Restore this backup?',`It has ${n} book${n>1?'s':''}${man.created?`, saved ${new Date(man.created).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}`:''}. ${news} new book${news===1?'':'s'} will be added. Books already here keep your furthest place, and their bookmarks and highlights are combined.`,'Restore');
+  try{z=await readZip(f);const j=await z.get('folio.json',8<<20);if(!j)throw 0;man=JSON.parse(new TextDecoder().decode(j));if(!man||man.app!=='Folio'||!Array.isArray(man.books)||man.books.length>1000)throw 0}
+  catch(e){bkS('That file isn’t a valid Folio backup. Pick the .zip that Folio saved. Nothing was changed.');return}
+  if(!L){bkS('The PDF engine didn’t load, so Folio can’t check the books. Reload and try again.');return}
+  const recs=man.books.map(cleanBook).filter(Boolean),n=recs.length;
+  if(!n){bkS('That backup has no books in it.');return}
+  const news=recs.filter(b=>!books.some(x=>x.id===b.id)).length;
+  const ok=await ask('Restore this backup?',`It has ${n} book${n>1?'s':''}${Number.isFinite(Date.parse(man.created))?`, saved ${new Date(man.created).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}`:''}. ${news} new book${news===1?'':'s'} will be added. Every PDF is safety-checked again first, and any that fail are skipped. Books already here keep your furthest place, and their bookmarks and highlights are combined.`,'Restore');
   if(!ok)return;
-  let added=0,merged=0,fail=0;
+  let added=0,merged=0,fail=0;const skipped=[];
   for(let i=0;i<n;i++){
-    const b=man.books[i];if(!b?.id||!/^[\w-]+$/.test(b.id)){fail++;continue}bkS(`Restoring ${i+1} of ${n}: ${clip(String(b.title||''),40)}`);
+    const b=recs[i];bkS(`Checking and restoring ${i+1} of ${n}: ${clip(b.title,40)}`);
     try{
       const cur=books.find(x=>x.id===b.id);let has=false;try{has=!!(cur&&await S.file(b.id))}catch(e){}
-      if(!has){const buf=b.file?await z.get(b.file):null;if(!buf){if(!cur)fail++;continue}await S.putFile(b.id,buf)}
-      const rec={...b};delete rec.file;rec.marks=Array.isArray(rec.marks)?rec.marks:[];rec.hl=Array.isArray(rec.hl)?rec.hl:[];
+      if(!has){
+        const buf=z.has(`books/${b.id}.pdf`)?await z.get(`books/${b.id}.pdf`,MAX_BYTES):null;if(!buf){if(!cur)fail++;continue}
+        let v;try{v=await vet(buf,b.name||b.title,true)}catch(e){if(e?.name==='FolioRefused'){skipped.push(b.title);continue}throw e}
+        if(!v){skipped.push(b.title);continue}
+        v.pdf.destroy();b.n=Math.min(b.n,MAX_PAGES);b.safe=v.safe;await S.putFile(b.id,buf);
+      }
+      const rec=b;
       if(cur){
         const keep=(cur.opened||0)>=(rec.opened||0)?cur:rec;
         const out={...rec,...cur,page:keep.page,opened:Math.max(cur.opened||0,rec.opened||0),secs:Math.max(cur.secs||0,rec.secs||0),turns:Math.max(cur.turns||0,rec.turns||0),marks:[...new Set([...(cur.marks||[]),...rec.marks])]};
@@ -879,9 +1304,9 @@ async function restore(f){
       }else{await S.put(rec);books.push(rec);added++}
     }catch(e){fail++;if(e?.name==='QuotaExceededError'){bkS('This device ran out of storage space while restoring.');break}}
   }
-  if(man.prefs&&typeof man.prefs==='object'){Object.assign(P,man.prefs);saveP()}
+  const pr=cleanPrefs(man.prefs);if(Object.keys(pr).length){Object.assign(P,pr);saveP()}
   renderLib();
-  bkS(`Restored. ${added} added${merged?`, ${merged} updated`:''}${fail?`, ${fail} couldn’t be restored`:''}.`);
+  bkS(`Restored. ${added} added${merged?`, ${merged} updated`:''}${fail?`, ${fail} couldn’t be restored`:''}.${skipped.length?` ${skipped.length} skipped by the safety check: ${skipped.slice(0,3).map(t=>'“'+clip(t,30)+'”').join(', ')}${skipped.length>3?'…':''}.`:''}`);
   toast(`Restored ${added+merged} book${added+merged===1?'':'s'}`);
 }
 $('#bkTop').onclick=bkOpen;
@@ -903,13 +1328,14 @@ document.addEventListener('click',async e=>{
   const he=e.target.closest('[data-hed]');if(he){closeSheets();$('#sheet').dataset.back='1';hleOpen(he.dataset.hed);return}
   if(e.target.closest('#nMd')){const b=R.book;saveOut(mdBook(b),`${fname(b.title)} highlights.md`,'text/markdown');return}
   if(e.target.closest('#nCp')){copyText(mdBook(R.book));return}
-  const o=e.target.closest('[data-open]');if(o)return openBook(o.dataset.open);
+  const o=e.target.closest('[data-open]');if(o){if(edit&&o.closest('#grid'))return;return openBook(o.dataset.open)}
   const d=e.target.closest('[data-del]');if(d){const b=books.find(x=>x.id===d.dataset.del);if(b&&await ask('Remove book?',`“${b.title}” and your place in it will be removed from this device.`)){await S.del(b.id).catch(()=>{});books=books.filter(x=>x!==b);renderLib();toast('Removed')}return}
   const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);if(innerWidth<700)closeSheets();chrome(true,true)}
 });
 $('#chips').onclick=e=>{const c=e.target.closest('.chip');if(c){Q.f=c.dataset.f;renderLib()}};
 $('#q').oninput=e=>{Q.q=e.target.value;renderLib()};
 $('#sort').onchange=e=>{Q.s=e.target.value;renderLib()};
+$('#editB').onclick=()=>{edit=!edit;renderLib()};
 
 $('#back').onclick=closeBook;
 $('#tocB').onclick=()=>openSheet('toc');
@@ -928,7 +1354,7 @@ $('#fsUp').onclick=()=>{P.fs=Math.min(34,P.fs+2);saveP();applyPrefs()};
 $('#trimSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!=null&&(v==='1')!==P.trim){P.trim=v==='1';saveP();applyPrefs()}};
 $('#fitSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v&&v!==P.fit){P.fit=v;saveP();applyPrefs()}};
 const sl=$('#sl');
-sl.oninput=()=>{const p=+sl.value,c=chapter(p);$('#pg').textContent=`Page ${p} of ${R.n}`;$('#chap').textContent=c?c.t:R.book.title;$('#left').textContent=leftText(R.book,p);chrome(true)};
+sl.oninput=()=>{const p=+sl.value,c=chapter(p);edge(p);$('#pg').textContent=`Page ${p}`;$('#chap').textContent=c?c.t:R.book.title;$('#left').textContent=leftText(R.book,p);chrome(true)};
 sl.onchange=()=>{go(+sl.value);chrome(true,true)};
 
 /* tap zones & swipe */
@@ -938,19 +1364,21 @@ const st=$('#st');
 for(const el of [st,$('#tx')]){
   el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;swiped=false;selAt=hasSel()});
   el.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(!selAt&&!hasSel()&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&(el!==st||st.scrollWidth<=st.clientWidth+2)&&!(el!==st&&TS())){swiped=true;turn(dx<0?1:-1)}});
-  el.addEventListener('click',e=>{if(swiped)return;if(el!==st){if(selAt||hasSel()){selAt=false;return}const m=e.target.closest('.hl');if(m){hleOpen(m.dataset.h);return}}if(el!==st&&TS()){chrome(!R.chrome);return}const x=e.clientX/innerWidth;if(x<.28)turn(-1);else if(x>.72)turn(1);else chrome(!R.chrome)});
+  el.addEventListener('click',e=>{if(swiped)return;if(selAt||hasSel()){selAt=false;return}{const hid=e.target.closest?.('.hl')?.dataset.h||(el===st?hlHit(e):null);if(hid){hleOpen(hid);return}}if(el!==st&&TS()){chrome(!R.chrome);return}const x=e.clientX/innerWidth;if(x<.28)turn(-1);else if(x>.72)turn(1);else chrome(!R.chrome)});
 }
-$('#sc').addEventListener('click',()=>chrome(!R.chrome));
+$('#sc').addEventListener('click',e=>{if(hasSel())return;const hid=hlHit(e);if(hid){hleOpen(hid);return}chrome(!R.chrome)});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('#bkm').classList.contains('on')){bkClose();return}
+  if(e.key==='Escape'&&$('#cm').classList.contains('on')){cmClose();return}
   if(!rd.classList.contains('on')||e.target.matches('input'))return;
   if(e.key==='Escape'){if($('#scrim').classList.contains('on'))closeSheets();else closeBook();return}
   if(e.target.matches('textarea'))return;
+  if((e.metaKey||e.ctrlKey)&&['=','+','-','_','0'].includes(e.key)){e.preventDefault();zoomBy(e.key==='0'?0:/[-_]/.test(e.key)?-1:1);return}
   if(M()==='scroll')return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();turn(1)}
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();turn(-1)}
 });
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!R.pdf)return;if(M()==='text')relayout();else if(M()==='page')renderPage(0);else if(Math.abs(Math.min($('#sc').clientWidth-24,1000)-W0)>20)buildScroll()},200)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!R.pdf)return;if(M()==='text')relayout();else if(M()==='page'||M()==='two')renderPage(0);else if(Math.abs(Math.min($('#sc').clientWidth-24,1000)*(P.pz||1)-W0)>20)buildScroll()},200)});
 addEventListener('pagehide',()=>{tick();if(R.book)S.put(R.book)});
 
 /* drag & drop */
@@ -965,11 +1393,13 @@ addEventListener('claude:export',e=>e.detail.setRows('#grid',books.map(b=>({Titl
 /* ---------- boot ---------- */
 async function start(d){
   d=d||{};Q.q=d.q||'';Q.f=d.f||'all';Q.s=d.s||'recent';$('#q').value=Q.q;$('#sort').value=Q.s;
-  theme(ti);rotate();
+  $('#heroBand').classList.toggle('plain',!HERO_THEMES);if(HERO_THEMES){theme(ti);rotate()}
   await dbOpen();
   try{books=(await S.all())||[]}catch(e){books=[]}
+  await libReady;L=window.pdfjsLib||null;
   renderLib();
   if(!L)toast('The PDF engine didn’t load. Check your connection and reload.');
+  fdLoad().then(()=>{if(fdH&&!d.open)fdSync(false)});
   if(d.open)openBook(d.open,d.page);
 }
 const hot=window.claude?.hot;
