@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -48,7 +48,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <header class="wrap top">
   <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>Folio</div>
   <div class="tacts"><button class="rbtn" id="bkTop" aria-label="Backup, restore and linked folder"><svg class="i" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg></button>
-  <button class="btn" id="addTop"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add PDFs</button></div>
+  <button class="btn" id="addTop"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add books</button></div>
 </header>
 
 <style>
@@ -139,7 +139,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
   </div>
   <div class="grid" id="grid"></div>
 </main>
-<input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="file" accept="application/pdf,.pdf,application/epub+zip,.epub" multiple hidden>
 
 <style>
 #rd{position:fixed;inset:0;z-index:30;display:none;background:var(--pg);color:var(--pi);--bar:color-mix(in srgb,var(--pg) 90%,transparent)}
@@ -215,6 +215,10 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #txv p{margin:0;text-indent:1.5em;orphans:2;widows:2}
 #txv h3{font-family:inherit;font-weight:600;font-size:1.3em;line-height:1.2;margin:1.1em 0 .8em;text-align:left;break-after:avoid}
 #txv h3+p,#txv p:first-child{text-indent:0}
+#txv p.vs{white-space:pre-line;text-indent:0;margin:.6em 0}
+#txv figure{margin:1.1em auto;text-align:center;break-inside:avoid;-webkit-column-break-inside:avoid}
+#txv figure img{max-width:100%;max-height:68vh;height:auto;object-fit:contain;border-radius:2px}
+#rd.epub #modeSeg,#rd.epub #layH{display:none}
 #txv .prep{text-align:center;opacity:.6;margin-top:30vh;font:15px "Inter Tight",sans-serif}
 .rb{position:absolute;left:0;right:0;z-index:3;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .25s,opacity .25s}
 .rt{top:0;display:flex;align-items:center;gap:2px;padding:calc(6px + var(--stp)) max(8px,var(--sr)) 6px max(8px,var(--sl));border-bottom:1px solid color-mix(in srgb,var(--pi) 10%,transparent)}
@@ -309,7 +313,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
       <button class="th" data-th="sepia" style="background:#f3e8d0;color:#4b3b28">Aa<small>Sepia</small></button>
       <button class="th" data-th="night" style="background:#1a1a1a;color:#d4d4d4">Aa<small>Night</small></button>
     </div>
-    <h3>Layout</h3>
+    <h3 id="layH">Layout</h3>
     <div class="seg" id="modeSeg"><button data-v="text">Text</button><button data-v="page">Single page</button><button data-v="scroll">Continuous</button><button data-v="two">Two pages</button></div>
     <div id="txtOpts">
     <h3>Reading</h3>
@@ -387,7 +391,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 <button class="x" id="bkX">Close</button></div></div>
 <input type="file" id="bkf" hidden>
 <div class="toast" id="toast" role="status"></div>
-<div class="drop" id="drop">Drop PDFs to add them</div>
+<div class="drop" id="drop">Drop PDFs or EPUBs to add them</div>
 
 <script type="importmap">{"imports":{"pdfjs":"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs","pdfjs-worker":"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"},"integrity":{"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs":"sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW","https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs":"sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6"}}</script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs" integrity="sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW" crossorigin="anonymous">
@@ -514,6 +518,194 @@ async function vet(buf,name,quiet){
   if(o.flags.size>before&&!(await askRisk())){pdf.destroy();return null}
   return{pdf,safe:{v:flagList(o).length?'warn':'ok',notes:flagList(o),at:Date.now(),sha:await sha256(buf)}};
 }
+/* ---------- EPUB: a zip of web pages. Folio never shows that HTML. It reads the text out of it and rebuilds the book itself. ---------- */
+const EP={bytes:150<<20,entries:4000,total:500<<20,doc:12<<20,img:15<<20,chars:30e6,imgs:400,docs:3000,pg:1500};
+const EPR={js:'scripts (JavaScript)',frame:'embedded frames, plug-ins or media',remote:'pictures, styles or scripts loaded from the internet',form:'forms'};
+const bad=m=>{throw new Refused(m,true)};
+/* the file's table of contents: names, sizes and offsets only. Nothing is unpacked here. */
+function zipIndex(buf){
+  const dv=new DataView(buf),N=buf.byteLength;let e=-1;
+  if(N<22)bad('This isn’t a valid EPUB: it’s too small.');
+  for(let i=N-22;i>=Math.max(0,N-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)bad('This isn’t a valid EPUB: it isn’t a readable ZIP file.');
+  const n=dv.getUint16(e+10,true),cs=dv.getUint32(e+12,true),co=dv.getUint32(e+16,true);
+  if(n===0xffff||cs===0xffffffff||co===0xffffffff||co+cs>N)bad('This EPUB’s zip structure is damaged or unsupported.');
+  if(n>EP.entries)bad(`This EPUB has ${n} files inside it, more than the ${EP.entries} Folio accepts.`);
+  const dec=new TextDecoder('utf-8'),ents=new Map();let p=co,tot=0;
+  for(let k=0;k<n;k++){
+    if(p+46>N||dv.getUint32(p,true)!==0x02014b50)bad('This EPUB’s zip structure is damaged.');
+    const fl=dv.getUint16(p+8,true),meth=dv.getUint16(p+10,true),crc=dv.getUint32(p+16,true),csz=dv.getUint32(p+20,true),sz=dv.getUint32(p+24,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    if(p+46+nl>N)bad('This EPUB’s zip structure is damaged.');
+    const name=dec.decode(new Uint8Array(buf,p+46,nl)).replace(/\\/g,'/');p+=46+nl+xl+cl;
+    if(ents.has(name))bad('This EPUB lists the same file twice, which is a trick used to hide content.');
+    if(name.endsWith('/'))continue;
+    tot+=sz;if(tot>EP.total)bad(`This EPUB would unpack to more than ${mb(EP.total)}, so Folio won’t open it.`);
+    if(sz>1<<20&&sz>csz*300)bad('This EPUB has a file that unpacks to hundreds of times its size (a “zip bomb”). Folio won’t open it.');
+    ents.set(name,{meth,crc,csz,sz,lo,enc:fl&1});
+  }
+  return ents;
+}
+async function inflateRaw(bytes,expect){
+  if(typeof DecompressionStream==='undefined')return null;
+  try{const r=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),o=new Uint8Array(expect);let n=0;
+    for(;;){const{done,value}=await r.read();if(done)break;if(n+value.length>expect){r.cancel();return null}o.set(value,n);n+=value.length}
+    return n===expect?o:null}catch(e){return null}
+}
+/* one file out of the zip, only if it is small enough, unencrypted, the right size and its checksum matches; else null */
+async function zipGet(buf,ents,name,max){
+  const x=ents.get(name);if(!x||x.enc||x.sz>max)return null;
+  const dv=new DataView(buf);if(x.lo+30>buf.byteLength||dv.getUint32(x.lo,true)!==0x04034b50)return null;
+  const st=x.lo+30+dv.getUint16(x.lo+26,true)+dv.getUint16(x.lo+28,true);if(st+x.csz>buf.byteLength)return null;
+  const raw=new Uint8Array(buf,st,x.csz);let out;
+  if(x.meth===0){if(x.csz!==x.sz)return null;out=raw}else if(x.meth===8){out=await inflateRaw(raw,x.sz)}else return null;
+  if(!out||await crc32(out)!==x.crc)return null;
+  return out;
+}
+const utf8=u=>new TextDecoder('utf-8').decode(u);
+function zres(base,href){
+  let h=String(href||'').split('#')[0].split('?')[0].trim();if(!h||/^[a-z][a-z0-9+.-]*:/i.test(h)||h.startsWith('//'))return null;
+  try{h=decodeURIComponent(h)}catch(e){}
+  const o=[];for(const s of(h.startsWith('/')?[]:base.split('/').slice(0,-1)).concat(h.split('/'))){if(s==='..')o.pop();else if(s&&s!=='.')o.push(s)}return o.join('/');
+}
+function xmlDoc(t){if(!t||/<!ENTITY/i.test(t))return null;const d=new DOMParser().parseFromString(t,'application/xml');return d.querySelector('parsererror')?null:d}
+const byTag=(d,t)=>[...d.getElementsByTagNameNS('*',t)];
+/* only real pictures, judged by their first bytes, never by their name. SVG is refused. */
+function imgType(u){
+  if(u.length<12)return'';
+  if(u[0]===0xff&&u[1]===0xd8&&u[2]===0xff)return'image/jpeg';
+  if(u[0]===0x89&&u[1]===0x50&&u[2]===0x4e&&u[3]===0x47)return'image/png';
+  if(u[0]===0x47&&u[1]===0x49&&u[2]===0x46&&u[3]===0x38)return'image/gif';
+  if(u[0]===0x52&&u[1]===0x49&&u[2]===0x46&&u[3]===0x46&&u[8]===0x57&&u[9]===0x45&&u[10]===0x42&&u[11]===0x50)return'image/webp';
+  return'';
+}
+const EP_SKIP=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','APPLET','FRAME','FRAMESET','FORM','INPUT','BUTTON','SELECT','TEXTAREA','AUDIO','VIDEO','SOURCE','TRACK','CANVAS','LINK','META','HEAD','TEMPLATE','NOSCRIPT','MATH','DIALOG','BASE','TITLE']);
+const EP_FLAG={SCRIPT:'js',IFRAME:'frame',OBJECT:'frame',EMBED:'frame',APPLET:'frame',FRAME:'frame',FRAMESET:'frame',AUDIO:'frame',VIDEO:'frame',FORM:'form'};
+const EP_BLOCK=new Set(['P','DIV','SECTION','ARTICLE','ASIDE','BLOCKQUOTE','FIGURE','FIGCAPTION','LI','UL','OL','DL','DT','DD','TABLE','THEAD','TBODY','TFOOT','TR','PRE','HR','MAIN','HEADER','FOOTER','ADDRESS','DETAILS','SUMMARY','BODY','CAPTION','NAV','CENTER']);
+const flat=s=>s.replace(/\u00ad|[\u200b-\u200d\u2060\ufeff]/g,'').replace(/[\s\u00a0]+/g,' ').trim();
+/* Parse one chapter file. The page is parsed into an inert document (nothing runs, nothing loads) and only text, headings
+   and in-book pictures are copied out. Everything else, including every attribute, is dropped. */
+function epubDoc(html,file,ents,ctx){
+  const doc=new DOMParser().parseFromString(html,'text/html'),body=doc.body;if(!body)return;
+  ctx.fileStart.set(file,ctx.blocks.length);
+  let cur=null;
+  const flush=()=>{
+    if(!cur)return;const c=cur;cur=null;
+    let t=c.br?c.t.split('\n').map(flat).filter(Boolean).join('\n'):flat(c.t);if(!t)return;
+    if(ctx.chars+t.length>EP.chars){ctx.over=true;return}
+    ctx.chars+=t.length;
+    while(t.length>20000){let i=t.lastIndexOf(' ',20000);if(i<5000)i=20000;ctx.blocks.push({k:c.k,t:t.slice(0,i)});t=t.slice(i).trim()}
+    ctx.blocks.push({k:c.k,t,...(c.br?{l:1}:{})});
+  };
+  const put=s=>{if(!cur)cur={k:'p',t:''};cur.t+=s};
+  const pic=(src,alt)=>{
+    if(!src)return;if(/^[a-z][a-z0-9+.-]*:|^\/\//i.test(src.trim())&&!/^data:/i.test(src.trim())){ctx.flags.add('remote');return}
+    if(/^data:/i.test(src.trim()))return;
+    const path=zres(file,src);if(!path||!ents.has(path))return;
+    if(ctx.imgs>=EP.imgs)return;ctx.imgs++;flush();ctx.blocks.push({k:'i',t:'',src:path,alt:flat(alt||'').slice(0,300)});
+  };
+  const walk=(n,d)=>{
+    if(ctx.over)return;
+    if(n.nodeType===3){put(n.data);return}
+    if(n.nodeType!==1)return;
+    const tag=n.tagName,id=n.getAttribute('id');
+    if(id&&ctx.ids.size<200000)ctx.ids.set(file+'#'+id,ctx.blocks.length);
+    if(EP_SKIP.has(tag)){if(EP_FLAG[tag])ctx.flags.add(EP_FLAG[tag]);return}
+    if(n.hasAttribute('hidden'))return;
+    for(const a of n.attributes)if(/^on/i.test(a.name)){ctx.flags.add('js');break}
+    if(tag==='A'&&/^\s*javascript:/i.test(n.getAttribute('href')||''))ctx.flags.add('js');
+    if(tag==='IMG'){pic(n.getAttribute('src'),n.getAttribute('alt'));return}
+    if(tag==='LINK'||tag==='SOURCE'){return}
+    if(tag.toLowerCase()==='svg'){if(n.querySelector('script'))ctx.flags.add('js');for(const im of n.querySelectorAll('image'))pic(im.getAttribute('href')||im.getAttribute('xlink:href'),'');return}
+    if(tag==='BR'){if(!cur)cur={k:'p',t:''};cur.t+='\n';cur.br=true;return}
+    if(d>120){put(' '+n.textContent+' ');return}
+    if(/^H[1-6]$/.test(tag)){flush();cur={k:'h',t:''};for(const c of n.childNodes)walk(c,d+1);flush();return}
+    if(tag==='LI'){flush();const par=n.parentNode;let i=1;if(par?.tagName==='OL'){const st=parseInt(par.getAttribute('start'),10);i=Number.isFinite(st)?st:1;for(let s=n.previousElementSibling;s;s=s.previousElementSibling)i++;}
+      cur={k:'p',t:par?.tagName==='OL'?`${i}. `:'• '};for(const c of n.childNodes)walk(c,d+1);flush();return}
+    if(EP_BLOCK.has(tag)){flush();if(tag==='PRE'){cur={k:'p',t:'',br:true}}for(const c of n.childNodes)walk(c,d+1);flush();return}
+    if(tag==='TD'||tag==='TH'){put(' ');for(const c of n.childNodes)walk(c,d+1);put(' ');return}
+    if(tag==='STYLE')return;
+    for(const c of n.childNodes)walk(c,d+1);
+  };
+  for(const l of doc.querySelectorAll('link[href]'))if(/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(l.getAttribute('href')||''))ctx.flags.add('remote');
+  walk(body,0);flush();
+}
+/* Read a whole EPUB into plain data: title, author, blocks of text, contents, cover, and a list of anything unusual. */
+async function epubRead(buf,name){
+  if(buf.byteLength>EP.bytes)bad(`The file is ${mb(buf.byteLength)}, bigger than the ${mb(EP.bytes)} Folio accepts for EPUB.`);
+  const u8=new Uint8Array(buf,0,4);if(!(u8[0]===0x50&&u8[1]===0x4b&&u8[2]===3&&u8[3]===4))bad('This isn’t an EPUB: it isn’t a ZIP file.');
+  const ents=zipIndex(buf),ctx={blocks:[],ids:new Map(),fileStart:new Map(),flags:new Set(),imgs:0,chars:0,over:false};
+  const mt=await zipGet(buf,ents,'mimetype',200);if(mt&&!/^application\/epub\+zip\s*$/.test(utf8(mt)))bad('This isn’t an EPUB (wrong type marker inside it).');
+  const cd=xmlDoc(utf8(await zipGet(buf,ents,'META-INF/container.xml',1<<20)||new Uint8Array(0)));
+  const rf=cd&&byTag(cd,'rootfile')[0]?.getAttribute('full-path');
+  if(!rf)bad('This isn’t a valid EPUB: it has no book description (container.xml).');
+  const opfPath=zres('x',rf),opf=opfPath&&xmlDoc(utf8(await zipGet(buf,ents,opfPath,EP.doc)||new Uint8Array(0)));
+  if(!opf)bad('This isn’t a valid EPUB: its package file is missing or damaged.');
+  if(ents.has('META-INF/encryption.xml')){const en=utf8(await zipGet(buf,ents,'META-INF/encryption.xml',1<<20)||new Uint8Array(0));if(/EncryptedData/.test(en)&&!/obfuscation|IDPF/i.test(en))bad('This EPUB is copy-protected (DRM), so Folio can’t read it.')}
+  const meta=t=>flat(byTag(opf,t).find(x=>x.parentNode.localName==='metadata')?.textContent||'');
+  const man=new Map();for(const it of byTag(opf,'item')){const id=it.getAttribute('id');if(id&&man.size<10000)man.set(id,{href:it.getAttribute('href')||'',type:(it.getAttribute('media-type')||'').toLowerCase(),props:it.getAttribute('properties')||''})}
+  const isDoc=m=>/xhtml|html/.test(m.type)||/\.(x?html?)$/i.test(m.href);
+  const spine=[];for(const r of byTag(opf,'itemref')){const m=man.get(r.getAttribute('idref'));if(m&&isDoc(m)&&!/(^|\s)nav(\s|$)/.test(m.props)&&spine.length<EP.docs)spine.push(zres(opfPath,m.href))}
+  if(!spine.length)bad('This EPUB has no readable chapters.');
+  for(let i=0;i<spine.length;i++){
+    const f=spine[i];if(!f||ctx.fileStart.has(f))continue;
+    const u=await zipGet(buf,ents,f,EP.doc);if(!u){ctx.odd=(ctx.odd||0)+1;continue}
+    epubDoc(utf8(u),f,ents,ctx);
+    if(i%6===5)await new Promise(r=>setTimeout(r));
+  }
+  if(!ctx.blocks.length)bad('Folio couldn’t find any text in this EPUB.');
+  /* contents: EPUB 3 nav, else EPUB 2 ncx */
+  const toc=[];
+  const addT=(t,href,d,base)=>{t=flat(t||'').slice(0,160);if(!t||!href||toc.length>=3000)return;const path=zres(base,href);if(!path)return;
+    const frag=(href.split('#')[1]||'');let key=frag?path+'#'+decodeURIComponent_(frag):'';
+    let bi=key&&ctx.ids.has(key)?ctx.ids.get(key):ctx.fileStart.get(path);if(bi==null||bi>=ctx.blocks.length)return;toc.push({t,d,bi})};
+  try{
+    const navItem=[...man.values()].find(m=>/(^|\s)nav(\s|$)/.test(m.props));
+    if(navItem){const np=zres(opfPath,navItem.href),nu=await zipGet(buf,ents,np,EP.doc);
+      if(nu){const nd=new DOMParser().parseFromString(utf8(nu),'text/html'),nv=[...nd.querySelectorAll('nav')].find(x=>/toc/.test(x.getAttribute('epub:type')||''))||nd.querySelector('nav');
+        const lst=(ol,d)=>{if(d>3)return;for(const li of ol.children){if(li.tagName!=='LI')continue;const a=li.querySelector(':scope > a, :scope > span');if(a)addT(a.textContent,a.getAttribute?.('href'),d,np);const sub=li.querySelector(':scope > ol');if(sub)lst(sub,d+1)}};
+        const ol=nv?.querySelector('ol');if(ol)lst(ol,0)}}
+    if(toc.length<2){toc.length=0;const sp=opf.querySelector('spine'),ncx=man.get(sp?.getAttribute('toc'))||[...man.values()].find(m=>/ncx/.test(m.type));
+      if(ncx){const np=zres(opfPath,ncx.href),nu=await zipGet(buf,ents,np,EP.doc),nd=nu&&xmlDoc(utf8(nu));
+        if(nd){const walkN=(el,d)=>{if(d>3)return;for(const c of el.children){if(c.localName!=='navPoint')continue;const lb=byTag(c,'text')[0]?.textContent,ct=[...c.children].find(x=>x.localName==='content');addT(lb,ct?.getAttribute('src'),d,np);walkN(c,d+1)}};const nm=byTag(nd,'navMap')[0];if(nm)walkN(nm,0)}}}
+  }catch(e){toc.length=0}
+  /* flags: found while reading the chapters */
+  /* cover picture */
+  let cover=null;
+  try{
+    const cm=[...man.values()].find(m=>/(^|\s)cover-image(\s|$)/.test(m.props))||man.get(byTag(opf,'meta').find(m=>m.getAttribute('name')==='cover')?.getAttribute('content'));
+    if(cm&&/^image\//.test(cm.type)){const cu=await zipGet(buf,ents,zres(opfPath,cm.href),EP.img);if(cu&&imgType(cu))cover={bytes:cu,type:imgType(cu)}}
+    if(!cover){const fi=ctx.blocks.slice(0,40).find(b=>b.k==='i');if(fi){const cu=await zipGet(buf,ents,fi.src,EP.img);if(cu&&imgType(cu))cover={bytes:cu,type:imgType(cu)}}}
+  }catch(e){}
+  /* pages: about 1,500 characters each; every chapter starts on a fresh page */
+  const depth0=toc.filter(t=>t.d===0).length,chd=depth0>=2?0:1,starts=new Set(toc.filter(t=>t.d<=chd).map(t=>t.bi));
+  let ch=0,n=1;ctx.blocks.forEach((b,i)=>{if(starts.has(i)&&ch%EP.pg>0)ch=(Math.floor(ch/EP.pg)+1)*EP.pg;b.p=Math.floor(ch/EP.pg)+1;n=b.p;ch+=b.k==='i'?900:b.t.length});
+  for(const t of toc)t.p=ctx.blocks[t.bi].p;
+  const notes=[...ctx.flags].map(k=>EPR[k]);if(ctx.over)notes.push('more text than Folio will load (it was cut short)');
+  return{title:meta('title'),author:meta('creator'),blocks:ctx.blocks,toc,chd,n:Math.min(n,MAX_PAGES),cover,flags:ctx.flags,notes,skipped:ctx.odd||0};
+}
+const decodeURIComponent_=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
+/* cover picture to a small JPEG, drawn on a canvas so the stored cover is always a clean JPEG */
+async function epubThumb(c){
+  try{const bm=await createImageBitmap(new Blob([c.bytes],{type:c.type})),sc=Math.min(1,360/bm.width),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(bm.width*sc));cv.height=Math.max(1,Math.round(bm.height*sc));
+    if(cv.height>cv.width*2.2||cv.width*cv.height<400)return'';
+    const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(bm,0,0,cv.width,cv.height);bm.close?.();return cv.toDataURL('image/jpeg',.82)}catch(e){return''}
+}
+/* same shape as vet() for PDFs: refuse the broken, ask about the unusual, return what to keep */
+async function vetEpub(buf,name,quiet){
+  const r=await epubRead(buf,name),nm=niceName(name);
+  if(r.notes.length){
+    if(quiet)throw new Refused('Skipped: '+r.notes.join(', '),false);
+    const l=r.notes;if(!(await ask('Unusual EPUB',`“${nm}” contains ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}.\n\nFolio never runs an EPUB’s code and never loads anything from the internet for it, so it is left out. Real books almost never have it. Only add it if you trust where it came from.`,'Add anyway',{no:'Don’t add',focusNo:true})))return null;
+  }
+  return{r,safe:{v:r.notes.length?'warn':'ok',notes:r.notes,at:Date.now(),sha:await sha256(buf)}};
+}
+/* the book record and cached text for a new EPUB */
+async function epubRecord(f,buf,id,r,safe){
+  let cv='';if(r.cover)cv=await epubThumb(r.cover);
+  const ch=r.toc.filter(t=>t.d<=r.chd).slice(0,3000).map(({t,p})=>({t,p}));
+  return{id,name:f.name,fmt:'epub',title:cleanTitle(r.title)||niceName(f.name),author:r.author.slice(0,200),n:r.n,cover:cv,page:1,marks:[],hl:[],added:Date.now(),opened:0,secs:0,turns:0,safe,et:r.toc,ch,chSrc:r.toc.length?'epub':'',chd:r.chd};
+}
+
 /* ---------- library ---------- */
 let books=[];const Q={q:'',f:'all',s:'recent'};
 const hues=['#12343b','#7a2e1f','#2d3a6b','#4b3a2a','#5a2a4a','#1f4d3a','#33363d'];
@@ -565,7 +757,7 @@ const fmtH=s=>s<3600?`${Math.round(s/60)} min`:`${(s/3600).toFixed(1)} hr`;
 function renderLib(){
   const hero=$('#hero');
   if(!books.length){
-    hero.innerHTML=`<div class="hi">${greet()}</div><h1>Your library</h1><p class="lead">Add PDF books, papers and reports. Folio keeps them on this device, remembers your page and picks up where you left off.</p><button class="btn" data-add><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add your first PDF</button> <button class="btn ghost" data-restore>Restore a backup</button>`;
+    hero.innerHTML=`<div class="hi">${greet()}</div><h1>Your library</h1><p class="lead">Add PDF and EPUB books, papers and reports. Folio keeps them on this device, remembers your page and picks up where you left off.</p><button class="btn" data-add><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add your first book</button> <button class="btn ghost" data-restore>Restore a backup</button>`;
   }else{
     const cur=books.filter(b=>b.opened&&!done(b)).sort((a,b)=>b.opened-a.opened)[0];
     const h=cur||[...books].sort((a,b)=>b.added-a.added)[0];const p=pct(h)||0;
@@ -591,11 +783,14 @@ async function thumb(pdf){const p=await pdf.getPage(1),v=p.getViewport({scale:1}
   const d=ctx.getImageData(0,0,c.width,c.height).data;let ink=0;for(let i=0;i<d.length;i+=16)if(d[i]+d[i+1]+d[i+2]<690)ink++;
   if(ink/(d.length/16)<.03)return'';
   return c.toDataURL('image/jpeg',.82)}
+const isEpub=f=>/\.epub$/i.test(f.name)||f.type==='application/epub+zip';
 async function addOne(f,quiet){
   const id='b'+hash(f.name+f.size);
   if(books.some(b=>b.id===id)){if(!quiet)toast(`“${niceName(f.name)}” is already on your shelf`);return 0}
   if(f.size>MAX_BYTES)throw new Refused(`The file is ${mb(f.size)}, bigger than the ${mb(MAX_BYTES)} Folio accepts.`,true);
   const buf=await f.arrayBuffer();
+  if(isEpub(f)){const v=await vetEpub(buf,f.name,quiet);if(!v)return 0;
+    const b=await epubRecord(f,buf,id,v.r,v.safe);await S.putFile(id,buf);await S.putFile(id+':txt3',v.r.blocks);await S.put(b);books.push(b);return v.safe.v==='ok'?1:2}
   const v=await vet(buf,f.name,quiet);if(!v)return 0;
   const{pdf,safe}=v;
   const meta=await pdf.getMetadata().catch(()=>({}));
@@ -605,9 +800,9 @@ async function addOne(f,quiet){
   await S.putFile(id,buf);await S.put(b);books.push(b);return safe.v==='ok'?1:2;
 }
 async function addFiles(list){
-  if(!L){toast('The PDF engine didn’t load. Check your connection and reload.');return}
-  const fs=[...list].filter(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name));
-  if(!fs.length){toast('Folio reads PDF files only');return}
+  const fs=[...list].filter(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)||isEpub(f));
+  if(!fs.length){toast('Folio reads PDF and EPUB files');return}
+  if(!L&&fs.some(f=>!isEpub(f))){toast('The PDF engine didn’t load. Check your connection and reload.');return}
   let ok=0,warn=0;
   for(let i=0;i<fs.length;i++){const f=fs[i];toast(`Checking ${fs.length>1?`${i+1} of ${fs.length}: `:''}${niceName(f.name)}…`,true);
     try{const r=await addOne(f);if(r)ok++;if(r===2)warn++}catch(e){if(e?.name==='FolioRefused'){$('#toast').classList.remove('on');await ask(e.fatal?'Not added':'Skipped',`“${niceName(f.name)}”\n${e.message}`,'OK',{info:true})}else toast(e?.name==='PasswordException'?`“${niceName(f.name)}” is password-protected`:e?.name==='QuotaExceededError'?'Out of storage space on this device':`Couldn’t open “${niceName(f.name)}”`);await new Promise(r=>setTimeout(r,1600))}
@@ -628,22 +823,23 @@ async function openBook(id,page){
   const b=books.find(x=>x.id===id);if(!b||!L)return;
   let buf;try{buf=await S.file(id)}catch(e){}
   if(!buf){toast('This book’s file is missing. Try adding it again.');return}
-  try{R.pdf=await L.getDocument({data:new Uint8Array(buf.slice(0)),...OPTS}).promise}catch(e){toast('Couldn’t open this PDF');return}
+  if(b.fmt==='epub')R.pdf={numPages:b.n||1,destroy(){}};
+  else try{R.pdf=await L.getDocument({data:new Uint8Array(buf.slice(0)),...OPTS}).promise}catch(e){toast('Couldn’t open this PDF');return}
   R.book=b;R.n=R.pdf.numPages;b.n=R.n;R.page=Math.min(Math.max(page||b.page||1,1),R.n);R.toc=[];R.tocSrc='';R.bp=null;R.text={};R.blocks=null;R.noText=false;R.tpos=null;R.tN=0;R.ts=0;R.t0=Date.now();
   b.opened=Date.now();b.marks=b.marks||[];b.hl=b.hl||[];S.put(b);
   $('#rtitle').textContent=b.title;$('#sl').max=R.n;
   rd.classList.add('on');document.body.style.overflow='hidden';
-  applyPrefs();chrome(true,true);loadToc(b.id);
+  rd.classList.toggle('epub',b.fmt==='epub');applyPrefs();chrome(true,true);loadToc(b.id);
 }
 function closeBook(){
   tick();if(R.book)S.put(R.book);closeSheets();$('#selBar').classList.remove('on');
   if(R.task)try{R.task.cancel()}catch(e){}
   io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';$('#txv').innerHTML='';
-  R.pdf?.destroy();R.pdf=null;R.book=null;rd.classList.remove('on');document.body.style.overflow='';renderLib();
+  R.pdf?.destroy();R.pdf=null;R.book=null;(R.urls||[]).forEach(u=>URL.revokeObjectURL(u));R.urls=[];rd.classList.remove('epub');rd.classList.remove('on');document.body.style.overflow='';renderLib();
 }
 function tick(np){const b=R.book;if(!b)return;const now=Date.now(),dt=Math.min((now-R.t0)/1000,120);if(np===R.page+1&&dt>2){b.secs+=dt;b.turns++}R.t0=now}
 function setPage(p){p=Math.min(Math.max(p,1),R.n);if(p===R.page)return false;tick(p);R.page=p;R.book.page=p;saveSoon();ui();return true}
-const M=()=>P.mode==='text'&&R.noText?(P.tf==='scroll'?'scroll':'page'):P.mode==='two'&&innerWidth<700?'page':P.mode;
+const M=()=>R.book?.fmt==='epub'?'text':P.mode==='text'&&R.noText?(P.tf==='scroll'?'scroll':'page'):P.mode==='two'&&innerWidth<700?'page':P.mode;
 const spread=p=>M()!=='two'?[p]:p<=1?[1]:(l=>l+1<=R.n?[l,l+1]:[l])(p%2===0?p:p-1);
 const spl=p=>spread(p)[0];
 const TS=()=>rd.classList.contains('tscroll');
@@ -693,13 +889,17 @@ function getBlocks(id){
   if(R.blocks)return Promise.resolve(R.blocks);if(R.bp)return R.bp;
   const pr=R.bp=(async()=>{
     let bl=null;try{bl=await S.file(id+':txt3')}catch(e){}
-    if(!Array.isArray(bl)){bl=await extract(id);if(!bl)return null;try{await S.putFile(id+':txt3',bl);S.delFile(id+':txt');S.delFile(id+':txt2')}catch(e){}}
+    if(!Array.isArray(bl)){bl=R.book?.fmt==='epub'?await epubBlocks(id):await extract(id);if(!bl)return null;try{await S.putFile(id+':txt3',bl);S.delFile(id+':txt');S.delFile(id+':txt2')}catch(e){}}
     if(R.book?.id!==id)return null;R.blocks=bl;tocFromText();return bl;
   })().finally(()=>{if(R.bp===pr)R.bp=null});
   return pr;
 }
+async function epubBlocks(id){
+  let buf;try{buf=await S.file(id)}catch(e){}if(!buf)return null;
+  try{const r=await epubRead(buf,R.book.name),b=R.book;if(b?.id!==id)return null;if(!b.et){b.et=r.toc;b.chd=r.chd;b.chSrc=r.toc.length?'epub':'';b.ch=r.toc.filter(t=>t.d<=r.chd).map(({t,p})=>({t,p}));S.put(b)}return r.blocks}catch(e){toast('Couldn’t read this EPUB');return null}
+}
 function tocFromText(){
-  if(!R.blocks||R.tocSrc==='pdf')return;
+  if(!R.blocks||R.tocSrc==='pdf'||R.tocSrc==='epub')return;
   let hs=R.blocks.filter(b=>b.k==='h').filter((b,i,a)=>!i||a[i-1].p!==b.p);
   if(hs.length>150)hs=hs.filter(b=>CHRE.test(b.t));
   const toc=hs.length>=2?hs.map(b=>({t:clip(b.t,90),d:0,p:b.p,bi:R.blocks.indexOf(b)})):[];
@@ -711,6 +911,7 @@ function markChapters(){
   const v=$('#txv'),kids=v.children;if(!R.blocks||kids.length!==R.blocks.length)return;
   const set=new Set();
   if(R.tocSrc==='text')R.toc.forEach(t=>set.add(t.bi));
+  else if(R.tocSrc==='epub')R.toc.forEach(t=>{if(t.d<=(R.chd||0))set.add(t.bi)});
   else if(R.tocSrc==='pdf'){const pg=new Set(R.toc.filter(t=>t.d<=(R.chd||0)&&t.p).map(t=>t.p));R.blocks.forEach((b,i)=>{if(b.k==='h'&&pg.has(b.p)){set.add(i);pg.delete(b.p)}})}
   let ch=false;for(let i=0;i<kids.length;i++){const on=set.has(i);if(kids[i].classList.contains('ch')!==on){kids[i].classList.toggle('ch',on);ch=true}}
   if(ch&&M()==='text'&&R.tpos)relayout();
@@ -773,14 +974,26 @@ async function buildText(){
     v.innerHTML='<p class="prep">Preparing text…</p>';
     const bl=await getBlocks(id);if(!bl||R.book?.id!==id)return;
     const chars=bl.reduce((n,b)=>n+b.t.length,0);
-    if(chars<Math.max(400,R.n*60)){R.noText=true;toast('This PDF is pictures of pages, not text, so showing the original pages');applyPrefs();return}
+    if(R.book.fmt!=='epub'&&chars<Math.max(400,R.n*60)){R.noText=true;toast('This PDF is pictures of pages, not text, so showing the original pages');applyPrefs();return}
   }
   if(M()!=='text')return;
-  v.innerHTML=R.blocks.map(b=>b.k==='h'?`<h3 data-p="${b.p}">${esc(b.t)}</h3>`:`<p data-p="${b.p}">${esc(b.t)}</p>`).join('');
+  v.innerHTML=R.blocks.map(b=>b.k==='h'?`<h3 data-p="${b.p}">${esc(b.t)}</h3>`:b.k==='i'?`<figure data-p="${b.p}"><img data-src="${esc(b.src)}" alt="${esc(b.alt||'')}"></figure>`:`<p data-p="${b.p}"${b.l?' class="vs"':''}>${esc(b.t)}</p>`).join('');
+  if(R.book.fmt==='epub')await epubImages(v,id);if(M()!=='text'||R.book?.id!==id)return;
   paintHl();
   R.tpos=null;markChapters();
   txLayout(R.page,null);
   document.fonts?.ready.then(()=>{if(M()==='text'&&R.tpos)relayout()});
+}
+async function epubImages(v,id){
+  const imgs=[...v.querySelectorAll('img[data-src]')];if(!imgs.length)return;
+  let buf;try{buf=await S.file(id)}catch(e){}if(!buf)return;let ents;try{ents=zipIndex(buf)}catch(e){return}
+  for(const im of imgs){
+    if(R.book?.id!==id)return;
+    const path=im.dataset.src;im.removeAttribute('data-src');
+    const u=await zipGet(buf,ents,path,EP.img),t=u&&imgType(u);if(!t){im.closest('figure')?.remove();continue}
+    const url=URL.createObjectURL(new Blob([u],{type:t}));(R.urls=R.urls||[]).push(url);im.src=url;
+  }
+  await Promise.race([Promise.allSettled(imgs.map(i=>i.decode?.())),new Promise(r=>setTimeout(r,4000))]);
 }
 function txLayout(p,anchor){
   const tx=$('#tx'),v=$('#txv');if(!v.firstChild||!R.blocks)return;
@@ -894,6 +1107,7 @@ $('#sc').addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(
 
 /* contents */
 async function loadToc(id){
+  if(R.book?.fmt==='epub'){const b=R.book;if(b.et?.length){R.toc=b.et.map(t=>({...t}));R.tocSrc='epub';R.chd=b.chd??0;ui()}getBlocks(id).then(()=>{if(R.book?.id===id&&b.et?.length&&R.tocSrc!=='epub'){R.toc=b.et.map(t=>({...t}));R.tocSrc='epub';R.chd=b.chd??0;markChapters();ui()}});return}
   const o=await R.pdf.getOutline().catch(()=>null);if(R.book?.id!==id)return;
   const pages=o?.length?(await Promise.all(o.slice(0,6).map(async it=>{try{let d=it.dest;if(typeof d==='string')d=await R.pdf.getDestination(d);return Array.isArray(d)&&d[0]!=null?1:0}catch(e){return 0}}))).reduce((a,b)=>a+b,0):0;
   if(R.book?.id!==id)return;
@@ -919,7 +1133,7 @@ let curTab='toc',findQ='',findTok=0,findRes=[],findMsg='';
 function sheet(t){
   curTab=t;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));
   const sb=$('#sb'),c=chapter(R.page);
-  if(t==='toc'){sb.innerHTML=(R.tocSrc==='text'?`<p class="tsrc">${R.toc.length} chapters found in the text</p>`:'')+(R.toc.length?R.toc.map(x=>`<button class="row${x===c?' cur':''}" ${x.p?`data-go="${x.p}"`:''} style="padding-left:${20+x.d*18}px"><span>${esc(x.t)}</span><span>${x.p??''}</span></button>`).join(''):(R.bp?`<p class="msg">Looking for chapters in the text…</p>`:`<p class="msg">No chapters found in this PDF. Use the slider or Search to find your way.</p>`));sb.querySelector('.cur')?.scrollIntoView({block:'center'})}
+  if(t==='toc'){sb.innerHTML=(R.tocSrc==='text'?`<p class="tsrc">${R.toc.length} chapters found in the text</p>`:'')+(R.toc.length?R.toc.map(x=>`<button class="row${x===c?' cur':''}" ${x.p?`data-go="${x.p}"`:''} style="padding-left:${20+x.d*18}px"><span>${esc(x.t)}</span><span>${x.p??''}</span></button>`).join(''):(R.bp?`<p class="msg">Looking for chapters in the text…</p>`:`<p class="msg">No chapters found in this book. Use the slider or Search to find your way.</p>`));sb.querySelector('.cur')?.scrollIntoView({block:'center'})}
   else if(t==='marks'){
     const it=[...R.book.marks.map(p=>({p,m:1})),...sortHl(R.book).map(h=>({p:h.p,h}))].sort((a,b)=>a.p-b.p||(a.m?-1:1));
     const hs=R.book.hl.length;
@@ -930,6 +1144,12 @@ function showFind(){const fr=$('#fr');if(!fr)return;const ql=findQ.toLowerCase()
 async function find(q){
   q=q.trim();findQ=q;findRes=[];const tok=++findTok;if(!q){findMsg='';showFind();return}
   const ql=q.toLowerCase(),pdf=R.pdf;
+  if(R.book?.fmt==='epub'){
+    const bl=R.blocks||await getBlocks(R.book.id);if(tok!==findTok||!bl)return;
+    for(let i=0;i<bl.length&&findRes.length<300;i++){const s=bl[i].t,low=s.toLowerCase();let k=low.indexOf(ql);
+      while(k>-1&&findRes.length<300){findRes.push({p:bl[i].p,s:((k>40?'…':'')+s.slice(Math.max(0,k-40),k+ql.length+60)+'…').replace(/\s+/g,' ')});k=low.indexOf(ql,k+ql.length)}}
+    findMsg=findRes.length?`${findRes.length}${findRes.length>=300?'+':''} result${findRes.length>1?'s':''}`:'No matches.';showFind();return;
+  }
   for(let i=1;i<=R.n;i++){
     if(tok!==findTok||pdf!==R.pdf)return;
     let s=R.text[i];if(s==null){try{s=(await (await pdf.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ').replace(/\s+/g,' ')}catch(e){s=''}R.text[i]=s}
@@ -1081,10 +1301,10 @@ rd.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&hov&&R.chrome
 /* ---------- right-click menu: the views a PDF reader offers ---------- */
 const mac=/Mac/.test(navigator.platform),mod=mac?'⌘':'Ctrl ';
 function cmItems(){
-  const m=P.mode,pdf=!R.noText;
+  const m=P.mode,pdf=!R.noText,ep=R.book?.fmt==='epub';
   const chk=(v)=>m===v;
   return[
-   ['view','text','Text (reflowed)',chk('text'),'',!pdf&&false],['view','page','Single page',chk('page')],['view','scroll','Continuous scroll',chk('scroll')],['view','two','Two pages',chk('two'),'',innerWidth<700],
+   ['view','text','Text (reflowed)',chk('text'),'',ep],['view','page','Single page',chk('page'),'',ep],['view','scroll','Continuous scroll',chk('scroll'),'',ep],['view','two','Two pages',chk('two'),'',ep||innerWidth<700],
    '-',
    ['zoom','in','Zoom in',false,mod+'+'],['zoom','out','Zoom out',false,mod+'−'],['zoom','reset','Actual size',false,mod+'0'],
    ['fit','page','Fit whole page',P.fit==='page'&&m!=='text','',m==='text'||m==='scroll'],['fit','width','Fit width',P.fit==='width'&&m!=='text','',m==='text'||m==='scroll'],
@@ -1158,9 +1378,9 @@ function fdUI(){
     :fdH?`Linked to “${fdH.name}”. New PDFs saved there are added when you open Folio or come back to it. Folio can only read this folder.`
     :'Pick a folder once, such as Documents › Folio, and any PDF you save there joins your shelf. Folio can only read that folder, and nothing is uploaded.';
 }
-async function fdFiles(dir,depth=0,out=[]){for await(const h of dir.values()){if(h.kind==='file'&&/\.pdf$/i.test(h.name))out.push(h);else if(h.kind==='directory'&&depth<2)await fdFiles(h,depth+1,out)}return out}
+async function fdFiles(dir,depth=0,out=[]){for await(const h of dir.values()){if(h.kind==='file'&&/\.(pdf|epub)$/i.test(h.name))out.push(h);else if(h.kind==='directory'&&depth<2)await fdFiles(h,depth+1,out)}return out}
 async function fdSync(ask){
-  if(!fdH||fdBusy||!L)return;
+  if(!fdH||fdBusy)return;
   let perm='prompt';try{perm=await fdH.queryPermission({mode:'read'});if(perm!=='granted'&&ask)perm=await fdH.requestPermission({mode:'read'})}catch(e){}
   if(perm!=='granted'){if(!ask)toast('Open Backup and tap Check for new books to reconnect your folder');return}
   fdBusy=true;let added=0;const skip=[];
@@ -1173,7 +1393,7 @@ async function fdSync(ask){
     const seen=(()=>{try{return new Set(JSON.parse(localStorage.getItem('folio:skipped')||'[]'))}catch(e){return new Set()}})(),fresh=skip.filter(x=>!seen.has(x));
     if(fresh.length){try{localStorage.setItem('folio:skipped',JSON.stringify([...seen,...fresh].slice(-200)))}catch(e){}}
     const sk=fresh.length?` Skipped ${fresh.length} that failed the safety check: ${fresh.slice(0,2).map(x=>'“'+clip(niceName(x),24)+'”').join(', ')}.`:'';
-    if(added||sk)toast((added?`Added ${added} book${added>1?'s':''} from “${fdH.name}”.`:'')+sk);else if(ask)toast(`No new PDFs in “${fdH.name}”`);
+    if(added||sk)toast((added?`Added ${added} book${added>1?'s':''} from “${fdH.name}”.`:'')+sk);else if(ask)toast(`No new books in “${fdH.name}”`);
   }catch(e){toast('Couldn’t read the linked folder. Try linking it again.')}
   fdBusy=false;
 }
@@ -1236,10 +1456,10 @@ const str=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u0008\u000b\u000c\u000e
 const num=(v,lo,hi,d)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,Math.round(v))):d;
 function cleanBook(b){
   if(!b||typeof b!=='object'||typeof b.id!=='string'||!/^b[a-z0-9]{1,16}$/.test(b.id))return null;
-  const n=num(b.n,1,MAX_PAGES,1),r={id:b.id,name:str(b.name,300),title:str(b.title,300),author:str(b.author,200),n,
+  const n=num(b.n,1,MAX_PAGES,1),r={id:b.id,...(b.fmt==='epub'?{fmt:'epub'}:{}),name:str(b.name,300),title:str(b.title,300),author:str(b.author,200),n,
     cover:typeof b.cover==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]{20,700000}$/.test(b.cover)?b.cover:'',
     page:num(b.page,1,n,1),added:num(b.added,0,4e12,Date.now()),opened:num(b.opened,0,4e12,0),secs:num(b.secs,0,1e9,0),turns:num(b.turns,0,1e7,0),
-    marks:[...new Set((Array.isArray(b.marks)?b.marks:[]).slice(0,5000).map(x=>num(x,0,n,0)).filter(x=>x>=1))],hl:[],ch:[],chSrc:['pdf','text'].includes(b.chSrc)?b.chSrc:''};
+    marks:[...new Set((Array.isArray(b.marks)?b.marks:[]).slice(0,5000).map(x=>num(x,0,n,0)).filter(x=>x>=1))],hl:[],ch:[],chSrc:['pdf','text','epub'].includes(b.chSrc)?b.chSrc:''};
   if(!r.title)r.title=niceName(r.name)||'Untitled';
   for(const h of(Array.isArray(b.hl)?b.hl:[]).slice(0,5000)){
     if(!h||typeof h.id!=='string'||!/^h[a-z0-9]{3,24}$/.test(h.id)||!['y','g','b','p'].includes(h.c))continue;
@@ -1260,7 +1480,7 @@ async function bkBuild(){
     const ents=[],list=[];let miss=0;
     for(let i=0;i<books.length;i++){const b=books[i];bkS(`Packing ${i+1} of ${books.length}: ${clip(b.title,40)}`);
       let buf=null;try{buf=await S.file(b.id)}catch(e){}
-      if(buf){ents.push({name:`books/${b.id}.pdf`,data:new Uint8Array(buf)});list.push({...b,file:`books/${b.id}.pdf`})}else{miss++;list.push({...b,file:null})}}
+      const ext=b.fmt==='epub'?'epub':'pdf';if(buf){ents.push({name:`books/${b.id}.${ext}`,data:new Uint8Array(buf)});list.push({...b,file:`books/${b.id}.${ext}`})}else{miss++;list.push({...b,file:null})}}
     const man={app:'Folio',kind:'backup',v:1,created:new Date().toISOString(),prefs:P,books:list};
     ents.unshift({name:'folio.json',data:new TextEncoder().encode(JSON.stringify(man))});
     bkS('Checking the files…');
@@ -1278,7 +1498,6 @@ async function restore(f){
   let z,man;
   try{z=await readZip(f);const j=await z.get('folio.json',8<<20);if(!j)throw 0;man=JSON.parse(new TextDecoder().decode(j));if(!man||man.app!=='Folio'||!Array.isArray(man.books)||man.books.length>1000)throw 0}
   catch(e){bkS('That file isn’t a valid Folio backup. Pick the .zip that Folio saved. Nothing was changed.');return}
-  if(!L){bkS('The PDF engine didn’t load, so Folio can’t check the books. Reload and try again.');return}
   const recs=man.books.map(cleanBook).filter(Boolean),n=recs.length;
   if(!n){bkS('That backup has no books in it.');return}
   const news=recs.filter(b=>!books.some(x=>x.id===b.id)).length;
@@ -1290,10 +1509,13 @@ async function restore(f){
     try{
       const cur=books.find(x=>x.id===b.id);let has=false;try{has=!!(cur&&await S.file(b.id))}catch(e){}
       if(!has){
-        const buf=z.has(`books/${b.id}.pdf`)?await z.get(`books/${b.id}.pdf`,MAX_BYTES):null;if(!buf){if(!cur)fail++;continue}
-        let v;try{v=await vet(buf,b.name||b.title,true)}catch(e){if(e?.name==='FolioRefused'){skipped.push(b.title);continue}throw e}
+        const ext=b.fmt==='epub'?'epub':'pdf',fn=`books/${b.id}.${ext}`;
+        const buf=z.has(fn)?await z.get(fn,MAX_BYTES):null;if(!buf){if(!cur)fail++;continue}
+        let v;try{v=ext==='epub'?await vetEpub(buf,b.name||b.title,true):(L?await vet(buf,b.name||b.title,true):(()=>{throw new Refused('The PDF engine didn’t load',false)})())}catch(e){if(e?.name==='FolioRefused'){skipped.push(b.title);continue}throw e}
         if(!v){skipped.push(b.title);continue}
-        v.pdf.destroy();b.n=Math.min(b.n,MAX_PAGES);b.safe=v.safe;await S.putFile(b.id,buf);
+        if(ext==='epub'){const rr=v.r;b.n=rr.n;b.safe=v.safe;b.et=rr.toc;b.chd=rr.chd;b.ch=rr.toc.filter(t=>t.d<=rr.chd).slice(0,3000).map(({t,p})=>({t,p}));b.chSrc=rr.toc.length?'epub':'';b.hl=b.hl.filter(h=>h.p<=rr.n);b.marks=b.marks.filter(m=>m<=rr.n);b.page=Math.min(b.page,rr.n);
+          if(!b.cover&&rr.cover)b.cover=await epubThumb(rr.cover);await S.putFile(b.id,buf);await S.putFile(b.id+':txt3',rr.blocks)}
+        else{v.pdf.destroy();b.n=Math.min(b.n,MAX_PAGES);b.safe=v.safe;await S.putFile(b.id,buf)}
       }
       const rec=b;
       if(cur){
