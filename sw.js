@@ -1,4 +1,4 @@
-const C='folio-083182cd25',PRE=["./", "apple-touch-icon.png", "manifest.webmanifest", "vendor/fonts/fonts.css", "vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs", "vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"];
+const C='folio-9036559649',PRE=["./", "apple-touch-icon.png", "manifest.webmanifest", "vendor/fonts/fonts.css", "vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs", "vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(PRE)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
