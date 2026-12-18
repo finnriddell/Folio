@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,8 +15,7 @@
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAC0UlEQVR42u3dzUkkQRiA4ZqlznpbzMWjARiHsOEsbBzGYwLizQz2IMiCw6Jjdff387xHb1PzdP04DXW6ur0b0rl+GALBITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAgOwSE4BIcEh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEByCQ4JDcAgOwSE4BIfgEByCQ3BIcAgOJcLxen9j0LOM3jz2E14/PvvKwz5Opz0vHf7/5wQl2kDtgeMC+w2hBBylGXykyiuJvAmbicauDJQsu/KZdEzTQcl4TJsFHr6wULKf2w/D8f6Nfn8EQ0FZC2LhKKWcOf79OpNC2QiEZWXDB2VTKMsf5YCLY9A9x9rpZOHZuOokkXVDevi60wpE4tPKblDagqhwlN0USmcQRXBsukdpC6IgjgOhFP71Z47SffJs/PLw++Mff/751fx34zl6tGQ66fYiwRz9+hKUzq8gzdG7t+/+6QGL4e1zwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcGq7x2r63y9VclbX/bchp7ni74GZ5IDpeANgcShAQe+P45M2/Z0eqvJILTOw2JjP4k1FyOvnmJPF6f7PPUMykY5oOSsBVIxCOJReG54KyFsT+H3PmvVk+JpTsIGItKwWgVAIRd89xwbnmKCjL9xABF8egG9K108nCs3HVSSLraeXwdacViKxH2e2gvGxsIul/aOZI2/Klp/weohGOgFCK/bN/jnLtDKXwrz9zlG7t2biJifdOV7d3Y/hxHIh+M8dX153rx+ePfxnDa4ItOwvFO2l9lxUNb58LDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4NBm/QW8lghXPiP+DgAAAABJRU5ErkJggg==">
 <title>Folio</title>
 <meta name="claude:search" content="Folio is a personal PDF reading app: add PDF books and documents to a library shelf, then read them in a full-screen reader. It looks like Apple Books or Kindle, with cover thumbnails, a continue-reading card, paper, sepia and night themes, page or scroll layouts, contents, bookmarks, in-book search, a Kindle-style text mode with adjustable font size, a bookshelf of book spines, chapters found automatically, a page-thickness progress bar, highlights and notes with Markdown export, time-left estimates, and a backup file for the whole library. An ebook reader and digital bookshelf.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="vendor/fonts/fonts.css" rel="stylesheet" integrity="sha384-BIzw00MhgUUg7W4iMlkI+OihSg4xW/79gUC4ANRTwWZwd8/IwY/hiJi8ZehdpjWI">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#16181d,#ecebe8);--mute:light-dark(#696d74,#9ea2a8);--line:light-dark(#e6e6e9,#2a2d31);--card:light-dark(#f3f3f5,#1c1f22);--deep:light-dark(#12343b,#0c2328);--on:#f3efe9;--acc:#e5482f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -503,9 +502,9 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 <div class="toast" id="toast" role="status"></div>
 <div class="drop" id="drop">Drop PDFs or EPUBs to add them</div>
 
-<script type="importmap">{"imports":{"pdfjs":"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs","pdfjs-worker":"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"},"integrity":{"https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs":"sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW","https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs":"sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6"}}</script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs" integrity="sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW" crossorigin="anonymous">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs" integrity="sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6" crossorigin="anonymous">
+<script type="importmap">{"imports":{"pdfjs":"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs","pdfjs-worker":"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"},"integrity":{"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs":"sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW","./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs":"sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6"}}</script>
+<link rel="modulepreload" href="./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs" integrity="sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW" crossorigin="anonymous">
+<link rel="modulepreload" href="./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs" integrity="sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6" crossorigin="anonymous">
 <!-- pdf.js 4.10.38 (fixes CVE-2024-4367), pinned and integrity-checked. The worker runs on the main thread on purpose: the page sandbox blocks cross-site workers. -->
 <script type="module">
 try{const[lib,w]=await Promise.all([import('pdfjs'),import('pdfjs-worker')]);globalThis.pdfjsWorker=w;window.pdfjsLib=lib}catch(e){window.pdfjsFail=String(e&&e.message||e)}
@@ -1800,17 +1799,18 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&nbOn()){e.preventDefault();e.stopImmediatePropagation();nbClose()}
 },true);
 addEventListener('pagehide',()=>{nbSave()});document.addEventListener('visibilitychange',()=>{if(document.hidden)nbSave()});
-/* ---------- read aloud: the device's own voices (speechSynthesis). Nothing is sent anywhere. ---------- */
+/* ---------- read aloud: the device's own voices (speechSynthesis). Online voices (e.g. Chrome's "Google …" or Edge's "Online (Natural)" voices, which send the text to a server) are never used, so nothing is sent anywhere. ---------- */
 var RA={on:false,play:false,i:0,off:0,tok:0,rate:1,vuri:'',cur:null,w:null,hasW:false,st:0,lock:null,unl:false};
 const SY=window.speechSynthesis,HLA=!!(window.CSS?.highlights&&window.Highlight);
 try{const o=JSON.parse(localStorage.getItem('folio:ra')||'{}');if(Number.isFinite(o.rate))RA.rate=Math.min(2,Math.max(.5,o.rate));if(typeof o.v==='string')RA.vuri=o.v.slice(0,300)}catch(e){}
 const raSave=()=>{try{localStorage.setItem('folio:ra',JSON.stringify({rate:RA.rate,v:RA.vuri}))}catch(e){}};
 const RA_BAD=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Superstar|Bahh|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Good News|Hysterical|Jester|Organ|Princess|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph)\b/;
 function raScore(v){const l=(v.lang||'').toLowerCase().replace('_','-'),n=v.name||'';return(l.startsWith('en')?10:0)+(l===(navigator.language||'').toLowerCase()?1:0)+(/premium/i.test(n)?6:0)+(/enhanced/i.test(n)?5:0)+(/siri/i.test(n)?4:0)+(v.localService?2:0)+(v.default?1:0)-(RA_BAD.test(n)?20:0)}
-const RA_GOOD=/^(Daniel|Jamie|Samantha|Karen|Moira|Tessa|Rishi|Serena|Oliver|Kate|Fiona|Alex|Allison|Ava|Susan|Tom|Matilda|Lee|Aaron|Nicky|Evan|Zoe|Stephanie|Martha|Arthur|Google UK|Google US)\b|premium|enhanced|siri|neural|natural/i;
+const RA_GOOD=/^(Daniel|Jamie|Samantha|Karen|Moira|Tessa|Rishi|Serena|Oliver|Kate|Fiona|Alex|Allison|Ava|Susan|Tom|Matilda|Lee|Aaron|Nicky|Evan|Zoe|Stephanie|Martha|Arthur)\b|premium|enhanced|siri|neural|natural/i;
 /* natural voices only: no novelty voices, and plain compact voices are hidden unless they're a known good one */
 const raNice=v=>!RA_BAD.test(v.name||'')&&RA_GOOD.test(v.name||'');
-const raSorted=()=>{const all=(SY?SY.getVoices():[]).filter(v=>!RA_BAD.test(v.name||'')),nice=all.filter(v=>!/^en/i.test(v.lang)||raNice(v));
+const raLocal=v=>v.localService!==false;
+const raSorted=()=>{const all=(SY?SY.getVoices():[]).filter(v=>raLocal(v)&&!RA_BAD.test(v.name||'')),nice=all.filter(v=>!/^en/i.test(v.lang)||raNice(v));
   return(nice.some(v=>/^en/i.test(v.lang))?nice:all).slice().sort((a,b)=>raScore(b)-raScore(a))};
 const raPick=()=>{const vs=raSorted();return vs.find(x=>x.voiceURI===RA.vuri)||vs.find(v=>/^Daniel/i.test(v.name)&&/^en/i.test(v.lang))||vs[0]||null};
 function raChunks(t){
@@ -1849,7 +1849,8 @@ function raSpeak(){
     if(RA.off>=t.length||!t.trim()){RA.i++;RA.off=0;continue}
     const cs=raChunks(t),c=cs.find(x=>x.e>RA.off)||cs[cs.length-1],s=Math.max(c.s,RA.off),txt=t.slice(s,c.e);
     if(!txt.trim()){RA.off=c.e;if(RA.off>=t.length){RA.i++;RA.off=0}continue}
-    const u=new SpeechSynthesisUtterance(txt),v=raPick();if(v){u.voice=v;u.lang=v.lang}else u.lang='en';u.rate=RA.rate;
+    const v=raPick();if(!v&&SY.getVoices().length){toast('This browser only has online voices, which would send the book’s text to a server, so Folio won’t use them. Try Safari, or add a voice in your device’s settings.',1);tt=setTimeout(()=>$('#toast').classList.remove('on'),8000);raPause();raStop();return}
+    const u=new SpeechSynthesisUtterance(txt);if(v){u.voice=v;u.lang=v.lang}else u.lang='en';u.rate=RA.rate;
     RA.cur={el,s,e:c.e,t,cs};RA.w=null;RA.hasW=false;raClear();clearTimeout(RA.st);
     const rg=raRange(el,s,c.e);
     if(rg){raFollow(rg);RA.st=setTimeout(()=>{if(tok===RA.tok&&!RA.hasW)raMark('s',rg,el)},700)}
@@ -1902,7 +1903,7 @@ async function raOpen(){
 function raPanel(){
   const vs=SY.getVoices(),sel=$('#raV'),cur=raPick();
   const en=raSorted().filter(v=>/^en/i.test(v.lang)),ot=raSorted().filter(v=>!/^en/i.test(v.lang));
-  const op=v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=`${v.name} (${v.lang})${v.localService?'':' · online'}`;if(cur&&v.voiceURI===cur.voiceURI)o.selected=true;return o};
+  const op=v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=`${v.name} (${v.lang})`;if(cur&&v.voiceURI===cur.voiceURI)o.selected=true;return o};
   sel.replaceChildren(...en.map(op));if(ot.length){const g=document.createElement('optgroup');g.label='Other languages';ot.forEach(v=>g.append(op(v)));sel.append(g)}
   if(!vs.length){const o=document.createElement('option');o.textContent='Default voice';sel.append(o)}
 }
@@ -2003,7 +2004,7 @@ addEventListener('drop',e=>{e.preventDefault();dc=0;$('#drop').classList.remove(
 addEventListener('claude:export',e=>e.detail.setRows('#grid',books.map(b=>({Title:b.title,Author:b.author,Pages:String(b.n),Progress:pct(b)==null?'Unread':pct(b)+'%'}))));
 
 /* ---------- on-device OCR: Tesseract.js, downloaded once from jsDelivr (pinned + SHA-384 checked), then offline ---------- */
-const OCX={B:'https://cdn.jsdelivr.net/npm/',A:{
+const OCX={B:'./vendor/npm/',A:{
   esm:{u:'tesseract.js@7.0.0/dist/tesseract.esm.min.js',n:63220,h:'sha384-fDdNU3AFf+hEiUiSjD96lSEFawtCYOWQFSrFyHZOkX2jhwuUQKiSOAgWNfuKg4B6'},
   wk:{u:'tesseract.js@7.0.0/dist/worker.min.js',n:111307,h:'sha384-iUyp1FxLBc4DYaSwxT1/G6elMdSh3vvQffNSmMiySoXDpk2XfS9ZcM4RjPSiqiw3'},
   c1:{u:'tesseract.js-core@7.0.0/tesseract-core-simd-lstm.wasm.js',n:3899472,h:'sha384-1PHRxr8cs/w6IDh6HZYHEHS+Li9cfjahWYKnioD1xvjs7wZD20qpwhD2+ZvhDmHU'},
