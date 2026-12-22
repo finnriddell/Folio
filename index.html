@@ -283,6 +283,26 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #rd.orn.text.nofr #tx::before,#rd.orn.text.tp0:not(.tscroll) #tx::before{display:none}
 #rd.orn.text.tscroll #tx::before{box-shadow:none}
 #txv{z-index:1}
+.hint{margin:8px 2px 0;font-size:13px;line-height:1.4;opacity:.65}
+/* page style "Original": pieces of the printed page, set in the text */
+#txv .ogc{display:block;position:relative;box-sizing:border-box;width:min(100%,calc(var(--tfs)*var(--w)),calc(70vh*var(--r)));aspect-ratio:var(--r);margin:1em auto;text-indent:0;container-type:inline-size;break-inside:avoid;-webkit-column-break-inside:avoid;break-after:avoid;-webkit-user-select:text;user-select:text}
+#txv .ogc.r{margin-right:0;break-after:auto;break-before:avoid}
+/* a full page of the book, such as its title page, keeps a page to itself */
+#rd:not(.tscroll) #txv .ogc.pl{break-before:column;-webkit-column-break-before:always;break-after:column;-webkit-column-break-after:always;margin-top:0!important}
+#txv .ogc.dc{float:left;width:calc(var(--tfs)*var(--lhn,1.6)*var(--n)*var(--r));margin:.12em .4em 0 0!important;break-after:auto}
+#txv .ogc canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rd #txv .ogc canvas{filter:none}#rd:not([data-th=night]) #txv .ogc.ph canvas{mix-blend-mode:multiply}#rd[data-th=night] #txv .ogc.ph canvas{filter:brightness(.82)}
+#txv .ogl{position:absolute;color:transparent;white-space:nowrap;line-height:1;text-indent:0;text-align:justify;text-align-last:justify;font-weight:400;letter-spacing:0;font-variant-caps:normal;hyphens:manual;-webkit-hyphens:manual}
+#txv .ogl .hl{color:transparent;padding:.15em 0}#txv .ogh{display:none}
+#rd.og #txv h3.oga,#rd.og #txv p.oga{margin:0;padding:0;font-size:1em;border:0;text-indent:0}
+#rd.og #txv .ogs{text-indent:0}
+#rd.og #txv .ogn{margin:0!important;padding:0!important;break-before:auto!important;-webkit-column-break-before:auto!important}
+#rd.og.tscroll #txv h3.ch{border-top:0;margin-top:3.2em;padding-top:0}
+#rd.og #txv .os{font-size:.88em;line-height:1.5}#rd.og #txv .os .os{font-size:1em}
+#rd.og #txv p.oq,#rd.og #txv .ogg.oq{margin:.9em 1.5em;text-indent:0}
+#rd.og #txv p.os:not(.oq){margin:.9em 0;text-indent:0}
+#rd.og #txv .ogg p{display:inline;margin:0}#rd.og #txv .ogg p:not(.hy)::after{content:" "}
+#rd.og #txv .oq+p:not(.oq),#rd.og #txv .ogg+p{text-indent:0}
 /* read aloud */
 #ra{position:absolute;left:50%;bottom:calc(14px + var(--sbt));transform:translateX(-50%);z-index:4;display:none;transition:bottom .25s}
 #ra.on{display:block}
@@ -457,7 +477,8 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <h3>Margins</h3>
     <div class="seg s3" id="mgSeg"><button data-v="n">Narrow (full width)</button><button data-v="m">Normal</button><button data-v="w">Wide</button></div>
     <h3>Page style</h3>
-    <div class="seg" id="ornSeg"><button data-v="1">Folio (title page, borders)</button><button data-v="0">Plain</button></div>
+    <div class="seg s3" id="ornSeg"><button data-v="1">Folio</button><button data-v="o" id="ogB">Original</button><button data-v="0">Plain</button></div>
+    <p class="hint" id="ornH"></p>
     </div>
     <div id="pdfOpts">
     <h3>Zoom</h3>
@@ -592,17 +613,17 @@ const S={
   all:async()=>db?op('books','readonly',s=>s.getAll()):[...mem.books.values()],
   put:async b=>{markChg();if(!db){mem.books.set(b.id,b);return}try{await op('books','readwrite',s=>s.put(b))}catch(e){toast(e?.name==='QuotaExceededError'?'Storage is full, so your latest changes may not be saved':'Couldn’t save your latest changes')}},
   file:async id=>db?op('files','readonly',s=>s.get(id)):mem.files.get(id),
-  putFile:async(id,buf)=>{if(!/:(txt\d?|ocr)$/.test(id)&&!id.startsWith('ocr:')&&!id.startsWith('folder:')&&!id.startsWith('sync:'))markChg();if(!db){mem.files.set(id,buf);return}await op('files','readwrite',s=>s.put(buf,id))},
-  del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3',':txt4',':txt5',':ocr',':nb'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
+  putFile:async(id,buf)=>{if(!/:(txt\d?|ocr|og)$/.test(id)&&!id.startsWith('ocr:')&&!id.startsWith('folder:')&&!id.startsWith('sync:'))markChg();if(!db){mem.files.set(id,buf);return}await op('files','readwrite',s=>s.put(buf,id))},
+  del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3',':txt4',':txt5',':ocr',':og',':nb'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
   delFile:async id=>{mem.files.delete(id);if(db)await op('files','readwrite',s=>s.delete(id)).catch(()=>{})}
 };
-let P={th:'paper',mode:'text',fit:'page',trim:true,fs:20,ff:'serif',lh:1.6,mg:'m',tf:'scroll',hc:'y',pz:1,orn:true,wm:0};
+let P={th:'paper',mode:'text',fit:'page',trim:true,fs:20,ff:'serif',lh:1.6,mg:'m',tf:'scroll',hc:'y',pz:1,orn:true,og:false,wm:0};
 const inn=(v,a)=>a.includes(v);
 function cleanPrefs(o){const r={};if(!o||typeof o!=='object'||Array.isArray(o))return r;
   if(inn(o.th,['paper','sepia','night']))r.th=o.th;if(inn(o.mode,['text','page','scroll','two']))r.mode=o.mode;if(inn(o.fit,['page','width']))r.fit=o.fit;
   if(typeof o.trim==='boolean')r.trim=o.trim;if(Number.isFinite(o.fs))r.fs=Math.min(34,Math.max(14,Math.round(o.fs)));
   if(inn(o.ff,['serif','sans']))r.ff=o.ff;if(inn(o.lh,[1.4,1.6,1.85]))r.lh=o.lh;if(inn(o.mg,['n','m','w']))r.mg=o.mg;
-  if(inn(o.tf,['scroll','pages']))r.tf=o.tf;if(inn(o.hc,['y','g','b','p']))r.hc=o.hc;if(inn(o.pz,[.75,1,1.25,1.5,2,2.5,3]))r.pz=o.pz;if(typeof o.orn==='boolean')r.orn=o.orn;return r}
+  if(inn(o.tf,['scroll','pages']))r.tf=o.tf;if(inn(o.hc,['y','g','b','p']))r.hc=o.hc;if(inn(o.pz,[.75,1,1.25,1.5,2,2.5,3]))r.pz=o.pz;if(typeof o.orn==='boolean')r.orn=o.orn;if(typeof o.og==='boolean')r.og=o.og;return r}
 try{Object.assign(P,cleanPrefs(JSON.parse(localStorage.getItem('folio:prefs')||'{}')))}catch(e){}
 const saveP=()=>{try{localStorage.setItem('folio:prefs',JSON.stringify(P))}catch(e){}};
 
@@ -1073,7 +1094,7 @@ async function openBook(id,page){
   if(!buf){toast('This book’s file is missing. Try adding it again.');return}
   if(b.fmt==='epub')R.pdf={numPages:b.n||1,destroy(){}};
   else try{R.pdf=await L.getDocument({data:new Uint8Array(buf.slice(0)),...OPTS}).promise}catch(e){toast('Couldn’t open this PDF');return}
-  R.book=b;R.n=R.pdf.numPages;b.n=R.n;R.page=Math.min(Math.max(page||b.page||1,1),R.n);{const same=!page||page===b.page;R.at=same&&b.at||null;R.pf=same&&b.pf||null;R.held=null}R.toc=[];R.tocSrc='';R.bp=null;R.text={};R.blocks=null;R.noText=false;R.tpos=null;R.tN=0;R.ts=0;R.t0=Date.now();
+  R.book=b;R.n=R.pdf.numPages;b.n=R.n;R.page=Math.min(Math.max(page||b.page||1,1),R.n);{const same=!page||page===b.page;R.at=same&&b.at||null;R.pf=same&&b.pf||null;R.held=null}R.toc=[];R.tocSrc='';R.bp=null;R.text={};R.blocks=null;R.og=null;R.ogp=null;R.noText=false;R.tpos=null;R.tN=0;R.ts=0;R.t0=Date.now();
   b.opened=Date.now();b.marks=b.marks||[];b.hl=b.hl||[];S.put(b);
   $('#rtitle').textContent=b.title;$('#sl').max=R.n;
   rd.classList.add('on');document.body.style.overflow='hidden';
@@ -1082,7 +1103,7 @@ async function openBook(id,page){
 function closeBook(){raStop();$('#rback').classList.remove('on');rd.classList.remove('railon');if(rd.classList.contains("focus"))setFocus(false);nbEl?.classList.remove('on');
   tick();if(R.book)S.put(R.book);closeSheets();$('#selBar').classList.remove('on');
   if(R.task)try{R.task.cancel()}catch(e){}
-  io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';$('#txv').innerHTML='';
+  io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';ogIo?.disconnect();document.querySelectorAll('#txv .ogc').forEach(ogDrop);$('#txv').innerHTML='';
   R.pdf?.destroy();R.pdf=null;R.book=null;(R.urls||[]).forEach(u=>URL.revokeObjectURL(u));R.urls=[];rd.classList.remove('epub');rd.classList.remove('on');document.body.style.overflow='';renderLib();ocUI();if(syH)syAuto(false);
 }
 function tick(np){const b=R.book;if(!b)return;const now=Date.now(),dt=Math.min((now-R.t0)/1000,120);if(np===R.page+1&&dt>2){b.secs+=dt;b.turns++}R.t0=now}
@@ -1093,7 +1114,7 @@ function setPage(p){p=Math.min(Math.max(p,1),R.n);if(p===R.page)return false;tic
    The place only moves when the reader does; new text sizes, fonts and screen shapes are laid out around it. */
 function posKeep(b){try{localStorage.setItem('folio:pos:'+b.id,JSON.stringify([b.page,b.pat,b.at||0,b.pf||0]))}catch(e){}}
 function posRead(b){try{const v=JSON.parse(localStorage.getItem('folio:pos:'+b.id));if(Array.isArray(v)&&v[1]>(b.pat||0)&&Number.isFinite(v[0])){b.page=Math.max(1,Math.round(v[0]));b.pat=v[1];b.at=cleanAt(v[2]);b.pf=cleanPf(v[3])}}catch(e){}}
-const cleanAt=a=>!a||typeof a!=='object'?null:a.t?{t:1,y:num(a.y,0,9999,0)}:Number.isFinite(a.b)&&Number.isFinite(a.o)?{b:num(a.b,0,1e7,0),o:num(a.o,0,1e8,0),q:str(a.q,90),...(Number.isFinite(a.y)?{y:num(a.y,-9999,9999,0)}:{})}:null;
+const cleanAt=a=>!a||typeof a!=='object'?null:a.t?{t:1,y:num(a.y,0,9999,0)}:Number.isFinite(a.b)&&Number.isFinite(a.o)?{b:num(a.b,0,1e7,0),o:num(a.o,0,1e8,0),q:str(a.q,90),...(Number.isFinite(a.g)?{g:num(a.g,1,999,1)}:{}),...(Number.isFinite(a.y)?{y:num(a.y,-9999,9999,0)}:{})}:null;
 const cleanPf=a=>a&&typeof a==='object'&&Number.isFinite(a.p)?{p:num(a.p,1,MAX_PAGES,1),f:Number.isFinite(a.f)?Math.min(1,Math.max(-1,a.f)):0}:null;
 let plT;
 function placed(){const b=R.book;if(!b)return;if(M()==='text'){b.at=R.at;b.pf=null;R.pf=null}else b.pf=R.pf;b.pat=Date.now();clearTimeout(plT);plT=setTimeout(()=>{if(R.book===b)posKeep(b);saveSoon()},250)}
@@ -1115,6 +1136,8 @@ function resolveAt(a,p){
 /* the box around letter o of an element (skipping letters that take no room) */
 function boxAt(el,o){const len=el.textContent.length;
   for(let i=Math.min(o,Math.max(0,len-1)),k=0;i<len&&k<60;i++,k++){const r=raRange(el,i,i+1)?.getBoundingClientRect();if(r&&(r.width||r.height))return r}
+  /* words shown as part of a piece that began in an earlier block */
+  if(el.classList.contains('ogn')){const k=KD();for(let i=k.indexOf(el);i>=0&&k[i].classList.contains('oga');i--){const c=k[i].querySelectorAll('.ogc');if(c.length)return c[c.length-1].getBoundingClientRect()}}
   return el.getBoundingClientRect()}
 /* first letter on the screen, reading the layout as it stands */
 function seeAt(){
@@ -1125,16 +1148,17 @@ function seeAt(){
   for(;i<a.length;i++){const el=a[i].el;if(i<sk)continue;const n=el.classList.contains('fn')&&!el.classList.contains('open')?0:el.tagName==='FIGURE'?0:el.textContent.length;
     if(!n){const r=el.getBoundingClientRect();if(r.height&&(ts||ok(r)))return{b:i-sk,o:0,y:Math.round(r.top-vr.top)};continue}
     let lo=0,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(ok(boxAt(el,m)))hi=m;else lo=m+1}
-    const r=boxAt(el,lo);if(ok(r)&&r.height)return{b:i-sk,o:lo,q:quoteAt(i-sk,lo),...(ts?{y:Math.round(r.top-vr.top)}:{})}}
+    const r=boxAt(el,lo);if(ok(r)&&r.height){const g=ts||r.left<vr.right?-1:[...el.querySelectorAll('.ogc')].findIndex(c=>ok(c.getBoundingClientRect()));/* a screen that holds only a picture */
+      return{b:i-sk,o:lo,q:quoteAt(i-sk,lo),...(g>=0?{g:g+1}:{}),...(ts?{y:Math.round(r.top-vr.top)}:{})}}}
   return null}
 /* put a place on the screen */
 function showAt(at,d){
   const v=$('#txv');if(!R.tpos?.length)return;const kids=TB(),el=at&&!at.t&&kids[Math.min(at.b,kids.length-1)];
   if(TS()){
     if(!el)v.scrollTop=Math.min(at?.y||0,v.querySelector('.tpg')?.offsetHeight||0);
-    else{const vr=v.getBoundingClientRect(),r=boxAt(el,at.o||0),y=at.y!=null?Math.min(at.y,v.clientHeight*.5):at.o?8:r.top-el.getBoundingClientRect().top+8;v.scrollTop+=r.top-vr.top-y}
+    else{const vr=v.getBoundingClientRect(),r=boxAt(el,at.o||0),y=at.y!=null?Math.min(at.y,v.clientHeight*(ogOn()?.92:.5)):at.o?8:r.top-el.getBoundingClientRect().top+8;v.scrollTop+=r.top-vr.top-y}
     R.held=v.scrollTop;return}
-  txShow(el?Math.floor((boxAt(el,at.o||0).left-v.getBoundingClientRect().left+v.scrollLeft+2)/R.tw):0,d||0,true,true)}
+  const pic=el&&at.g&&el.querySelectorAll('.ogc')[at.g-1];txShow(el?Math.floor(((pic?pic.getBoundingClientRect():boxAt(el,at.o||0)).left-v.getBoundingClientRect().left+v.scrollLeft+2)/R.tw):0,d||0,true,true)}
 /* deliberate jumps (contents, bookmarks, search, notes): land exactly, and offer the way back to the exact line */
 function jump(at,o={}){
   const fr=here();
@@ -1173,7 +1197,8 @@ function applyPrefs(){
   document.querySelectorAll('#modeSeg button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.v===P.mode));
   document.querySelectorAll('#trimSeg button').forEach(t=>t.setAttribute('aria-pressed',(t.dataset.v==='1')===P.trim));
   $('#warm').style.opacity=((P.wm||0)/100*.5).toFixed(3);$('#wmR').value=P.wm||0;document.querySelectorAll('#focSeg button').forEach(t=>t.setAttribute('aria-pressed',(t.dataset.v==='1')===rd.classList.contains('focus')));
-  rd.classList.toggle('orn',P.orn!==false);document.querySelectorAll('#ornSeg button').forEach(t=>t.setAttribute('aria-pressed',(t.dataset.v==='1')===(P.orn!==false)));
+  {const y=ogOn()?'o':P.orn!==false?'1':'0';rd.classList.toggle('orn',y==='1');rd.classList.toggle('og',y==='o');$('#ogB').hidden=R.book?.fmt==='epub';$('#ornSeg').classList.toggle('s3',R.book?.fmt!=='epub');document.querySelectorAll('#ornSeg button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.v===y));
+    $('#ornH').textContent={1:'Folio’s own title page, chapter ornaments and border.',o:'The printed book’s own title page, chapter designs, headings and pictures.',0:'Just the words.'}[y];ogTint()}
   document.querySelectorAll('#fitSeg button').forEach(t=>{t.setAttribute('aria-pressed',t.dataset.v===P.fit);t.disabled=m==='scroll'});
   if(!R.pdf)return;
   rd.classList.toggle('two',m==='two');
@@ -1280,7 +1305,7 @@ function markChapters(){
   let ch=false;for(let i=0;i<kids.length;i++){const on=set.has(i);if(kids[i].classList.contains('ch')!==on){kids[i].classList.toggle('ch',on);ch=true}}
   if(ch&&M()==='text'&&R.tpos)relayout();
 }
-async function extract(id){
+async function extract(id,tr){
   const pdf=R.pdf,pages=[],v=$('#txv');let ocrD=null;try{ocrD=await S.file(id+':ocr')}catch(e){}
   let scanTxt=!!R.book?.ocr;if(!scanTxt)try{const md=await pdf.getMetadata();scanTxt=/ocr|tesseract|abbyy|readiris|scan/i.test([md?.info?.Creator,md?.info?.Producer,md?.metadata?.get?.('xmp:creatortool')].join(' '))}catch(e){}
   for(let i=1;i<=R.n;i++){
@@ -1300,9 +1325,9 @@ async function extract(id){
     }
     lines.forEach(l=>{const m=flatMap(l.t,l.r&&l.r.flat());l.t=m.t;if(l.r)l.r=l.r.map((q,i)=>[m.at[i*2],m.at[i*2+1]])});
     pages.push(lines.filter(l=>l.t&&!(scanTxt&&ocJunk(l.t))).sort((a,b)=>b.y-a.y||a.x-b.x));
-    if(i%4===0&&M()==='text')v.innerHTML=`<p class="prep">Preparing text… ${Math.round(i/R.n*100)}%</p>`;
+    if(i%4===0&&M()==='text'&&!tr)v.innerHTML=`<p class="prep">Preparing text… ${Math.round(i/R.n*100)}%</p>`;
   }
-  return reflow(pages);
+  return tr?{pages,bl:reflow(pages,1)}:reflow(pages);
 }
 /* tidy the spaces in a string, and say where the given offsets end up */
 function flatMap(s,pts){
@@ -1314,7 +1339,7 @@ function flatMap(s,pts){
 /* Lines on each page (top to bottom) in, paragraphs out. Each block is {k:'p' or 'h', t, p}; pb lists [offset, page] where a
    later page begins inside it; fn marks a footnote; f lists [from, to, style, note] for note numbers. */
 const NOTE1=/^\W{0,3}(\d{1,3}|[*†‡§]{1,2}|[lI](?=\.))(?:\s?[.,)]\s+(?=[^\d\s])|\s*(?=[A-Z“"‘(])|(?<=[*†‡§])\s*(?=\S))/;
-function reflow(pages){
+function reflow(pages,tr){
   const norm=t=>t.toLowerCase().replace(/\d+/g,'#').trim(),cnt={},cntR={};
   for(const ls of pages){const e=[ls[0],ls[1],ls[ls.length-1],ls[ls.length-2]].filter(Boolean);new Set(e.map(l=>norm(l.t))).forEach(k=>cnt[k]=(cnt[k]||0)+1);new Set(e.map(l=>l.t.toLowerCase())).forEach(k=>cntR[k]=(cntR[k]||0)+1)}
   const rep=k=>cnt[k]>=3&&cnt[k]>=pages.length*.2,repR=k=>cntR[k]>=3&&cntR[k]>=pages.length*.2,all=pages.flat(),q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(a.length*f)]};
@@ -1345,9 +1370,9 @@ function reflow(pages){
   /* add a line to a block, rejoining a word split by a hyphen, and keep track of pages and note numbers */
   const add=(b,l,pn)=>{
     if(/[a-z]-$/.test(b.t)&&/^[a-z]/.test(l.t))b.t=b.t.slice(0,-1);else b.t+=' ';
-    const o=b.t.length;if(pn!==b.lp){(b.pb=b.pb||[]).push([o,pn]);b.lp=pn}
+    const o=b.t.length;if(tr)b.g.push([o,pn,l]);if(pn!==b.lp){(b.pb=b.pb||[]).push([o,pn]);b.lp=pn}
     if(l.r)(b.f=b.f||[]).push(...l.r.map(([a,z])=>[a+o,z+o,'r']));b.t+=l.t};
-  const mk=(k,l,pn)=>({k,t:l.t,p:pn,lp:pn,...(l.r?{f:l.r.map(([a,z])=>[a,z,'r'])}:{})});
+  const mk=(k,l,pn)=>({k,t:l.t,p:pn,lp:pn,...(tr?{g:[[0,pn,l]]}:{}),...(l.r?{f:l.r.map(([a,z])=>[a,z,'r'])}:{})});
   const push=b=>{out.push(...wait);wait=[];out.push(b);return b};
   const bare=l=>l.r?l.t.slice(0,l.r[l.r.length-1][0])+l.t.slice(l.r[l.r.length-1][1]):l.t;
   pages.forEach((all,pi)=>{const pn=pi+1,left=pl[pi],ft=feet[pi],ls=ft?all.slice(0,ft.k).concat(all.slice(ft.m+1)):all;
@@ -1358,7 +1383,7 @@ function reflow(pages){
     if((li<2||li>=ls.length-2)&&((!big&&/^\s*(\d+|[ivxlc]{1,6})\s*$/i.test(l.t))||(li===ls.length-1||li===ls.length-2&&isNo(ls[li+1].t))&&folio(l.t)||(big?repB(l.t.toLowerCase()):chl?repR(l.t.toLowerCase()):rep(norm(l.t)))))return;
     if((big||chl)&&lastH&&(li<2||li>=ls.length-2)&&pn>lastH.p&&l.t.toLowerCase()===lastH.t)return; /* same heading again at the top of a later page: a running header */
     if(big||chl){
-      if(cur&&cur.k==='h'&&prev&&prev.pg===pn&&prev.y-l.y<l.h*2.2)cur.t+=' '+l.t;else{cur=push({k:'h',t:l.t,p:pn});lastH={t:l.t.toLowerCase(),p:pn}}
+      if(cur&&cur.k==='h'&&prev&&prev.pg===pn&&prev.y-l.y<l.h*2.2){cur.t+=' '+l.t;if(tr)cur.g.push([cur.t.length-l.t.length,pn,l])}else{cur=push({k:'h',t:l.t,p:pn,...(tr?{g:[[0,pn,l]]}:{})});lastH={t:l.t.toLowerCase(),p:pn}}
       prev={y:l.y,t:l.t,w:full,pg:pn};return}
     let np=!cur||cur.k==='h';
     if(!np&&prev){
@@ -1397,14 +1422,18 @@ async function buildText(){
     if(R.book.fmt!=='epub'&&chars<(R.book.ocr?.n?400:Math.max(400,R.n*60))){R.noText=true;toast('This PDF is pictures of pages, not text, so showing the original pages');applyPrefs();ocOffer();return}
   }
   if(M()!=='text')return;
-  v.innerHTML=titlePage()+R.blocks.map(blockHTML).join('');
+  if(ogOn()&&!R.og){let g=null;try{g=await S.file(id+':og')}catch(e){}if(R.book?.id!==id||M()!=='text')return;if(g&&g.sig===ogSig(R.blocks))R.og=g}
+  textFill();
   if(R.book.fmt==='epub')await epubImages(v,id);if(M()!=='text'||R.book?.id!==id)return;
-  paintHl();v.querySelectorAll('.fn').forEach(e=>{if(e.querySelector('.hl'))e.classList.add('open')});
-  R.tpos=null;markChapters();
   R.at=resolveAt(R.at,R.page);
   txLayout();
   document.fonts?.ready.then(()=>{if(M()==='text'&&R.tpos)relayout()});
+  if(ogOn()&&!R.og)ogApply();
 }
+function textFill(){
+  const v=$('#txv');v.querySelectorAll('.ogc').forEach(ogDrop);v.innerHTML=titlePage()+(ogOn()&&R.og?ogHTML(R.og):R.blocks.map(blockHTML).join(''));
+  paintHl();v.querySelectorAll('.fn').forEach(e=>{if(e.querySelector('.hl'))e.classList.add('open')});
+  R.tpos=null;markChapters();ogWatch()}
 /* one block of the book as HTML: every word is escaped, and only Folio's own few tags are used */
 function spans(b){
   if(!b.f)return esc(b.t);let s='',o=0;
@@ -1421,7 +1450,10 @@ function blockHTML(b){
 /* house title page: Folio's own frame and ornaments around the book's title and author (plain text only) */
 function titlePage(){const b=R.book||{},p=R.blocks?.[0]?.p||1;return `<div class="tpg" data-p="${p}" role="presentation"><i></i><i></i><i></i><i></i><span class="fl"></span><div class="tpt">${esc(b.title||'')}</div><div class="tpr"></div><div class="tpa">${esc(b.author||'')}</div><span class="fl" style="transform:scaleY(-1)"></span><div class="tpi">Folio</div></div>`}
 /* the book's own blocks, without the title page */
-function TB(){const k=[...$('#txv').children];return k[0]?.classList.contains('tpg')?k.slice(1):k}
+function TB(){const k=KD();return k[0]?.classList.contains('tpg')?k.slice(1):k}
+/* everything in the text in order, looking inside the groups that Original makes of a quotation's lines */
+function KD(){const k=[...$('#txv').children];return k.some(e=>e.classList.contains('ogg'))?k.flatMap(e=>e.classList.contains('ogg')?[...e.children]:[e]):k}
+const BLK='#txv > :not(.ogg),#txv > .ogg > *';
 async function epubImages(v,id){
   const imgs=[...v.querySelectorAll('img[data-src]')];if(!imgs.length)return;
   let buf;try{buf=await S.file(id)}catch(e){}if(!buf)return;let ents;try{ents=zipIndex(buf)}catch(e){return}
@@ -1437,17 +1469,18 @@ function txLayout(){
   const tx=$('#tx'),v=$('#txv');if(!v.firstChild||!R.blocks)return;
   const mg={n:16,m:28,w:52}[P.mg]||28,wide=tx.clientWidth>=900,W=wide?Math.min(tx.clientWidth-2*Math.max(mg,20),Math.max(720,P.fs*({n:200,m:48,w:38}[P.mg]||48))):Math.min(tx.clientWidth-2*mg,680);
   Object.assign(v.style,{textAlign:W/P.fs>=21?'justify':'left',fontSize:P.fs+'px',lineHeight:P.lh,fontFamily:P.ff==='sans'?'"Inter Tight",system-ui,sans-serif':'Literata,Newsreader,Georgia,serif'});
+  v.style.setProperty('--tfs',P.fs+'px');v.style.setProperty('--lhn',P.lh);
   {const fx=Math.max(6,(tx.clientWidth-W)/2-(wide?Math.min(46,mg*1.6):Math.min(18,mg*.62)));tx.style.setProperty('--fx',fx+'px');tx.style.setProperty('--fy',(wide?30:16)+'px');rd.classList.toggle('nofr',(tx.clientWidth-W)/2-fx<10)}
   if(P.tf==='scroll'){
     const pad=Math.max(mg,(tx.clientWidth-(wide?W:680))/2);
     Object.assign(v.style,{width:'100%',columnWidth:'auto',columnGap:'normal',padding:`16px ${pad}px 40vh`});rd.classList.add('tscroll');
-    R.tpos=[...v.children].map(el=>({s:0,p:+el.dataset.p,el}));R.tN=1;
+    R.tpos=KD().map(el=>({s:0,p:+el.dataset.p,el}));R.tN=1;
     R.lw=v.clientWidth;showAt(R.at=R.at||pageStart(R.page));txScrolled();return;
   }
   rd.classList.remove('tscroll');
   Object.assign(v.style,{width:W+'px',columnWidth:W+'px',columnGap:2*mg+'px',padding:'0'});
   R.tw=W+2*mg;const sl=v.scrollLeft,vl=v.getBoundingClientRect().left;
-  R.tpos=[...v.children].map(el=>({s:Math.max(0,Math.floor((el.getBoundingClientRect().left-vl+sl+2)/R.tw)),p:+el.dataset.p,el}));
+  R.tpos=KD().map(el=>({s:Math.max(0,Math.floor((el.getBoundingClientRect().left-vl+sl+2)/R.tw)),p:+el.dataset.p,el}));
   R.tN=Math.max(1,Math.round((v.scrollWidth+2*mg)/R.tw));
   R.lw=v.clientWidth;showAt(R.at=R.at||pageStart(R.page));
 }
@@ -1473,12 +1506,207 @@ function txShow(i,d,force,keep){
 function openNote(el,on){if(!el?.classList.contains('fn')||el.classList.contains('open')===on)return;el.classList.toggle('open',on);el.setAttribute('aria-expanded',on);if(R.tpos&&!TS())txLayout()}
 let nrB=null;
 function noteOpen(sup){
-  const n=+sup.dataset.n,i=TB().indexOf(sup.closest('#txv > *')),f=(R.blocks?.[i]?.f||[]).find(r=>r[3]===n&&r[2].includes('r')),k=TB();if(!f||!k[n])return;nrB=n;
+  const n=+sup.dataset.n,i=TB().indexOf(sup.closest(BLK)),f=(R.blocks?.[i]?.f||[]).find(r=>r[3]===n&&r[2].includes('r')),k=TB();if(!f||!k[n])return;nrB=n;
   const box=$('#fnT');box.replaceChildren();
   for(let j=n;j<(f[4]||n+1)&&k[j];j++){const p=document.createElement('p');for(const c of k[j].childNodes)p.append(c.cloneNode(true));p.querySelectorAll('.bkl').forEach(x=>x.remove());
     p.querySelectorAll('.nr').forEach(x=>{const s=document.createElement('sup');s.textContent=x.textContent;x.replaceWith(s)});p.querySelectorAll('[data-h]').forEach(x=>x.removeAttribute('data-h'));if(j===n){const t=document.createTreeWalker(p,4).nextNode(),num=sup.textContent.replace(/\W/g,'')||sup.textContent.trim();if(t&&num)t.data=t.data.replace(/^(\W{0,2})([\w*†‡§]{1,4})([.)\]]*)(\s+|$)/,(m,a,x)=>x===num?'':m)}box.append(p)}
   $('#fnH').textContent='Note '+sup.textContent.replace(/[[\](){}.\s]/g,'');box.style.fontFamily=$('#txv').style.fontFamily;box.scrollTop=0;
   chrome(false);$('#fnS').classList.add('on');$('#scrim').classList.add('on')}
+
+/* ---------- Page style "Original": the printed book's own designs, kept in Text layout ----------
+   Titles, chapter openings, section headings, ornaments, emblems and pictures are shown as small pieces of the scanned page, at the size
+   they had beside the printed text, and epigraphs keep their smaller, inset setting. Reading text still reflows. The stored text is never
+   changed: each piece lies over the words it shows, so places, highlights, notes and search count letters exactly as in the other styles.
+   Only where the pieces are is stored (<id>:og); the pictures are drawn when they come near the screen and let go afterwards.
+   A piece is {p, x,y,w,h (in page points), v:[[block,from,to]...] words it covers, l:[[from,to,x,y,w,h]...] printed lines, at, ph, mt, mb} */
+const OGV=1,ogOn=()=>!!P.og&&R.book?.fmt!=='epub';
+const ogSig=bl=>OGV+':'+bl.length+':'+bl.reduce((n,b)=>n+b.t.length,0);
+async function ogGet(id){
+  if(R.og)return R.og;if(R.ogp)return R.ogp;const pdf=R.pdf,bl=R.blocks,sig=ogSig(bl);
+  const pr=R.ogp=(async()=>{
+    let g=null;try{g=await S.file(id+':og')}catch(e){}
+    if(!g||g.sig!==sig){g=await ogFind(id,pdf,bl);if(!g)return null;g.sig=sig;try{await S.putFile(id+':og',g)}catch(e){}}
+    if(R.pdf!==pdf||R.blocks!==bl)return null;return R.og=g;
+  })().finally(()=>{if(R.ogp===pr)R.ogp=null});
+  return pr;
+}
+async function ogFind(id,pdf,bl){
+  const NUM=t=>t.length<6&&/^\W*[\dIVXLilo|]+\W*$/.test(t),none={it:[],st:{},gr:[]},live=()=>R.pdf===pdf&&R.blocks===bl&&ogOn(),r=await extract(id,1);
+  if(!r||!live())return null;if(r.bl.length!==bl.length||r.bl.some((b,i)=>b.t!==bl[i].t))return none;
+  const med=(a,f=.5)=>{a=[...a].sort((x,y)=>x-y);return a[Math.floor(a.length*f)]},all=r.pages.flat();if(!all.length)return none;
+  const body=med(all.map(l=>l.h)),isB=l=>Math.abs(l.h-body)<body*.15&&l.t.length>=25,bb=all.filter(isB),full=med(bb.map(l=>l.xe-l.x),.8)||300;
+  const gaps=[];r.pages.forEach(ls=>{for(let k=1;k<ls.length;k++){const g=ls[k-1].y-ls[k].y;if(g>body*.5&&g<body*3)gaps.push(g)}});
+  const lg=med(gaps)||body*1.3,em=(med(bb.map(l=>(l.xe-l.x)/l.t.length))||body*.48)/.47,L0=med(bb.map(l=>l.x),.2)||0;
+  /* the kept lines of each page, with the block and letters they became */
+  const pg=r.pages.map(()=>[]);
+  r.bl.forEach((b,i)=>b.g.forEach(([o,p,l],k)=>pg[p-1].push({b:i,o,z:b.g[k+1]?.[0]??b.t.length,l,h:b.k==='h',fn:!!b.fn})));
+  const out={it:[],st:{},gr:[]};
+  /* what each page looks like from its lines alone; only pages that may hold a design are looked at */
+  const look=[];
+  pg.forEach((ls,i)=>{
+    const m=ls.filter(q=>isB(q.l)&&!q.fn),x0=m.length>3?med(m.map(q=>q.l.x),.25):L0,x1=m.length>3?med(m.map(q=>q.l.xe),.75):x0+full,mid=(x0+x1)/2,W=x1-x0;
+    ls.forEach((q,k)=>{const l=q.l,t=l.t.trim(),w=l.xe-l.x,al=t.replace(/[^A-Za-z]/g,''),up=al.replace(/[^A-Z]/g,'').length;
+      const near=[ls[k-1],ls[k+1]].some(n=>n&&Math.abs(n.l.y-l.y)<lg*1.6&&Math.abs(n.l.y-l.y)>2&&Math.abs(n.l.x-l.x)<body*.5);
+      q.caps=al.length>3&&up>=al.length*.6||NUM(t);q.sp=al.length>5&&up>al.length*.3&&w/t.length>em*.47*1.2; /* capitals, or letters spaced out */
+      q.cen=!q.fn&&Math.abs((l.x+l.xe)/2-mid)<Math.max(body*1.2,W*.03)&&w<W*(q.caps||q.sp?1.02:.9)&&!near;
+      q.big=l.h>body*1.25;
+      q.right=!q.fn&&l.x>mid+W*.06&&l.xe<x1+body&&l.xe>x1-W*.12&&t.length<40&&al.length>3&&!near&&ls[k-1]?.l.y-l.y<lg*1.7&&(!ls[k+1]||l.y-ls[k+1].l.y>lg*1.2||ls[k+1].fn);
+    });
+    let gap=0;for(let k=1;k<ls.length;k++)gap=Math.max(gap,ls[k-1].l.y-ls[k].l.y);
+    if(ls.length<26||gap>lg*2.4||ls.some(q=>q.h||q.big||q.right||q.cen&&(q.caps||q.sp)))look.push({i,ls,m:m.length>3,x0,x1,W,mid});
+    /* epigraphs and quotations: set in from the margin, or in smaller type */
+    const by=new Map();ls.forEach(q=>{if(!q.fn&&!q.h)(by.get(q.b)||by.set(q.b,[]).get(q.b)).push(q)});let run=null;
+    for(const[b,a]of by){
+      if(bl[b].p!==i+1||bl[b].pb||a.length!==r.bl[b].g.length){run=null;continue}
+      const c=a.filter(q=>!q.right&&!(q.cen&&q.caps)),ins=c.length&&c.every(q=>q.l.x>x0+body*1.6&&q.l.xe<x1+2)&&med(c.map(q=>q.l.xe))<x1-body*.5,sm=c.length&&m.length>3&&med(c.map(q=>q.l.h))<med(m.map(q=>q.l.h),.8)*.92;
+      const long=c.some(q=>q.l.t.length>30),last=a[a.length-1].l,first=a[0].l;
+      if(ins&&!a[0].cen&&(long||run)){
+        if(run&&Math.abs(run.x-first.x)<body*.6&&run.y-first.y<lg*1.45&&a.length===c.length)run.a.push(b);else{run={a:[b]};(out.runs=out.runs||[]).push(run)}
+        run.x=first.x;run.y=last.y;if(a.length!==c.length)run=null;out.st[b]=sm?'oq os':'oq'}
+      else{run=null;if(sm&&long&&c.length>1)out.st[b]='os'}
+    }
+  });
+  for(const q of out.runs||[])if(q.a.length>1&&q.a.every((b,k)=>!k||b===q.a[k-1]+1))out.gr.push([q.a[0],q.a[q.a.length-1]]);delete out.runs;
+  /* look at the page pictures */
+  const SC=1.8,used=new Set(),key=id+':'+ogSig(bl),seen=ogSeen.get(key)||new Map();ogSeen.set(key,seen);let n=0;
+  for(const pgI of look){
+    if(!live())return null;if(n++%6===0)ogSay(Math.round(n/look.length*100));
+    let f=seen.get(pgI.i);
+    if(f===undefined){await new Promise(r=>setTimeout(r,30)); /* let taps, scrolling and turning the phone go first */
+      try{f=await ogPage(pdf,pgI,r.pages[pgI.i],{SC,body,lg,NUM},b=>bl[b].t);if(live())seen.set(pgI.i,f)}catch(e){f=null}}
+    f=f&&structuredClone(f.map(({D,...c})=>c));
+    for(const c of f||[]){
+      if(c.v.some(([b,a,z])=>used.has(b+':'+a)))continue;c.v.forEach(([b,a])=>used.add(b+':'+a));
+      if(c.dc){const[a,z]=c.jo;delete c.jo;if(z-a<9&&bl.slice(a,z+1).every(b=>b.k==='p'&&!b.fn)){for(let k=a;k<=z;k++)delete out.st[k];out.gr=out.gr.filter(g=>g[1]<a||g[0]>z);if(z>a)out.gr.push([a,z])}}
+      else if(!c.v.length){ /* a picture with no words of its own goes before the next text, or after the last */
+        let k=bl.findIndex((b,i)=>!b.fn&&(b.p>c.p||b.p===c.p&&(r.bl[i].g[0]?.[1]===c.p&&r.bl[i].g[0][2].y<c.top)));if(k>=0)c.at=k;else{c.at=bl.length-1;c.end=1}}
+      delete c.top;c.em=+(c.w/em).toFixed(2);c.mt=+Math.min(2.6,Math.max(.25,c.mt/em)).toFixed(2);c.mb=+Math.min(2.2,Math.max(0,c.mb/em)).toFixed(2);if(c.dc)c.mt=c.mb=0;out.it.push(c)}
+  }
+  out.gr.sort((a,b)=>a[0]-b[0]);
+  ogSeen.delete(key);return out;
+}
+let ogT=0;
+const ogSeen=new Map(); /* pages already looked at, so leaving the book part way doesn't start over */
+function ogSay(pc){if(pc<100&&Date.now()-ogT>900&&M()==='text')toast(`Finding the original designs… ${pc}%`,1)}
+/* Find the designs on one page: rows of ink between blank rows, matched with the lines of text that sit in them. */
+async function ogPage(pdf,{i,ls,m,x0,x1,W,mid},lines,{SC,body,lg,NUM},bl0){
+  if(lines.some(l=>l.h>body*2&&l.t.length>160))return[]; /* a large letter has run the lines together: where the words sit can't be known */
+  const page=await pdf.getPage(i+1),vp=page.getViewport({scale:SC}),w=Math.ceil(vp.width),h=Math.ceil(vp.height);if(w*h>6e6)return null;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const cx=c.getContext('2d',{willReadFrequently:true});
+  await page.render({canvasContext:cx,viewport:vp}).promise;const d=cx.getImageData(0,0,w,h).data;c.width=0;page.cleanup();
+  const N=w*h,ink=new Uint8Array(N);let dark=0;for(let k=0;k<N;k++){const j=k*4;if(d[j]*.3+d[j+1]*.59+d[j+2]*.11<176){ink[k]=1;dark++}}
+  const pt=(x,y)=>vp.convertToViewportPoint(x,y),px=l=>{const a=pt(l.x,l.y),b=pt(l.xe,l.y);return{l:a[0],r:b[0],b:a[1],t:a[1]-l.h*SC*.72}};
+  const chars=ls.reduce((n,q)=>n+q.l.t.length,0),V=a=>{const m=new Map();for(const q of a){const e=m.get(q.b);if(e){e[1]=Math.min(e[1],q.o);e[2]=Math.max(e[2],q.z)}else m.set(q.b,[q.b,q.o,q.z])}return[...m.values()].sort((a,b)=>a[0]-b[0])};
+  const LN=a=>a.map(q=>{const p=px(q.l),k=v=>+(v/SC).toFixed(1);return[q.b,q.o,q.z,k(p.l),k(p.t),k(p.r-p.l),+q.l.h.toFixed(1)]});
+  /* a cover or a full-page picture: keep the page whole */
+  if(dark>N*.22&&chars<260&&ls.every(q=>!ls.some(o=>o.b===q.b&&o.fn)))return[{p:i+1,x:0,y:0,w:+(w/SC).toFixed(1),h:+(h/SC).toFixed(1),v:V(ls),l:LN(ls),ph:1,pl:1,mt:0,mb:12,top:1e9}];
+  /* join touching ink into shapes, and leave out dust, scan edges and shadows */
+  const lab=new Int32Array(N),st=new Int32Array(N),sh=[];
+  for(let k=0;k<N;k++){if(!ink[k]||lab[k])continue;let sp=0,a=w,b=0,t=h,e=0,m=0;const id=sh.length+1;st[sp++]=k;lab[k]=id;
+    while(sp){const q=st[--sp],x=q%w,y=(q-x)/w;m++;if(x<a)a=x;if(x>b)b=x;if(y<t)t=y;if(y>e)e=y;
+      for(let yy=y?y-1:0;yy<=y+1&&yy<h;yy++)for(let xx=x?x-1:0;xx<=x+1&&xx<w;xx++){const j=yy*w+xx;if(ink[j]&&!lab[j]){lab[j]=id;st[sp++]=j}}}
+    sh.push({a,b,t,e,m})}
+  const X0=pt(x0,0)[0],X1=pt(x1,0)[0],ed=3*SC;
+  for(const s of sh){const sw=s.b-s.a+1,hh=s.e-s.t+1;
+    s.no=s.m<4||(sw<1.6*SC&&hh<1.6*SC)||s.a<ed||s.b>w-ed||s.t<ed||s.e>h-ed||hh>h*.12&&sw<Math.max(4*SC,hh*.05)&&(s.b<X0-2*SC||s.a>X1+2*SC)}
+  /* bands of rows */
+  const rows=new Uint8Array(h);for(const s of sh)if(!s.no)for(let y=s.t;y<=s.e;y++)rows[y]=1;
+  const bands=[];for(let y=0;y<h;y++)if(rows[y]){let e=y;while(e+1<h&&(rows[e+1]||rows[e+2]))e++;bands.push({t:y,e});y=e}
+  for(const q of bands){q.s=sh.filter(s=>!s.no&&s.t>=q.t&&s.e<=q.e);q.a=Math.min(...q.s.map(s=>s.a));q.b=Math.max(...q.s.map(s=>s.b));q.m=q.s.reduce((n,s)=>n+s.m,0);q.ls=[];q.o=[]}
+  const kept=new Map(ls.map(q=>[q.l,q]));
+  for(const l of lines){const p=px(l);let best=null,bo=0;for(const q of bands){const o=Math.min(p.b,q.e+1)-Math.max(p.t,q.t);if(o>bo){bo=o;best=q}}if(best)(kept.has(l)?best.ls:best.o).push(kept.get(l)||l)}
+  /* which bands are designs? */
+  const whole=a=>{const s=new Set(a);return!ls.some(q=>!s.has(q)&&a.some(o=>o.b===q.b))};
+  const X=pt(mid,0)[0],midOk=(q,f)=>Math.abs((q.a+q.b)/2-X)<f,rule=q=>q&&q.b-q.a>W*SC*.7&&q.s.every(s=>s.e-s.t<body*.3*SC+(s.b-s.a)*.02)&&q.e-q.t<body*1.4*SC,num=q=>q&&q.b-q.a<W*SC*.1&&!q.ls.some(x=>!NUM(x.l.t.trim()));
+  bands.forEach((q,k)=>{
+    const H=(q.e-q.t+1)/SC,bw=(q.b-q.a+1)/SC,n=q.ls.reduce((n,x)=>n+x.l.t.length,0),tall=q.s.some(s=>(s.e-s.t)/SC>body*3.2),t=q.ls,up=bands[k-1],dn=bands[k+1];
+    if(t.some(x=>x.fn))return;
+    /* running heads, their rules, and page numbers belong to the printed page, not the text */
+    if(k<2&&!tall&&H<body*3.4&&(rule(dn)||!k&&t.length<2&&q.s.some(s=>s.b-s.a>W*SC*.7)||rule(q)&&k===1||rule(q)&&!k)){q.k='run';return}
+    if(q.o.length&&!t.length&&!k){q.k=num(q)&&midOk(q,4*SC)?'num':'run';return}
+    if(k===bands.length-1&&k&&!tall&&H<body*1.9&&bw<W*.2&&midOk(q,W*.12*SC)&&(!t.length||/^\W*\w{1,6}\W*$/.test(t[0].l.t))&&q.t-up.e>lg*.4*SC){q.k='run';return}
+    /* a decorated first letter: a tall shape at the left margin with the opening lines beside it */
+    const D=t.length>1&&!t.every(x=>x.big||x.h)?q.s.filter(s=>s.e-s.t>body*1.7*SC&&s.a<X0+body*1.5*SC&&s.a>X0-body*2*SC&&s.b-s.a<W*SC*.34).sort((a,b)=>b.m-a.m)[0]:null;
+    if(D){const inD=x=>px(x.l).r<D.b+SC&&x.l.t.trim().length<3,side=t.filter(x=>!inD(x)&&px(x.l).t<D.e-body*.3*SC).sort((a,b)=>b.l.y-a.l.y);if(side.length>1&&side.filter(x=>px(x.l).l<D.b-SC).length<2&&side.some(x=>x.l.xe>x1-W*.12)&&D.t<q.t+body*1.2*SC){q.k='drop';q.D=D;q.in=t.filter(inD);q.side=side;return}}
+    if(tall&&n<520&&(!n||whole(t)||t.every(x=>x.cen||x.big||x.h))){q.k=n?'fig':'pic';return}
+    if(tall||n>140)return;
+    if(!t.length){
+      if(num(q)&&midOk(q,4*SC)&&H<body*1.8&&H>body*.5){q.k='num';return}
+      if(!m||q.o.length)return;
+      if(H>body*.6&&H<body*1.7){if(q.a>X+W*SC*.06&&q.b<X1+body*SC&&q.b>X1-W*SC*.12&&bw>body*2&&dn&&dn.t-q.e>lg*.9*SC)q.k='sign';return}
+      if(H<body*.6&&(bw<body*3||!up||up.k==='run'||!dn||dn.ls.some(x=>x.fn)||q.t-up.e<lg*.6*SC)||q.m<30*SC)return; /* specks, and the rule over the notes */
+      q.k='pic';return}
+    if(t.every(x=>x.big||x.h||x.cen&&x.caps)&&midOk(q,W*SC*.2)){q.k='head';return}
+    if(m&&t.length===1&&t[0].right){q.k='sign';return}
+    if(t.every(x=>x.cen))q.k='maybe'});
+  /* a centred line in ordinary letters counts when it sits with a heading; a long run of them is just centred text. So does a bare number above one. */
+  for(let g=0;g<3;g++)bands.forEach((q,k)=>{if(q.k==='num'){const d=bands[k+1];if((d?.k==='head'||d?.k==='maybe')&&d.t-q.e<lg*2.2*SC)q.k=d.k='head'}
+    else if(q.k==='maybe'&&[bands[k-1],bands[k+1]].some(o=>o?.k==='head'&&Math.min(Math.abs(o.t-q.e),Math.abs(q.t-o.e))<lg*2.2*SC))q.k='head'});
+  /* a frame whose top and bottom don't touch: put the pieces back together */
+  for(let k=0;k+2<bands.length;k++){const a=bands[k],m=bands[k+1],z=bands[k+2];if(a.k==='pic'&&m.k==='head'&&z.k==='pic'&&Math.abs(a.a-z.a)<4*SC&&Math.abs(a.b-z.b)<4*SC&&m.a>=a.a&&m.b<=a.b){bands.splice(k,3,{t:a.t,e:z.e,a:a.a,b:a.b,m:a.m+m.m+z.m,s:[...a.s,...m.s,...z.s],ls:[...a.ls,...m.ls,...z.ls],o:[],k:'fig'})}}
+  const res=[];
+  bands.forEach((q,k)=>{
+    if(!q.k||q.k==='maybe'||q.k==='num'||q.k==='run'&&!q.ls.length)return;const up=bands[k-1],dn=bands[k+1],pad=1.2*SC,k1=v=>+(v/SC).toFixed(1);
+    const area=(q.b-q.a+1)*(q.e-q.t+1),gapU=up&&up.k!=='run'?(q.t-up.e)/SC:lg*2,gapD=dn?(dn.t-q.e)/SC:lg,isC=o=>o&&['head','fig','pic','sign'].includes(o.k);
+    const x=Math.max(0,q.a-pad),y=Math.max(0,q.t-pad);
+    q.ls.sort((a,b)=>a.b-b.b||a.o-b.o);
+    if(q.k==='drop'){const D=q.D,f=q.side.find(x=>px(x.l).l<D.b-SC)||q.side[0],T=bl0(f.b).slice(f.o,f.z),own=px(f.l).l<D.b-SC?(/^\W{0,2}\w\s?/.exec(T)||[''])[0].length:0,g=q.s.filter(s=>s.a>=D.a-SC&&s.b<=D.b+SC&&s.e<=D.e+SC),t=Math.min(...g.map(s=>s.t)),x=Math.max(0,D.a-pad);
+      res.push({p:i+1,x:k1(x),y:k1(t-pad),w:k1(D.b+1+pad-x),h:k1(D.e+1+pad-t+pad),v:V([...q.in,...(own?[{b:f.b,o:f.o,z:f.o+own}]:[])]),l:[],at:q.side[0].b,jo:[Math.min(...q.side.map(x=>x.b)),Math.max(...q.side.map(x=>x.b))],dc:Math.max(2,Math.round((D.e-t)/SC/lg+.25)),mt:0,mb:0,top:0});return}
+    /* never show a piece that cuts through other text, which would then appear twice */
+    if(q.k!=='run'&&lines.some(l=>{if(!kept.has(l)||q.ls.some(x=>x.l===l))return false;const p=px(l);return Math.min(p.b,q.e+1)-Math.max(p.t,q.t)>Math.min(p.b-p.t,l.h>body*1.6?body*SC:1e9)*.5&&p.r>q.a&&p.l<q.b&&l.t.length>12}))return;
+    /* if the page can't draw some of the words (a missing font), leave them as text */
+    {let n=0,no=0;for(const x of q.ls){if(!/[A-Za-z]{3}/.test(x.l.t)||ocJunk(x.l.t))continue;const p=px(x.l);n++;if(!q.s.some(s=>s.b>p.l&&s.a<p.r&&s.e>p.t&&s.t<p.b+SC&&s.e-s.t<x.l.h*2.2*SC))no++}if(no>n*.6)return}
+    res.push({p:i+1,x:k1(x),y:k1(y),w:k1(Math.min(w,q.b+1+pad)-x),h:k1(Math.min(h,q.e+1+pad)-y),v:V(q.ls),l:LN(q.ls),...(q.k==='sign'?{al:'r'}:{}),...(q.k==='run'?{no:1}:{}),
+      ...(q.m>area*.34&&area>900*SC*SC?{ph:1}:{}),...(q.e-q.t>h*.6?{pl:1}:{}),mt:gapU,mb:isC(dn)?0:gapD,top:vp.convertToPdfPoint(0,q.t)[1]})});
+  return res;
+}
+/* put the pieces into the text as it is laid out */
+function ogHTML(og){
+  const cut=new Map(),pre=new Map(),post=new Map(),put=(m,k,v)=>(m.get(k)||m.set(k,[]).get(k)).push(v);
+  og.it.forEach((c,i)=>{if(!c.v.length||c.dc)put(c.end?post:pre,c.at,i);c.v.forEach(([b,a,z],k)=>put(cut,b,{a,z,i,h:k>0||c.dc}))});
+  const box=(i,t)=>{const c=og.it[i];if(c.no)return`<span class="ogh">${esc(t)}</span>`;return`<span class="ogc${c.dc?' dc':''}${c.al==='r'?' r':''}${c.ph?' ph':''}${c.pl?' pl':''}" data-og="${i}" style="--w:${+c.em};--n:${c.dc|0};--r:${+(c.w/c.h).toFixed(4)};margin-top:calc(var(--tfs)*${+c.mt});margin-bottom:calc(var(--tfs)*${+c.mb})"${t?'':' aria-hidden="true"'}>${t||''}</span>`};
+  const over=(b,x)=>{const c=og.it[x.i],t=b.t;let s='',o=x.a;
+    for(const[bi,a,z,lx,ly,lw,lh]of c.l){if(R.blocks[bi]!==b||a<o)continue;s+=`<span class="ogl" style="left:${((lx-c.x)/c.w*100).toFixed(2)}%;top:${((ly-c.y)/c.h*100).toFixed(2)}%;width:${(lw/c.w*100).toFixed(2)}%;font-size:${(lh/c.w*100).toFixed(2)}cqw">${esc(t.slice(o,z))}</span>`;o=z}
+    return s+(o<x.z?`<span class="ogh">${esc(t.slice(o,x.z))}</span>`:'')};
+  const start=new Map(og.gr.map(g=>[g[0],g[1]])),ends=new Set(og.gr.map(g=>g[1]));let s='',inG=false;
+  R.blocks.forEach((b,i)=>{
+    if(start.has(i)){inG=true;s+=`<div class="ogg ${og.st[i]||''}">`}
+    const cs=(cut.get(i)||[]).sort((x,y)=>x.a-y.a),A=pre.get(i),Z=post.get(i),y=og.st[i];
+    if(!cs.length&&!A&&!Z)s+=inG&&!ends.has(i)&&!b.f&&/[a-z]-$/.test(b.t)&&/^[a-z]/.test(R.blocks[i+1]?.t||'')?`<p data-p="${b.p}" class="${y} hy">${esc(b.t.slice(0,-1))}<span class="ogh">-</span></p>`:y?blockHTML(b).replace(/^<p( data-p="\d+")(?: class="([^"]*)")?/,(m,p,c)=>`<p${p} class="${c?c+' ':''}${y}"`):blockHTML(b);
+    else{
+      let o=0,h='';const rest=(a,z)=>{let q=b.t.slice(a,z);if(!q)return'';if(!q.trim())return`<span class="ogh">${esc(q)}</span>`;return spans({t:q,f:(b.f||[]).filter(r=>r[0]>=a&&r[1]<=z).map(r=>[r[0]-a,r[1]-a,...r.slice(2)])})};
+      for(const x of cs){h+=rest(o,x.a);h+=x.h?`<span class="ogh">${esc(b.t.slice(x.a,x.z))}</span>`:box(x.i,og.it[x.i].no?b.t.slice(x.a,x.z):over(b,x));o=x.z}
+      const tail=rest(o,b.t.length),all=!(b.t.slice(o)+b.t.slice(0,cs[0]?.a??0)).trim()&&cs.length;
+      const cl=[all?cs.every(x=>x.h||og.it[x.i].no)&&!A&&!Z?'oga ogn':'oga':'',y,b.fn?'fn':'',cs.length&&cs[0].a===0?'ogs':''].filter(Boolean).join(' '),g=b.k==='h'?'h3':'p';
+      s+=`<${g} data-p="${b.p}"${cl?` class="${cl}"`:''}>${(A||[]).map(k=>box(k)).join('')}${h}${tail}${(Z||[]).map(k=>box(k)).join('')}</${g}>`}
+    if(ends.has(i)){s+='</div>';inG=false}});
+  return s;
+}
+/* draw a piece when it comes near the screen, in the colour of the text; let it go when it is far away */
+let ogIo=null,ogQ=Promise.resolve();
+function ogWatch(){
+  ogIo?.disconnect();ogIo=null;const v=$('#txv'),e=v.querySelectorAll('.ogc');if(!e.length)return;
+  ogIo=new IntersectionObserver(es=>{for(const x of es){const el=x.target;el._on=x.isIntersecting;if(el._on)ogQ=ogQ.then(()=>ogDraw(el)).catch(()=>{});else ogDrop(el)}},{root:v,rootMargin:'120% 150%'});
+  e.forEach(x=>ogIo.observe(x));
+}
+function ogDrop(el){const c=el.querySelector('canvas');if(c){c.width=c.height=0;c.remove()}}
+function ogInk(c,ph){if(ph)return;const x=c.getContext('2d');x.globalCompositeOperation='source-in';x.fillStyle=getComputedStyle(rd).getPropertyValue('--pi').trim()||'#1b1b1b';x.fillRect(0,0,c.width,c.height)}
+const ogTint=()=>document.querySelectorAll('#txv .ogc canvas').forEach(c=>ogInk(c,c.parentNode.classList.contains('ph')));
+async function ogDraw(el){
+  const g=R.og?.it[+el.dataset.og],pdf=R.pdf;if(!g||!pdf||!el._on||!el.isConnected)return;
+  const cw=el.clientWidth;if(!cw)return;const old=el.querySelector('canvas'),k=Math.min(cw*Math.min(devicePixelRatio||1,3)/g.w,6,Math.sqrt(3e6/(g.w*g.h)));if(old&&Math.abs(old._k-k)<k*.12)return;
+  const page=await pdf.getPage(g.p),c=document.createElement('canvas');c.width=Math.ceil(g.w*k);c.height=Math.ceil(g.h*k);c._k=k;c.setAttribute('aria-hidden','true');
+  const x=c.getContext('2d',{willReadFrequently:!g.ph});await page.render({canvasContext:x,viewport:page.getViewport({scale:k,offsetX:-g.x*k,offsetY:-g.y*k})}).promise;page.cleanup();
+  if(R.pdf!==pdf||!el._on||!el.isConnected){c.width=0;return}
+  if(!g.ph){const im=x.getImageData(0,0,c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4)d[i+3]=Math.min(255,Math.max(0,(255-(d[i]*.3+d[i+1]*.59+d[i+2]*.11)-12)*1.08));x.putImageData(im,0,0);ogInk(c)}
+  ogDrop(el);el.prepend(c);
+}
+async function ogApply(){
+  const id=R.book?.id;if(!id||!R.blocks||M()!=='text')return;
+  if(ogOn()&&!R.og){ogT=Date.now();const g=await ogGet(id);if(R.book?.id!==id)return;$('#toast').classList.contains('on')&&$('#toast').textContent.startsWith('Finding the')&&$('#toast').classList.remove('on');
+    if(!g||!ogOn()||M()!=='text')return;if(!g.it.length&&!Object.keys(g.st).length){toast('No original designs found in this book, so it’s shown plainly');}}
+  if(RA.on)raStop();textFill();txLayout();
+}
 
 /* trim white margins: find the printed area of a page from a small render */
 R.bb={};
@@ -1661,10 +1889,10 @@ function wrapHl(h){const kids=TB();if(!anchorOk(h,kids))return;for(let k=h.b1;k<
 function paintHl(){for(const h of R.book?.hl||[])wrapHl(h)}
 function unwrapHl(id){document.querySelectorAll(`#txv .hl[data-h="${id}"]`).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()})}
 function anchorOf(r){
-  const v=$('#txv'),kids=TB(),sk=v.children.length-kids.length;
+  const v=$('#txv'),kids=TB(),sk=v.firstElementChild?.classList.contains('tpg')?1:0;
   const pt=(node,off)=>{
-    if(node===v){const i=Math.max(0,Math.min(off-sk,kids.length-1));return kids[i]?[i,off>=kids.length?kids[i].textContent.length:0]:null}
-    const el=(node.nodeType===1?node:node.parentNode)?.closest?.('#txv > *');if(!el||el.parentNode!==v)return null;
+    if(node===v||node.classList?.contains('ogg')){const c=node.children[off],i=node!==v||v.querySelector('.ogg')?c?Math.max(0,kids.indexOf(c.matches('.ogg')?c.firstElementChild:c)):kids.length-1:Math.max(0,Math.min(off-sk,kids.length-1));return kids[i]?[i,off>=kids.length?kids[i].textContent.length:0]:null}
+    const el=(node.nodeType===1?node:node.parentNode)?.closest?.(BLK);if(!el)return null;
     const bi=kids.indexOf(el);if(bi<0)return null;const x=document.createRange();x.selectNodeContents(el);x.setEnd(node,off);return[bi,x.toString().length]};
   const a=pt(r.startContainer,r.startOffset),z=pt(r.endContainer,r.endOffset);if(!a||!z)return null;
   let[b1,s1]=a,[b2,e2]=z;if(b2>b1&&e2===0){b2--;e2=kids[b2].textContent.length}
@@ -2330,7 +2558,7 @@ $('#lhSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){P.lh
 $('#mgSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v){P.mg=v;saveP();applyPrefs()}};
 $('#fsDn').onclick=()=>{P.fs=Math.max(14,P.fs-2);saveP();applyPrefs()};
 $('#fsUp').onclick=()=>{P.fs=Math.min(34,P.fs+2);saveP();applyPrefs()};
-$('#ornSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!=null&&(v==='1')!==(P.orn!==false)){P.orn=v==='1';saveP();applyPrefs();if(M()==='text'&&R.tpos)relayout()}};
+$('#ornSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v==null)return;const was=ogOn(),ep=R.book?.fmt==='epub';if(v==='o')P.og=true;else{if(!ep)P.og=false;P.orn=v==='1'}saveP();applyPrefs();if(M()==='text'&&R.tpos){if(ogOn()!==was)ogApply();else relayout()}};
 $('#trimSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v!=null&&(v==='1')!==P.trim){P.trim=v==='1';saveP();applyPrefs()}};
 $('#fitSeg').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(v&&v!==P.fit){P.fit=v;saveP();applyPrefs()}};
 $('#wmR').oninput=e=>{P.wm=+e.target.value;$('#warm').style.opacity=(P.wm/100*.5).toFixed(3)};
@@ -2585,7 +2813,7 @@ async function ocFinish(b,data,paused){
   const k=Object.keys(data.pg).length,full=!paused&&OC.done>=OC.total;
   b.ocr={n:k,t:Math.max(OC.total,b.ocr?.t||0),st:full?'done':'paused'};await S.put(b);
   await S.delFile(b.id+':txt5');
-  if(R.book?.id===b.id&&k){R.blocks=null;R.bp=null;R.noText=false;R.tpos=null;$('#txv').innerHTML='';applyPrefs();if(full)toast('Text is ready. Search and highlights now work.')}
+  if(R.book?.id===b.id&&k){R.blocks=null;R.og=null;R.ogp=null;R.bp=null;R.noText=false;R.tpos=null;$('#txv').innerHTML='';applyPrefs();if(full)toast('Text is ready. Search and highlights now work.')}
   ocSet(full?'done':'paused');
 }
 function ocThumb(c){
