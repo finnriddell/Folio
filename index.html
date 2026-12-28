@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Folio">
 <meta name="theme-color" content="#0e3b43">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -35,6 +34,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </style>
 </head>
 <body>
+<script>/* iPhone/iPad home-screen app on iOS 26+ blurs the top edge unless a solid fixed bar sits there; see .stbar in the CSS. Does nothing in Safari tabs, Android, desktop or older iOS. */
+(function(){try{var n=navigator,u=n.userAgent,ios=/iP(hone|ad)/.test(u)||(n.platform==='MacIntel'&&n.maxTouchPoints>1);
+if(!ios||!(n.standalone===true||matchMedia('(display-mode: standalone)').matches))return;
+var v=/Version\/(\d+)/.exec(u);if(v&&+v[1]<26)return;
+var p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;height:env(safe-area-inset-top,0px);width:1px;visibility:hidden';document.documentElement.appendChild(p);var i=p.offsetHeight;p.remove();
+document.documentElement.classList.add('tbx',i>0?'tbxa':'tbxb')}catch(e){}})();</script>
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + var(--stp));padding-bottom:14px}
@@ -204,6 +209,17 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 .selbar #selNb{width:auto;padding:0 14px 0 8px;border-radius:999px;font-weight:600;font-size:14px}.selbar #selNote{width:auto;padding:0 14px 0 10px;border-radius:999px;font-weight:600;font-size:14px;border-left:1px solid color-mix(in srgb,var(--pg) 25%,transparent);border-radius:0 999px 999px 0}
 .hle{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;background:var(--pg);color:var(--pi);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);z-index:6;padding:18px 18px calc(16px + var(--sbt));transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column;gap:14px}
 .hle.on{transform:none}
+/* iOS 26+ draws a blurry "scroll edge" over the status bar of home-screen apps unless a solid fixed bar sits at the very top. These are those bars: they cover only the status-bar inset (0 high elsewhere, so no effect on desktop or older setups). */
+.stbar{display:none;position:fixed;top:0;left:0;right:0;height:var(--stp);z-index:59;background:var(--pg)}
+/* iPhone home-screen app (iOS 26+): .tbx set by the script at the top of <body>.
+   tbxa = installed with the old translucent status bar (page runs under the clock): push everything below the blur and paint a solid cover.
+   tbxb = normal status bar: a fixed 12px strip with the page colour in its (invisible) background gives iOS something to take the colour from. */
+:root.tbxa{--stp:calc(env(safe-area-inset-top,0px) + 46px)}
+:root.tbxb{--stp:12px}
+.tbx .stbar{display:block}
+.tbxb .stbar{-webkit-background-clip:text;background-clip:text;color:transparent}
+.stbar.glob{z-index:50;background:var(--bg)}
+body:has(#rd.on) .stbar.glob{display:none}
 .sheet:not(.on),.hle:not(.on){box-shadow:none}/* hidden panels sit just off-screen: their shadows used to leak in as grey clouds on the edges */
 .hle blockquote{margin:0;padding:2px 0 2px 12px;border-left:4px solid var(--hc);font-family:Literata,Georgia,serif;font-size:16px;line-height:1.45;max-height:7.4em;overflow:auto}
 .hcs{display:flex;gap:8px}
@@ -422,7 +438,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 #rd[data-th=night]{--fv:.6}
 .warmr{gap:10px;padding:3px 12px;font-size:12px;opacity:.9}.warmr input{flex:1;accent-color:var(--acc);min-height:40px}
 </style>
-<div id="rd" data-th="paper">
+<div id="rd" data-th="paper"><div class="stbar" aria-hidden="true"></div>
   <div id="st"><div id="pgv"></div></div>
   <div id="sc"></div>
   <div id="tx"><div id="txv" lang="en"></div></div>
@@ -581,6 +597,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 <button class="ocp" id="ocPill" aria-label="Text reading status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="9"/><circle class="pr" id="ocRing" cx="12" cy="12" r="9"/></svg><span id="ocT"></span></button>
 <input type="file" id="bkf" hidden>
 <div class="toast" id="toast" role="status"></div>
+<div class="stbar glob" aria-hidden="true"></div>
 <div class="drop" id="drop">Drop PDFs or EPUBs to add them</div>
 
 <script type="importmap">{"imports":{"pdfjs":"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs","pdfjs-worker":"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"},"integrity":{"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs":"sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW","./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs":"sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6"}}</script>
