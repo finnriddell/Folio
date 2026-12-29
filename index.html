@@ -35,6 +35,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </style>
 </head>
 <body>
+<script>/* Top-edge experiment for the iPhone home-screen app. Mode is kept in localStorage 'folio:tbtest' (off|down|strip|both), default off = nothing changes. */
+(function(){try{var n=navigator,u=n.userAgent,ios=/iP(hone|ad)/.test(u)||(n.platform==='MacIntel'&&n.maxTouchPoints>1),sa=n.standalone===true||matchMedia('(display-mode: standalone)').matches;
+if(!ios||!sa)return;
+var p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;height:env(safe-area-inset-top,0px);width:1px;visibility:hidden';document.documentElement.appendChild(p);var gap=p.offsetHeight;p.remove();
+var m=localStorage.getItem('folio:tbtest')||'off',d=document.documentElement,v=/Version\/(\d+)/.exec(u),os=/OS (\d+)[_.](\d+)/.exec(u);
+if(m==='down'||m==='both')d.classList.add('tbd');if(m==='strip'||m==='both')d.classList.add('tbs');
+addEventListener('DOMContentLoaded',function(){var b=document.createElement('button'),o=['off','down','strip','both'];
+b.style.cssText='position:fixed;left:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:99999;font:600 10px/1.25 system-ui;text-align:left;padding:6px 9px;border-radius:12px;border:0;background:rgba(20,20,20,.82);color:#fff;max-width:70vw';
+b.innerHTML='<b style="color:#ff8a70">TEST top: '+m+'</b> (tap to change)<br>gap '+gap+'px · app '+(sa?'yes':'no')+' · Safari '+(v?v[1]:'?')+' · iOS '+(os?os[1]+'.'+os[2]:'?')+' · '+innerWidth+'x'+innerHeight;
+b.onclick=function(){var k=o[(o.indexOf(m)+1)%4];if(k==='off')localStorage.removeItem('folio:tbtest');else localStorage.setItem('folio:tbtest',k);location.reload()};document.body.appendChild(b)})}catch(e){}})();</script>
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + var(--stp));padding-bottom:14px}
@@ -204,6 +214,13 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 .selbar #selNb{width:auto;padding:0 14px 0 8px;border-radius:999px;font-weight:600;font-size:14px}.selbar #selNote{width:auto;padding:0 14px 0 10px;border-radius:999px;font-weight:600;font-size:14px;border-left:1px solid color-mix(in srgb,var(--pg) 25%,transparent);border-radius:0 999px 999px 0}
 .hle{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;background:var(--pg);color:var(--pi);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);z-index:6;padding:18px 18px calc(16px + var(--sbt));transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column;gap:14px}
 .hle.on{transform:none}
+/* iPhone home-screen top-edge experiment (all OFF by default; chosen with the TEST pill, see script at top of <body>).
+   tbd = move everything down 46px (no cover). tbs = fixed 12px strip carrying the page colour, invisible, at the very top. */
+.stbar{display:none;position:fixed;top:0;left:0;right:0;height:12px;z-index:59;background:var(--pg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stbar.glob{z-index:50;background:var(--bg);-webkit-background-clip:text;background-clip:text}
+body:has(#rd.on) .stbar.glob{display:none}
+:root.tbd{--stp:calc(env(safe-area-inset-top,0px) + 46px)}
+.tbs .stbar{display:block}
 .sheet:not(.on),.hle:not(.on){box-shadow:none}/* hidden panels sit just off-screen: their shadows used to leak in as grey clouds on the edges */
 .hle blockquote{margin:0;padding:2px 0 2px 12px;border-left:4px solid var(--hc);font-family:Literata,Georgia,serif;font-size:16px;line-height:1.45;max-height:7.4em;overflow:auto}
 .hcs{display:flex;gap:8px}
@@ -422,7 +439,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 #rd[data-th=night]{--fv:.6}
 .warmr{gap:10px;padding:3px 12px;font-size:12px;opacity:.9}.warmr input{flex:1;accent-color:var(--acc);min-height:40px}
 </style>
-<div id="rd" data-th="paper">
+<div id="rd" data-th="paper"><div class="stbar" aria-hidden="true"></div>
   <div id="st"><div id="pgv"></div></div>
   <div id="sc"></div>
   <div id="tx"><div id="txv" lang="en"></div></div>
@@ -581,6 +598,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 <button class="ocp" id="ocPill" aria-label="Text reading status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="9"/><circle class="pr" id="ocRing" cx="12" cy="12" r="9"/></svg><span id="ocT"></span></button>
 <input type="file" id="bkf" hidden>
 <div class="toast" id="toast" role="status"></div>
+<div class="stbar glob" aria-hidden="true"></div>
 <div class="drop" id="drop">Drop PDFs or EPUBs to add them</div>
 
 <script type="importmap">{"imports":{"pdfjs":"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs","pdfjs-worker":"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"},"integrity":{"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs":"sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW","./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs":"sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6"}}</script>
