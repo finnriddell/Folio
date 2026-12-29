@@ -35,16 +35,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 </style>
 </head>
 <body>
-<script>/* Top-edge experiment for the iPhone home-screen app. Mode is kept in localStorage 'folio:tbtest' (off|down|strip|both), default off = nothing changes. */
-(function(){try{var n=navigator,u=n.userAgent,ios=/iP(hone|ad)/.test(u)||(n.platform==='MacIntel'&&n.maxTouchPoints>1),sa=n.standalone===true||matchMedia('(display-mode: standalone)').matches;
-if(!ios||!sa)return;
-var p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;height:env(safe-area-inset-top,0px);width:1px;visibility:hidden';document.documentElement.appendChild(p);var gap=p.offsetHeight;p.remove();
-var m=localStorage.getItem('folio:tbtest')||'off',d=document.documentElement,v=/Version\/(\d+)/.exec(u),os=/OS (\d+)[_.](\d+)/.exec(u);
-if(m==='down'||m==='both')d.classList.add('tbd');if(m==='strip'||m==='both')d.classList.add('tbs');
-addEventListener('DOMContentLoaded',function(){var b=document.createElement('button'),o=['off','down','strip','both'];
-b.style.cssText='position:fixed;left:8px;bottom:calc(6px + env(safe-area-inset-bottom,0px));z-index:99999;font:600 10px/1.25 system-ui;text-align:left;padding:6px 9px;border-radius:12px;border:0;background:rgba(20,20,20,.82);color:#fff;max-width:70vw';
-b.innerHTML='<b style="color:#ff8a70">TEST top: '+m+'</b> (tap to change)<br>gap '+gap+'px · app '+(sa?'yes':'no')+' · Safari '+(v?v[1]:'?')+' · iOS '+(os?os[1]+'.'+os[2]:'?')+' · '+innerWidth+'x'+innerHeight;
-b.onclick=function(){var k=o[(o.indexOf(m)+1)%4];if(k==='off')localStorage.removeItem('folio:tbtest');else localStorage.setItem('folio:tbtest',k);location.reload()};document.body.appendChild(b)})}catch(e){}})();</script>
 
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(14px + var(--stp));padding-bottom:14px}
@@ -214,13 +204,6 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 .selbar #selNb{width:auto;padding:0 14px 0 8px;border-radius:999px;font-weight:600;font-size:14px}.selbar #selNote{width:auto;padding:0 14px 0 10px;border-radius:999px;font-weight:600;font-size:14px;border-left:1px solid color-mix(in srgb,var(--pg) 25%,transparent);border-radius:0 999px 999px 0}
 .hle{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;background:var(--pg);color:var(--pi);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);z-index:6;padding:18px 18px calc(16px + var(--sbt));transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column;gap:14px}
 .hle.on{transform:none}
-/* iPhone home-screen top-edge experiment (all OFF by default; chosen with the TEST pill, see script at top of <body>).
-   tbd = move everything down 46px (no cover). tbs = fixed 12px strip carrying the page colour, invisible, at the very top. */
-.stbar{display:none;position:fixed;top:0;left:0;right:0;height:12px;z-index:59;background:var(--pg);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stbar.glob{z-index:50;background:var(--bg);-webkit-background-clip:text;background-clip:text}
-body:has(#rd.on) .stbar.glob{display:none}
-:root.tbd{--stp:calc(env(safe-area-inset-top,0px) + 46px)}
-.tbs .stbar{display:block}
 .sheet:not(.on),.hle:not(.on){box-shadow:none}/* hidden panels sit just off-screen: their shadows used to leak in as grey clouds on the edges */
 .hle blockquote{margin:0;padding:2px 0 2px 12px;border-left:4px solid var(--hc);font-family:Literata,Georgia,serif;font-size:16px;line-height:1.45;max-height:7.4em;overflow:auto}
 .hcs{display:flex;gap:8px}
@@ -348,7 +331,7 @@ body:has(#rd.on) .stbar.glob{display:none}
 .rt{top:0;display:flex;align-items:center;gap:2px;padding:calc(6px + var(--stp)) max(8px,var(--sr)) 6px max(8px,var(--sl));border-bottom:1px solid color-mix(in srgb,var(--pi) 10%,transparent)}
 .rbt{bottom:0;padding:8px max(clamp(16px,4vw,32px),var(--sr)) calc(14px + var(--sbt)) max(clamp(16px,4vw,32px),var(--sl));border-top:1px solid color-mix(in srgb,var(--pi) 10%,transparent)}
 /* Reader top controls as floating glass pills (like The Atlantic / New Yorker apps): no bar, the page shows behind them */
-.rb.rt{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;justify-content:space-between;padding:calc(6px + var(--stp)) max(12px,var(--sr)) 6px max(12px,var(--sl))}
+.rb.rt{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;justify-content:space-between;padding:max(var(--stp),10px) max(12px,var(--sr)) 6px max(12px,var(--sl))}
 .rt>*{pointer-events:auto}
 #rtitle{display:none}
 .rt .glass,.rpill{background:color-mix(in srgb,var(--pg) 62%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid color-mix(in srgb,var(--pi) 12%,transparent);box-shadow:0 4px 18px rgba(0,0,0,.12)}
@@ -446,7 +429,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 #rd[data-th=night]{--fv:.6}
 .warmr{gap:10px;padding:3px 12px;font-size:12px;opacity:.9}.warmr input{flex:1;accent-color:var(--acc);min-height:40px}
 </style>
-<div id="rd" data-th="paper"><div class="stbar" aria-hidden="true"></div>
+<div id="rd" data-th="paper">
   <div id="st"><div id="pgv"></div></div>
   <div id="sc"></div>
   <div id="tx"><div id="txv" lang="en"></div></div>
@@ -499,7 +482,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <h3>Font</h3>
     <div class="seg" id="ffSeg"><button data-v="serif">Book serif</button><button data-v="sans">Clean sans</button></div>
     <h3>Line spacing</h3>
-    <div class="seg s3" id="lhSeg"><button data-v="1.4">Tight</button><button data-v="1.6">Normal</button><button data-v="1.85">Loose</button></div>
+    <div class="seg s3" id="lhSeg"><button data-v="1.35">Tight</button><button data-v="1.6">Normal</button><button data-v="1.85">Loose</button></div>
     <h3>Margins</h3>
     <div class="seg s3" id="mgSeg"><button data-v="n">Narrow (full width)</button><button data-v="m">Normal</button><button data-v="w">Wide</button></div>
     <h3>Page style</h3>
@@ -605,7 +588,6 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 <button class="ocp" id="ocPill" aria-label="Text reading status"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tr" cx="12" cy="12" r="9"/><circle class="pr" id="ocRing" cx="12" cy="12" r="9"/></svg><span id="ocT"></span></button>
 <input type="file" id="bkf" hidden>
 <div class="toast" id="toast" role="status"></div>
-<div class="stbar glob" aria-hidden="true"></div>
 <div class="drop" id="drop">Drop PDFs or EPUBs to add them</div>
 
 <script type="importmap">{"imports":{"pdfjs":"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs","pdfjs-worker":"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs"},"integrity":{"./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs":"sha384-z/XbAtvhBXJoK+yvYimnFuTCF6/2wTCDSIFD09/HtIfwFtvDKOMdAe5Z3wOChkmW","./vendor/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs":"sha384-vbNBYP03jHFPlgtK4qSXtazEmGfmpTWlSsfq9OiU20MroW/Q9TbaEXiM7PpeWg+6"}}</script>
@@ -642,15 +624,16 @@ const S={
   del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3',':txt4',':txt5',':ocr',':og',':nb'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
   delFile:async id=>{mem.files.delete(id);if(db)await op('files','readwrite',s=>s.delete(id)).catch(()=>{})}
 };
-let P={th:'paper',mode:'text',fit:'page',trim:true,fs:20,ff:'serif',lh:1.6,mg:'m',tf:'scroll',hc:'y',pz:1,orn:true,og:false,wm:0};
+let P={th:'paper',mode:'text',fit:'page',trim:true,fs:21,ff:'serif',lh:1.35,mg:'m',tf:'scroll',hc:'y',pz:1,orn:true,og:false,wm:0};
 const inn=(v,a)=>a.includes(v);
 function cleanPrefs(o){const r={};if(!o||typeof o!=='object'||Array.isArray(o))return r;
   if(inn(o.th,['paper','sepia','night']))r.th=o.th;if(inn(o.mode,['text','page','scroll','two']))r.mode=o.mode;if(inn(o.fit,['page','width']))r.fit=o.fit;
   if(typeof o.trim==='boolean')r.trim=o.trim;if(Number.isFinite(o.fs))r.fs=Math.min(34,Math.max(14,Math.round(o.fs)));
-  if(inn(o.ff,['serif','sans']))r.ff=o.ff;if(inn(o.lh,[1.4,1.6,1.85]))r.lh=o.lh;if(inn(o.mg,['n','m','w']))r.mg=o.mg;
+  if(inn(o.ff,['serif','sans']))r.ff=o.ff;if(inn(o.lh,[1.35,1.4,1.6,1.85]))r.lh=o.lh===1.4?1.35:o.lh;if(o.nv===1)r.nv=1;if(inn(o.mg,['n','m','w']))r.mg=o.mg;
   if(inn(o.tf,['scroll','pages']))r.tf=o.tf;if(inn(o.hc,['y','g','b','p']))r.hc=o.hc;if(inn(o.pz,[.75,1,1.25,1.5,2,2.5,3]))r.pz=o.pz;if(typeof o.orn==='boolean')r.orn=o.orn;if(typeof o.og==='boolean')r.og=o.og;return r}
 try{Object.assign(P,cleanPrefs(JSON.parse(localStorage.getItem('folio:prefs')||'{}')))}catch(e){}
 const saveP=()=>{try{localStorage.setItem('folio:prefs',JSON.stringify(P))}catch(e){}};
+if(P.nv!==1){P.nv=1;P.fs=21;P.lh=1.35;saveP()}/* one-time: New Yorker-like text size and line spacing (21px on a 1.35 line) */
 
 
 /* ---------- safety check: every PDF is inspected before it is stored, and PDF code is never run ---------- */
