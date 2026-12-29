@@ -170,7 +170,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #sc .pg canvas{width:100%;height:100%;display:block}
 #rd.scroll #st{display:none}#rd.scroll #sc{display:block}
 #tx{position:absolute;left:0;right:0;top:calc(48px + var(--stp));bottom:calc(46px + var(--sbt));display:none;-webkit-user-select:none;user-select:none}
-#rd.tscroll #tx{top:calc(48px + var(--stp));bottom:calc(30px + var(--sbt))}
+#rd.tscroll #tx{top:0;bottom:calc(30px + var(--sbt))}
 #txv{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #rd.moving .pnum{opacity:0}
 #txv h3.ch{break-before:column;-webkit-column-break-before:always;margin-top:2.4em}
@@ -281,7 +281,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #rd.orn #txv .tpg+h3.ch{break-before:auto;-webkit-column-break-before:auto;margin-top:.6em}
 #rd.orn.tscroll #txv .tpg+h3.ch{padding-top:0}
 #rd.orn.text #tx::before{content:"";position:absolute;pointer-events:none;z-index:0;top:calc(-1*var(--fy,16px));bottom:calc(-1*var(--fy,16px));left:var(--fx,10px);right:var(--fx,10px);border:1px dotted var(--orn2);box-shadow:inset 0 0 0 3px var(--pg),inset 0 0 0 4px color-mix(in srgb,var(--pi) 9%,var(--pg))}
-#rd.orn.text.tscroll #tx::before{top:-8px;bottom:-30px;border-top:0;border-bottom:0}
+#rd.orn.text.tscroll #tx::before{top:calc(40px + var(--stp));bottom:-30px;border-top:0;border-bottom:0}
 #rd.orn.text.nofr #tx::before,#rd.orn.text.tp0:not(.tscroll) #tx::before{display:none}
 #rd.orn.text.tscroll #tx::before{box-shadow:none}
 #txv{z-index:1}
@@ -1149,8 +1149,8 @@ function boxAt(el,o){const len=el.textContent.length;
   return el.getBoundingClientRect()}
 /* first letter on the screen, reading the layout as it stands */
 function seeAt(){
-  const v=$('#txv'),a=R.tpos,vr=v.getBoundingClientRect(),ts=TS(),sk=a[0]?.el.classList.contains('tpg')?1:0;if(!a.length)return null;let i;
-  if(ts){const y=v.scrollTop+2;let lo=0,hi=a.length-1;while(lo<hi){const m=(lo+hi)>>1;if(a[m].el.offsetTop+a[m].el.offsetHeight>y)hi=m;else lo=m+1}i=lo;if(sk&&i===0)return{t:1,y:Math.round(v.scrollTop)}}
+  const v=$('#txv'),a=R.tpos,vr=VR(v),ts=TS(),sk=a[0]?.el.classList.contains('tpg')?1:0;if(!a.length)return null;let i;
+  if(ts){const y=v.scrollTop+TPD()+2;let lo=0,hi=a.length-1;while(lo<hi){const m=(lo+hi)>>1;if(a[m].el.offsetTop+a[m].el.offsetHeight>y)hi=m;else lo=m+1}i=lo;if(sk&&i===0)return{t:1,y:Math.round(v.scrollTop)}}
   else{if(sk&&R.ts===0&&a[0].el.offsetHeight)return{t:1,y:0};i=a.length-1;let lo=0,hi=a.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(a[m].s<R.ts)lo=m;else hi=m-1}i=lo}
   const ok=r=>ts?r.top>=vr.top-3:r.left>=vr.left-2;
   for(;i<a.length;i++){const el=a[i].el;if(i<sk)continue;const n=el.classList.contains('fn')&&!el.classList.contains('open')?0:el.tagName==='FIGURE'?0:el.textContent.length;
@@ -1164,7 +1164,7 @@ function showAt(at,d){
   const v=$('#txv');if(!R.tpos?.length)return;const kids=TB(),el=at&&!at.t&&kids[Math.min(at.b,kids.length-1)];
   if(TS()){
     if(!el)v.scrollTop=Math.min(at?.y||0,v.querySelector('.tpg')?.offsetHeight||0);
-    else{const vr=v.getBoundingClientRect(),r=boxAt(el,at.o||0),y=at.y!=null?Math.min(at.y,v.clientHeight*(ogOn()?.92:.5)):at.o?8:r.top-el.getBoundingClientRect().top+8;v.scrollTop+=r.top-vr.top-y}
+    else{const vr=VR(v),r=boxAt(el,at.o||0),y=at.y!=null?Math.min(at.y,v.clientHeight*(ogOn()?.92:.5)):at.o?8:r.top-el.getBoundingClientRect().top+8;v.scrollTop+=r.top-vr.top-y}
     R.held=v.scrollTop;return}
   const pic=el&&at.g&&el.querySelectorAll('.ogc')[at.g-1];txShow(el?Math.floor(((pic?pic.getBoundingClientRect():boxAt(el,at.o||0)).left-v.getBoundingClientRect().left+v.scrollLeft+2)/R.tw):0,d||0,true,true)}
 /* deliberate jumps (contents, bookmarks, search, notes): land exactly, and offer the way back to the exact line */
@@ -1185,15 +1185,18 @@ const M=()=>R.book?.fmt==='epub'?'text':P.mode==='text'&&R.noText?(P.tf==='scrol
 const spread=p=>M()!=='two'?[p]:p<=1?[1]:(l=>l+1<=R.n?[l,l+1]:[l])(p%2===0?p:p-1);
 const spl=p=>spread(p)[0];
 const TS=()=>rd.classList.contains('tscroll');
+/* scrolling text runs up behind the glass pills: #txv has extra top padding (TPD), and everything that measures against the top of the text area uses VR(v), whose top is where the text starts at rest */
+const TPD=()=>TS()?Math.max(0,parseFloat(getComputedStyle($('#txv')).paddingTop)-16):0;
+const VR=v=>{const r=v.getBoundingClientRect(),t=TPD();return{top:r.top+t,bottom:r.bottom,left:r.left,right:r.right,height:r.height-t,width:r.width}};
 function go(p){const d=p>R.page?1:-1;p=Math.min(Math.max(p,1),R.n);
   if(M()==='text'){if(!R.tpos?.length)return;R.at=pageStart(p);if(!R.at.t)R.at.q=quoteAt(R.at.b,R.at.o);showAt(R.at,d);placed();setPage(R.at.t?1:pageAt(R.at.b,R.at.o));ui();return}
   R.pf={p,f:0};if(goPage(p,d))placed()}
 function goPage(p,d,force){if(M()==='two')p=spl(p);if(!setPage(p)&&!force)return false;if(M()==='page'||M()==='two')renderPage(d);else scrollTo(p,R.pf?.p===p?R.pf.f:0);return true}
 /* a screenful on: the line that was cut off at the bottom becomes the first line, so no hunting for where you were */
-function turn(d){if(M()==='text'&&TS()){const v=$('#txv'),vr=v.getBoundingClientRect();let by=d*v.clientHeight*.9;
+function turn(d){if(M()==='text'&&TS()){const v=$('#txv'),vr=VR(v);let by=d*vr.height*.9;
     const c=document.caretRangeFromPoint?.(vr.left+parseFloat(v.style.paddingLeft||20)+2,d>0?vr.bottom-4:vr.top+4),r=c&&v.contains(c.startContainer)&&c.startContainer.nodeType===3?(c.setEnd(c.startContainer,Math.min(c.startContainer.length,c.startOffset+1)),c.getBoundingClientRect()):null;
     if(r?.height)by=d>0?r.top-vr.top-(r.bottom>vr.bottom-2?8:8-P.fs*P.lh):r.bottom-vr.bottom+8;
-    if(Math.abs(by)<v.clientHeight*.5||Math.abs(by)>v.clientHeight*1.05)by=d*v.clientHeight*.9;v.scrollBy({top:by,behavior:calm?'auto':'smooth'});return}
+    if(Math.abs(by)<vr.height*.5||Math.abs(by)>vr.height*1.05)by=d*vr.height*.9;v.scrollBy({top:by,behavior:calm?'auto':'smooth'});return}
   if(M()==='text')txShow(R.ts+d,d);else if(M()==='two'){const sp=spread(R.page);go(d>0?sp[sp.length-1]+1:sp[0]-1)}else go(R.page+d)}
 
 function applyPrefs(){
@@ -1481,7 +1484,7 @@ function txLayout(){
   {const fx=Math.max(6,(tx.clientWidth-W)/2-(wide?Math.min(46,mg*1.6):Math.min(18,mg*.62)));tx.style.setProperty('--fx',fx+'px');tx.style.setProperty('--fy',(wide?30:16)+'px');rd.classList.toggle('nofr',(tx.clientWidth-W)/2-fx<10)}
   if(P.tf==='scroll'){
     const pad=Math.max(mg,(tx.clientWidth-(wide?W:680))/2);
-    Object.assign(v.style,{width:'100%',columnWidth:'auto',columnGap:'normal',padding:`16px ${pad}px 40vh`});rd.classList.add('tscroll');
+    Object.assign(v.style,{width:'100%',columnWidth:'auto',columnGap:'normal',padding:`calc(16px + 48px + var(--stp)) ${pad}px 40vh`});rd.classList.add('tscroll');
     R.tpos=KD().map(el=>({s:0,p:+el.dataset.p,el}));R.tN=1;
     R.lw=v.clientWidth;showAt(R.at=R.at||pageStart(R.page));txScrolled();return;
   }
@@ -2499,7 +2502,7 @@ function raClear(){if(HLA){CSS.highlights.delete('ra-w');CSS.highlights.delete('
 function raMark(k,r,el){if(HLA)CSS.highlights.set('ra-'+k,new Highlight(r));else if(k==='s')el.classList.add('ra-cur')}
 /* keep the spoken word on screen: turn the page, or scroll gently */
 function raFollow(r){
-  const v=$('#txv'),vr=v.getBoundingClientRect(),b=r.getBoundingClientRect();if(!b.width&&!b.height)return;
+  const v=$('#txv'),vr=VR(v),b=r.getBoundingClientRect();if(!b.width&&!b.height)return;
   if(TS()){if(b.bottom>vr.bottom-130||b.top<vr.top+70)v.scrollTo({top:v.scrollTop+b.top-vr.top-vr.height*.3,behavior:'smooth'});return}
   if(!R.tw)return;const s=Math.floor((b.left-vr.left+v.scrollLeft+2)/R.tw);if(s!==R.ts&&s>=0&&s<R.tN)txShow(s,s>R.ts?1:-1);
 }
@@ -2552,7 +2555,7 @@ function raStep(d){
 }
 /* first block on the screen the reader is looking at */
 function raStart(){
-  const v=$('#txv'),vr=v.getBoundingClientRect(),k=TB();let i=0;
+  const v=$('#txv'),vr=VR(v),k=TB();let i=0;
   if(TS())i=k.findIndex(e=>e.getBoundingClientRect().bottom>vr.top+24);
   else if(R.ts>0)i=k.findIndex(e=>e.getBoundingClientRect().right>vr.left+4);
   i=Math.max(0,i);if(R.at?.b!=null&&k[R.at.b]&&R.at.b>=i-1){const t=k[R.at.b].textContent,cs=raChunks(t),c=cs.find(x=>x.s>=R.at.o&&x.s-R.at.o<260)||cs.find(x=>x.e>R.at.o);return[R.at.b,c?c.s:0]}
