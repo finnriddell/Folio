@@ -347,6 +347,13 @@ body:has(#rd.on) .stbar.glob{display:none}
 .rb{position:absolute;left:0;right:0;z-index:3;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .25s,opacity .25s}
 .rt{top:0;display:flex;align-items:center;gap:2px;padding:calc(6px + var(--stp)) max(8px,var(--sr)) 6px max(8px,var(--sl));border-bottom:1px solid color-mix(in srgb,var(--pi) 10%,transparent)}
 .rbt{bottom:0;padding:8px max(clamp(16px,4vw,32px),var(--sr)) calc(14px + var(--sbt)) max(clamp(16px,4vw,32px),var(--sl));border-top:1px solid color-mix(in srgb,var(--pi) 10%,transparent)}
+/* Reader top controls as floating glass pills (like The Atlantic / New Yorker apps): no bar, the page shows behind them */
+.rb.rt{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;justify-content:space-between;padding:calc(6px + var(--stp)) max(12px,var(--sr)) 6px max(12px,var(--sl))}
+.rt>*{pointer-events:auto}
+#rtitle{display:none}
+.rt .glass,.rpill{background:color-mix(in srgb,var(--pg) 62%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid color-mix(in srgb,var(--pi) 12%,transparent);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.rt .ib.back.glass{width:44px;min-width:44px;border-radius:50%;padding:0;font-size:0;gap:0;display:grid;place-items:center}
+.rpill{display:flex;align-items:center;border-radius:999px;padding:0 4px}
 #rd:not(.chrome) .rt{transform:translateY(-100%);opacity:0;pointer-events:none}
 #rd:not(.chrome) .rbt{transform:translateY(100%);opacity:0;pointer-events:none}
 .ib{min-width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:10px;padding:0 6px}
@@ -445,13 +452,13 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
   <div id="tx"><div id="txv" lang="en"></div></div>
   <div class="pnum" id="pnum"></div>
   <div class="rb rt">
-    <button class="ib back" id="back" aria-label="Back to library"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Library</button>
+    <button class="ib back glass" id="back" aria-label="Back to library"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Library</button>
     <div id="rtitle"></div>
-    <button class="ib" id="raB" aria-label="Read aloud"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
+    <div class="rpill"><button class="ib" id="raB" aria-label="Read aloud"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
     <button class="ib" id="nbB" aria-label="Notebook (Cmd or Ctrl + I)"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12M9 8h6"/></svg></button>
     <button class="ib" id="tocB" aria-label="Contents, bookmarks and search"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
     <button class="ib" id="aaB" aria-label="Display settings"><span class="aa">Aa</span></button>
-    <button class="ib" id="mk" aria-label="Bookmark this page"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    <button class="ib" id="mk" aria-label="Bookmark this page"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
   </div>
   <div class="rb rbt">
     <button id="chap" aria-label="Chapters"></button>
