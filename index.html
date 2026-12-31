@@ -392,6 +392,37 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 .pnum{position:absolute;bottom:calc(8px + var(--sbt));left:0;right:0;text-align:center;font-size:12px;opacity:.45;pointer-events:none;transition:opacity .2s}
 #rd.chrome .pnum{opacity:0}
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:4;display:none}.scrim.on{display:block}
+/* Phones and tablets (31 Dec): every reader control sits in one bar at the foot of the screen, clear of the iPhone's blurred top strip.
+   Text fades into the paper behind the clock and at the bottom edge instead of being cut. Laptops keep the top pills. */
+.ml{display:none}.rctl{display:none}#moM{display:none}.fd{display:none}
+#rd.bc{--tpg:30px}
+body:has(#rd.bc.chrome) .toast{bottom:calc(var(--rbh,120px) + 10px)}
+#rd.bc .rt{display:none}
+#rd.bc .rbt{background:linear-gradient(to bottom,color-mix(in srgb,var(--pg) 0%,transparent),var(--pg) 20px);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:0;padding:22px max(10px,var(--sr)) max(4px,calc(var(--sbt) - 12px)) max(10px,var(--sl))}
+#rd.bc #chap{font-size:16px;padding:0 44px 1px}
+#rd.bc .rrow{justify-content:center;gap:0;font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
+#rd.bc #left:not(:empty)::before{content:"\00a0\00a0·\00a0\00a0"}
+#rd.bc .rctl{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+#rd.bc .rctl .ib{color:inherit}
+#rd.bc .rctl .ib.back{font-size:0;gap:0;padding:0 6px;display:grid}
+#moM{position:absolute;z-index:6;right:max(10px,var(--sr));bottom:calc(var(--rbh,120px) - 6px);min-width:210px;padding:6px;border-radius:14px;background:var(--pg);color:var(--pi);border:1px solid color-mix(in srgb,var(--pi) 14%,transparent);box-shadow:0 14px 44px rgba(0,0,0,.25)}
+#moM.on{display:block}
+#moM .ib{display:flex;align-items:center;gap:12px;width:100%;height:46px;padding:0 12px;border-radius:9px;color:inherit;font:500 16px "Inter Tight",system-ui,sans-serif;text-align:left}
+#moM .ml{display:inline}
+#moM .ib.on{color:var(--acc)}
+#moB.on{background:color-mix(in srgb,var(--pi) 8%,transparent)}
+#rd.bc.text.tscroll .fd,#rd.bc.scroll .fd{display:block;position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+#rd.bc #fdT{top:0;height:calc(var(--stp) + 30px);background:linear-gradient(to bottom,var(--pg) 0,var(--pg) var(--stp),color-mix(in srgb,var(--pg) 0%,transparent))}
+#rd.bc #fdB{bottom:calc(30px + var(--sbt));height:34px;background:linear-gradient(to top,var(--pg),color-mix(in srgb,var(--pg) 0%,transparent))}
+#rd.bc.scroll #fdB{bottom:0;height:calc(18px + var(--sbt))}
+#rd.bc #rail{top:calc(var(--stp) + 34px);bottom:calc(var(--rbh,120px) + 8px)}
+#rd.bc #rail .rtk{right:7px}#rd.bc #rail.drag .rtk{right:6px}
+#rd.bc.chrome #ra,#rd.bc.chrome #as{bottom:calc(var(--rbh,120px) + 6px)}
+#rd.bc.chrome #rback{bottom:calc(var(--rbh,120px) + 8px)}
+#rd.bc:has(#ra.on) #rback,#rd.bc:has(#as.on) #rback{bottom:calc(78px + var(--sbt))}
+#rd.bc.chrome:has(#ra.on) #rback,#rd.bc.chrome:has(#as.on) #rback{bottom:calc(var(--rbh,120px) + 66px)}
+#rd.bc .pop{top:auto;bottom:calc(var(--rbh,120px) + 6px);max-height:calc(100% - var(--rbh,120px) - var(--stp) - 20px)}
+
 .sheet{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--pg);color:var(--pi);box-shadow:-12px 0 40px rgba(0,0,0,.22);z-index:5;transform:translateX(105%);transition:transform .28s;display:flex;flex-direction:column}
 .sheet.on{transform:none}
 .sh{display:flex;align-items:center;gap:4px;padding:calc(10px + var(--stp)) 10px 0 14px}
@@ -449,9 +480,9 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
   <div class="rb rt">
     <button class="ib back glass" id="back" aria-label="Back to library"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Library</button>
     <div id="rtitle"></div>
-    <div class="rpill"><button class="ib" id="raB" aria-label="Read aloud"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
-    <button class="ib" id="asB" aria-label="Auto scroll"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v13M6.5 11L12 16.5 17.5 11M5 21h14"/></svg></button>
-    <button class="ib" id="nbB" aria-label="Notebook (Cmd or Ctrl + I)"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12M9 8h6"/></svg></button>
+    <div class="rpill"><button class="ib" id="raB" aria-label="Read aloud"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span class="ml">Read aloud</span></button>
+    <button class="ib" id="asB" aria-label="Auto scroll"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v13M6.5 11L12 16.5 17.5 11M5 21h14"/></svg><span class="ml">Auto scroll</span></button>
+    <button class="ib" id="nbB" aria-label="Notebook (Cmd or Ctrl + I)"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12M9 8h6"/></svg><span class="ml">Notebook</span></button>
     <button class="ib" id="tocB" aria-label="Contents, bookmarks and search"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
     <button class="ib" id="aaB" aria-label="Display settings"><span class="aa">Aa</span></button>
     <button class="ib" id="mk" aria-label="Bookmark this page"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
@@ -460,7 +491,10 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <button id="chap" aria-label="Chapters"></button>
     <div class="edge" id="edge"><i id="eL"></i><i id="eR"></i><input type="range" id="sl" min="1" max="1" value="1" aria-label="Go to page"></div>
     <div class="rrow"><span id="pg"></span><span id="left"></span></div>
+    <div class="rctl" id="rctl"><button class="ib" id="moB" aria-label="More: read aloud, auto scroll, notebook" aria-haspopup="menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></button></div>
   </div>
+  <div id="moM" role="menu" aria-label="More"></div>
+  <i class="fd" id="fdT" aria-hidden="true"></i><i class="fd" id="fdB" aria-hidden="true"></i>
   <div id="rail" role="slider" aria-label="Move through the book: drag up or down" aria-valuemin="1"><div class="rtk"><i class="rrd"></i><div class="tks"></div><b id="rdot"></b></div><div id="rlab"><b></b><span></span></div></div>
   <button id="rback"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg><span id="rbackT"></span></button>
   <div id="nb" role="dialog" aria-label="Notebook"><div class="nbh"><button class="ib back" id="nbBack" aria-label="Back to the book"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Book</button><div id="nbt">Notebook</div><span class="nbs" id="nbs"></span><button class="ib" id="nbCp" aria-label="Copy notebook"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg></button><button class="ib" id="nbSv" aria-label="Save notebook as a file"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11m-4-4l4 4 4-4M5 20h14"/></svg></button></div><div id="nbn" hidden></div><textarea id="nbx" spellcheck="true" autocapitalize="sentences" placeholder="Your own notes on this book. Nothing here is edited or suggested; it stays exactly as you write it." aria-label="Your notebook for this book" maxlength="2000000"></textarea></div>
@@ -1114,8 +1148,8 @@ const rd=$('#rd');
 let saveT;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(()=>R.book&&S.put(R.book),600)};
 let hideT;
 let hov=false,hovT;
-function chrome(on,auto){R.chrome=on;ocUI();hov=false;clearTimeout(hovT);rd.classList.toggle('chrome',on);clearTimeout(hideT);if(on&&auto)hideT=setTimeout(()=>{if(!busy())chrome(false)},2600)}
-const busy=()=>['#sheet','#pop','#hle','#fnS'].some(x=>$(x).classList.contains('on'));
+function chrome(on,auto){R.chrome=on;if(!on&&typeof moClose==='function')moClose();ocUI();hov=false;clearTimeout(hovT);rd.classList.toggle('chrome',on);clearTimeout(hideT);if(on&&auto)hideT=setTimeout(()=>{if(!busy())chrome(false)},2600)}
+const busy=()=>['#sheet','#pop','#hle','#fnS','#moM'].some(x=>$(x).classList.contains('on'));
 
 async function openBook(id,page){
   const b=books.find(x=>x.id===id);if(!b||!L)return;
@@ -1507,7 +1541,7 @@ function txLayout(){
   {const fx=Math.max(6,(tx.clientWidth-W)/2-(wide?Math.min(46,mg*1.6):Math.min(18,mg*.62)));tx.style.setProperty('--fx',fx+'px');tx.style.setProperty('--fy',(wide?30:16)+'px');rd.classList.toggle('nofr',(tx.clientWidth-W)/2-fx<10)}
   if(P.tf==='scroll'){
     const pad=Math.max(mg,(tx.clientWidth-(wide?W:680))/2);
-    Object.assign(v.style,{width:'100%',columnWidth:'auto',columnGap:'normal',padding:`calc(16px + 48px + var(--stp)) ${pad}px 40vh`});rd.classList.add('tscroll');
+    Object.assign(v.style,{width:'100%',columnWidth:'auto',columnGap:'normal',padding:`calc(16px + var(--tpg,48px) + var(--stp)) ${pad}px 40vh`});rd.classList.add('tscroll');
     R.tpos=KD().map(el=>({s:0,p:+el.dataset.p,el}));R.tN=1;
     R.lw=v.clientWidth;showAt(R.at=R.at||pageStart(R.page));txScrolled();return;
   }
@@ -2686,6 +2720,24 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)raPause()})
 addEventListener('pagehide',()=>{try{SY?.cancel()}catch(e){}});
 document.addEventListener('keydown',e=>{if(!RA.on||!rd.classList.contains('on')||nbOn())return;if(e.key===' '&&!/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement?.tagName||'')){e.preventDefault();$('#raPl').click()}},false);
 $('#back').onclick=()=>{nbSave();closeBook()};
+/* Phones and tablets: move the controls into the bottom bar (back, contents, Aa, bookmark, More); More holds read aloud, auto scroll, notebook */
+let bcOn=null;const bcQ=matchMedia('(pointer:coarse),(max-width:600px)'),moM=$('#moM'),moB=$('#moB');
+function moClose(){const m=document.getElementById('moM'),b=document.getElementById('moB');m?.classList.remove('on');b?.classList.remove('on');b?.setAttribute('aria-expanded','false')}
+function bcPlace(){
+  const on=bcQ.matches;if(on===bcOn)return;bcOn=on;
+  rd.classList.toggle('bc',on);moClose();
+  const rc=$('#rctl'),pill=$('.rt .rpill');
+  if(on){for(const id of ['back','tocB','aaB','mk'])rc.insertBefore($('#'+id),moB);for(const id of ['raB','asB','nbB']){const b=$('#'+id);b.setAttribute('role','menuitem');moM.append(b)}}
+  else{$('.rt').insertBefore($('#back'),$('.rt').firstChild);for(const id of ['raB','asB','nbB','tocB','aaB','mk']){const b=$('#'+id);b.removeAttribute('role');pill.append(b)}}
+  if(R.book&&M()==='text')soonLay();
+}
+moB.onclick=e=>{e.stopPropagation();const on=!moM.classList.contains('on');closeSheets();if(on){moM.classList.add('on');moB.classList.add('on');moB.setAttribute('aria-expanded','true');chrome(true)}else moClose()};
+moM.addEventListener('click',()=>setTimeout(moClose,0));
+document.addEventListener('pointerdown',e=>{if(moM.classList.contains('on')&&!e.target.closest('#moM,#moB'))moClose()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')moClose()});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--rbh',$('.rbt').offsetHeight+'px')).observe($('.rbt'));
+bcQ.addEventListener?.('change',bcPlace);bcPlace();
+
 $('#tocB').onclick=()=>openSheet('toc');
 $('#fnX').onclick=closeSheets;$('#fnGo').onclick=()=>{closeSheets();if(nrB!=null)jump({b:nrB,o:0})};
 $('#shX').onclick=closeSheets;$('#scrim').onclick=closeSheets;
