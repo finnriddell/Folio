@@ -323,6 +323,18 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #raP .rs button[aria-pressed=true]{background:var(--pg);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 #raV{width:100%;height:42px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pi) 16%,transparent);background:var(--pg);color:var(--pi);font:15px "Inter Tight",system-ui,sans-serif;padding:0 8px}
 #raB.on{color:var(--acc)}
+#as{position:absolute;left:50%;bottom:calc(14px + var(--sbt));transform:translateX(-50%);z-index:4;display:none;transition:bottom .25s}
+#as.on{display:block}
+#rd.chrome #as{bottom:calc(84px + var(--sbt))}
+#as .rac{display:flex;align-items:center;gap:0;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--pi) 14%,transparent);border-radius:999px;padding:3px 6px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+#as button{min-width:40px;height:40px;border:0;background:none;color:inherit;border-radius:999px;display:grid;place-items:center;padding:0}
+#as button:hover{background:color-mix(in srgb,var(--pi) 8%,transparent)}
+#as .asspd{font:600 14px "Inter Tight",system-ui,sans-serif;min-width:48px}
+#as #asPl svg{fill:currentColor}#as #asPl.pl svg{fill:none}
+#asP{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:min(320px,calc(100vw - 24px));box-sizing:border-box;background:var(--pg);color:var(--pi);border:1px solid color-mix(in srgb,var(--pi) 14%,transparent);border-radius:16px;padding:12px 14px 14px;box-shadow:0 10px 36px rgba(0,0,0,.2)}
+#asP[hidden]{display:none}
+#asP h4{margin:0 0 8px;font:600 12px "Inter Tight",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+#as .asspd{min-width:64px}#asP p{margin:0 0 10px;font:14px/1.45 "Inter Tight",system-ui,sans-serif}#asP p:last-child{margin:0}#asP .asu{height:38px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--pi) 20%,transparent);background:none;color:inherit;font:600 14px "Inter Tight",system-ui,sans-serif;cursor:pointer}#asP .asu[hidden]{display:none}#asB.on{color:var(--acc)}#rd:has(#as.on) #rback{bottom:calc(150px + var(--sbt))}#as .asd{font:20px/1 "Inter Tight",system-ui,sans-serif}
 ::highlight(ra-w){background-color:rgba(229,72,47,.30)}
 ::highlight(ra-s){background-color:rgba(229,72,47,.12)}
 #txv .ra-cur{background:rgba(229,72,47,.10)}
@@ -438,6 +450,7 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <button class="ib back glass" id="back" aria-label="Back to library"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Library</button>
     <div id="rtitle"></div>
     <div class="rpill"><button class="ib" id="raB" aria-label="Read aloud"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
+    <button class="ib" id="asB" aria-label="Auto scroll"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v13M6.5 11L12 16.5 17.5 11M5 21h14"/></svg></button>
     <button class="ib" id="nbB" aria-label="Notebook (Cmd or Ctrl + I)"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2zM5 18a2 2 0 012-2h12M9 8h6"/></svg></button>
     <button class="ib" id="tocB" aria-label="Contents, bookmarks and search"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
     <button class="ib" id="aaB" aria-label="Display settings"><span class="aa">Aa</span></button>
@@ -459,6 +472,16 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
       <button id="raNx" aria-label="Forward one sentence"><svg class="i" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
       <button id="raSp" class="raspd" aria-label="Speed and voice">1×</button>
       <button id="raX" aria-label="Stop reading aloud"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div id="as" role="region" aria-label="Auto scroll">
+    <div id="asP" hidden><p id="asT1"></p><p id="asT2"></p><button class="asu" id="asUse" hidden></button></div>
+    <div class="rac">
+      <button id="asSl" aria-label="Slower"><span class="asd">−</span></button>
+      <button id="asPl" class="pl" aria-label="Play"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      <button id="asFa" aria-label="Faster"><span class="asd">+</span></button>
+      <button id="asSp" class="asspd" aria-label="Words a minute"></button>
+      <button id="asX" aria-label="Stop auto scroll"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
   <div id="foc" aria-hidden="true"></div><div id="warm" aria-hidden="true"></div>
@@ -624,13 +647,13 @@ const S={
   del:async id=>{mem.books.delete(id);mem.files.delete(id);if(db){await op('books','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id));for(const k of[':txt',':txt2',':txt3',':txt4',':txt5',':ocr',':og',':nb'])await op('files','readwrite',s=>s.delete(id+k)).catch(()=>{})}},
   delFile:async id=>{mem.files.delete(id);if(db)await op('files','readwrite',s=>s.delete(id)).catch(()=>{})}
 };
-let P={th:'paper',mode:'text',fit:'page',trim:true,fs:21,ff:'serif',lh:1.35,mg:'m',tf:'scroll',hc:'y',pz:1,orn:true,og:false,wm:0};
+let P={th:'paper',mode:'text',fit:'page',trim:true,fs:21,ff:'serif',lh:1.35,mg:'m',tf:'scroll',hc:'y',pz:1,orn:true,og:false,wm:0,aw:240};
 const inn=(v,a)=>a.includes(v);
 function cleanPrefs(o){const r={};if(!o||typeof o!=='object'||Array.isArray(o))return r;
   if(inn(o.th,['paper','sepia','night']))r.th=o.th;if(inn(o.mode,['text','page','scroll','two']))r.mode=o.mode;if(inn(o.fit,['page','width']))r.fit=o.fit;
   if(typeof o.trim==='boolean')r.trim=o.trim;if(Number.isFinite(o.fs))r.fs=Math.min(34,Math.max(14,Math.round(o.fs)));
   if(inn(o.ff,['serif','sans']))r.ff=o.ff;if(inn(o.lh,[1.35,1.4,1.6,1.85]))r.lh=o.lh===1.4?1.35:o.lh;if(o.nv===1)r.nv=1;if(inn(o.mg,['n','m','w']))r.mg=o.mg;
-  if(inn(o.tf,['scroll','pages']))r.tf=o.tf;if(inn(o.hc,['y','g','b','p']))r.hc=o.hc;if(inn(o.pz,[.75,1,1.25,1.5,2,2.5,3]))r.pz=o.pz;if(typeof o.orn==='boolean')r.orn=o.orn;if(typeof o.og==='boolean')r.og=o.og;return r}
+  if(inn(o.tf,['scroll','pages']))r.tf=o.tf;if(inn(o.hc,['y','g','b','p']))r.hc=o.hc;if(inn(o.pz,[.75,1,1.25,1.5,2,2.5,3]))r.pz=o.pz;if(typeof o.orn==='boolean')r.orn=o.orn;if(typeof o.og==='boolean')r.og=o.og;if(Number.isFinite(o.aw))r.aw=Math.min(600,Math.max(60,Math.round(o.aw/10)*10));return r}
 try{Object.assign(P,cleanPrefs(JSON.parse(localStorage.getItem('folio:prefs')||'{}')))}catch(e){}
 const saveP=()=>{try{localStorage.setItem('folio:prefs',JSON.stringify(P))}catch(e){}};
 if(P.nv!==1){P.nv=1;P.fs=21;P.lh=1.35;saveP()}/* one-time: New Yorker-like text size and line spacing (21px on a 1.35 line) */
@@ -1108,13 +1131,13 @@ async function openBook(id,page){
   rd.classList.add('on');document.body.style.overflow='hidden';
   rd.classList.toggle('epub',b.fmt==='epub');applyPrefs();chrome(true,true);loadToc(b.id);ocUI();
 }
-function closeBook(){raStop();$('#rback').classList.remove('on');rd.classList.remove('railon');nbEl?.classList.remove('on');
+function closeBook(){raStop();asStop();$('#rback').classList.remove('on');rd.classList.remove('railon');nbEl?.classList.remove('on');
   tick();if(R.book)S.put(R.book);closeSheets();$('#selBar').classList.remove('on');
   if(R.task)try{R.task.cancel()}catch(e){}
   io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';ogIo?.disconnect();document.querySelectorAll('#txv .ogc').forEach(ogDrop);$('#txv').innerHTML='';
   R.pdf?.destroy();R.pdf=null;R.book=null;(R.urls||[]).forEach(u=>URL.revokeObjectURL(u));R.urls=[];rd.classList.remove('epub');rd.classList.remove('on');document.body.style.overflow='';renderLib();ocUI();if(syH)syAuto(false);
 }
-function tick(np){const b=R.book;if(!b)return;const now=Date.now(),dt=Math.min((now-R.t0)/1000,120);if(np===R.page+1&&dt>2){b.secs+=dt;b.turns++}R.t0=now}
+function tick(np){const b=R.book;if(!b)return;const now=Date.now();if(AS.on){R.t0=now;return}const dt=Math.min((now-R.t0)/1000,120);if(np===R.page+1&&dt>2){b.secs+=dt;b.turns++}R.t0=now}
 function setPage(p){p=Math.min(Math.max(p,1),R.n);if(p===R.page)return false;tick(p);R.page=p;const b=R.book;b.page=p;b.pat=Date.now();if(M()!=='text')b.at=R.at=null;posKeep(b);saveSoon();ui();return true}
 /* ---------- your exact place ----------
    In Text layout a place is {b,o,q,y}: block, letter within it, the words there (so it can be found again if the text is ever rebuilt)
@@ -2565,6 +2588,7 @@ async function raOpen(){
   if(!SY||!window.SpeechSynthesisUtterance){toast('This browser can’t read aloud');return}
   if(!R.book)return;
   if(RA.on){if(RA.play)raPause();else{RA.play=true;raUI();raLock(true);raSpeak()}return}
+  asStop();
   /* iOS only allows speech that starts from a tap: unlock it right now */
   if(!RA.unl){RA.unl=true;try{const q=new SpeechSynthesisUtterance(' ');q.volume=0;SY.speak(q)}catch(e){}}
   if(R.noText){toast('This book is only pictures of pages. Use Make searchable first');return}
@@ -2588,6 +2612,75 @@ $('#raSp').onclick=()=>{const h=$('#raP').hidden;if(h)raPanel();$('#raP').hidden
 $('#raPl').onclick=()=>{if(!RA.on)return;if(RA.play)raPause();else{RA.play=true;raUI();raLock(true);raSpeak()}};
 $('#raPv').onclick=()=>raStep(-1);$('#raNx').onclick=()=>raStep(1);$('#raX').onclick=raStop;
 $('#raB').onclick=raOpen;
+/* ---------- auto scroll: the text moves up at your reading speed, in words a minute ---------- */
+var AS={on:false,run:false,hold:0,y:0,last:0,ppw:0,t:0,mt:0,lock:null,wc:new WeakMap,end:false,raf:0};
+const asWords=el=>{let n=AS.wc.get(el);if(n==null){n=(el.textContent.match(/\S+/g)||[]).length;AS.wc.set(el,n)}return n};
+/* how many pixels one word takes up here: counted from the words on screen, so it stays right when the text size, margins or screen change */
+function asMeasure(){
+  const v=$('#txv'),vr=VR(v),k=KD();if(!k.length)return;
+  let lo=0,hi=k.length;while(lo<hi){const m=(lo+hi)>>1;if(k[m].getBoundingClientRect().bottom<vr.top)lo=m+1;else hi=m}
+  let w=0,h=0;for(let i=lo;i<k.length;i++){const r=k[i].getBoundingClientRect();if(r.top>vr.bottom)break;if(r.height<1)continue;const n=asWords(k[i]);if(n>=8&&!k[i].classList.contains('tpg')){const o=Math.min(r.bottom,vr.bottom)-Math.max(r.top,vr.top);if(o>0){w+=n*o/r.height;h+=o}}}
+  const cw=Math.max(120,v.clientWidth-2*(parseFloat(getComputedStyle(v).paddingLeft)||0)),est=P.fs*P.lh*5.8*P.fs*.47/cw;
+  /* only paragraphs count (a picture on screen shouldn't change the pace); eased so the speed never jumps */
+  const nw=w>=12?Math.min(2.2*est,Math.max(.5*est,h*1.04/w)):(AS.ppw||est);AS.ppw=AS.ppw?AS.ppw*.6+nw*.4:nw;
+  const last=k[k.length-1].getBoundingClientRect();AS.end=last.bottom<vr.top+vr.height*.35;
+}
+function asFrame(t){
+  if(!AS.on)return;AS.raf=requestAnimationFrame(asFrame);
+  const v=$('#txv'),dt=Math.min(.1,(t-(AS.t||t))/1000);AS.t=t;
+  if(!TS()||!R.book){asStop();return}
+  if(Math.abs(v.scrollTop-AS.last)>1.5){AS.y=v.scrollTop;AS.last=AS.y;AS.hold=Date.now()+1200}/* something else moved the text (a finger, the wheel, the chapter rail): let it, then carry on from there */
+  if(t-AS.mt>800){AS.mt=t;asMeasure();if(AS.end&&AS.run){asPause();toast('You’ve reached the end of the book');return}}
+  if(!AS.run||Date.now()<AS.hold||document.hidden||busy()||nbOn())return;
+  AS.y+=P.aw*(AS.ppw||0)/60*dt;
+  if(AS.y>v.scrollHeight-v.clientHeight)AS.y=v.scrollHeight-v.clientHeight;
+  v.scrollTop=AS.y;AS.last=v.scrollTop;
+}
+async function asLock(on){try{if(on){if(!AS.lock&&!document.hidden)AS.lock=await navigator.wakeLock?.request('screen')}else{await AS.lock?.release();AS.lock=null}}catch(e){AS.lock=null}}
+function asEst(){const b=R.book;if(!b||!R.n||b.turns<8||b.secs<60)return 0;let tw=0;for(const el of KD())tw+=asWords(el);if(tw<500)return 0;const e=Math.round(tw/R.n*b.turns*60/b.secs/10)*10;return e>=80&&e<=450?e:0}
+function asUI(){
+  const on=AS.on,pl=on&&AS.run;$('#as').classList.toggle('on',on);$('#asB').classList.toggle('on',on);
+  const b=$('#asPl');b.classList.toggle('pl',!pl);b.setAttribute('aria-label',pl?'Pause':'Play');b.querySelector('path').setAttribute('d',pl?'M8 5v14M16 5v14':'M8 5v14l11-7z');
+  $('#asSp').textContent=P.aw+' wpm';$('#asSl').disabled=P.aw<=60;$('#asFa').disabled=P.aw>=600;
+  if(!$('#asP').hidden)asPanel();
+}
+function asPanel(){
+  const e=asEst();$('#asT1').textContent=`Moving at ${P.aw} words a minute. Most adults read about 240 to 260; dense books are usually slower. Tap the page to pause.`;
+  $('#asT2').textContent=e?`From how you have read this book on your own, you read about ${e} words a minute.`:'Folio works out your own pace from the pages you read yourself, without auto scroll. Read a few pages first and it will show here.';
+  const u=$('#asUse');u.hidden=!e||Math.abs(e-P.aw)<10;u.textContent=`Use ${e} words a minute`;u.dataset.w=e;
+}
+function asSet(w){P.aw=Math.min(600,Math.max(60,Math.round(w/10)*10));saveP();asUI()}
+function asPause(){AS.run=false;asUI();asLock(false)}
+function asPlay(){AS.run=true;AS.hold=Date.now()+400;AS.y=$('#txv').scrollTop;AS.last=AS.y;asUI();asLock(true)}
+function asStop(){if(!AS.on)return;AS.on=false;AS.run=false;cancelAnimationFrame(AS.raf);$('#asP').hidden=true;asUI();asLock(false)}
+async function asOpen(){
+  if(!R.book)return;
+  if(AS.on){if(AS.run)asPause();else asPlay();return}
+  if(R.noText){toast('This book is only pictures of pages, so Folio can’t count its words. Use Make searchable first');return}
+  if(RA.on)raStop();
+  if(M()!=='text'||P.tf!=='scroll'){P.mode='text';P.tf='scroll';saveP();applyPrefs();toast('Switched to Text layout with scrolling. Auto scroll moves by words, so it needs it.')}
+  for(let n=0;n<100&&!(TS()&&R.tpos&&R.tpos.length);n++){await new Promise(r=>setTimeout(r,100));if(R.noText||!R.book)return}
+  if(!TS())return;
+  closeSheets();chrome(false);
+  AS.on=true;AS.run=true;AS.y=$('#txv').scrollTop;AS.last=AS.y;AS.t=0;AS.mt=-1e9;AS.hold=Date.now()+700;asUI();asLock(true);AS.raf=requestAnimationFrame(asFrame);
+}
+$('#asB').onclick=asOpen;
+$('#asPl').onclick=()=>{if(AS.run)asPause();else asPlay()};
+$('#asSl').onclick=()=>asSet(P.aw-20);$('#asFa').onclick=()=>asSet(P.aw+20);
+$('#asSp').onclick=()=>{const h=$('#asP').hidden;if(h)asPanel();$('#asP').hidden=!h};
+$('#asUse').onclick=()=>{asSet(+$('#asUse').dataset.w)};
+$('#asX').onclick=asStop;
+{const tx=$('#tx'),hold=ms=>{if(AS.on)AS.hold=ms};
+  tx.addEventListener('touchstart',()=>hold(Infinity),{passive:true,capture:true});
+  for(const ev of['touchend','touchcancel'])tx.addEventListener(ev,()=>hold(Date.now()+1500),{passive:true,capture:true});
+  tx.addEventListener('wheel',()=>hold(Date.now()+1500),{passive:true,capture:true});
+  /* a tap on the page pauses and resumes, like tapping a video */
+  tx.addEventListener('click',e=>{if(!AS.on||hasSel()||e.target.closest?.('.hl,.nr,.fn'))return;e.stopPropagation();if(AS.run)asPause();else asPlay()},true);
+  document.addEventListener('keydown',e=>{if(!AS.on||!rd.classList.contains('on')||nbOn()||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(document.activeElement?.tagName||''))return;
+    if(e.key===' '){e.preventDefault();e.stopImmediatePropagation();$('#asPl').click()}else if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key))hold(Date.now()+1500)},true);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&AS.on&&AS.run)asPause()});
+
 SY?.addEventListener?.('voiceschanged',()=>{if(!$('#raP').hidden)raPanel()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)raPause()});
 addEventListener('pagehide',()=>{try{SY?.cancel()}catch(e){}});
