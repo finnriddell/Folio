@@ -43,6 +43,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .tacts{display:flex;gap:8px;align-items:center}
 .rbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;padding:0}
 .rbtn:hover{background:var(--card)}
+/* while a book is open nothing of the shelf may show through (e.g. in the strip beside the iPhone keyboard) */
+body:has(#rd.on) header.top,body:has(#rd.on) #libMain{visibility:hidden}
 </style>
 <header class="wrap top">
   <div class="brand"><svg class="i" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>Folio</div>
@@ -189,6 +191,9 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #txv .hl.flash{outline-color:var(--acc)}
 .selbar{position:absolute;z-index:6;display:none;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--pi);color:var(--pg);box-shadow:0 8px 28px rgba(0,0,0,.3)}
 .selbar.on{display:flex}
+/* phones: iOS puts its own Copy / Look Up menu right at the selection, so Folio's bar lives at the foot of the screen instead */
+.selbar.sbot{top:auto!important;left:50%!important;transform:translateX(-50%);bottom:calc(var(--sbt) + 18px);max-width:calc(100% - 16px)}
+#rd.bc.chrome .selbar.sbot{bottom:calc(var(--rbh,120px) + 12px)}
 #nb{position:absolute;left:0;right:0;top:0;height:100%;z-index:40;display:none;flex-direction:column;background:var(--pg);color:var(--pi)}
 #nb.on{display:flex}
 .nbh{display:flex;align-items:center;gap:2px;padding:calc(6px + var(--stp)) max(8px,var(--sr)) 6px max(8px,var(--sl));border-bottom:1px solid color-mix(in srgb,var(--pi) 10%,transparent)}
@@ -206,7 +211,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 .hle{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;background:var(--pg);color:var(--pi);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);z-index:6;padding:18px 18px calc(16px + var(--sbt));transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column;gap:14px}
 .hle.on{transform:none}
 .sheet:not(.on),.hle:not(.on){box-shadow:none}/* hidden panels sit just off-screen: their shadows used to leak in as grey clouds on the edges */
-.hle blockquote{margin:0;padding:2px 0 2px 12px;border-left:4px solid var(--hc);font-family:Literata,Georgia,serif;font-size:16px;line-height:1.45;max-height:7.4em;overflow:auto}
+.hle{max-height:calc(100% - var(--stp) - 90px);overflow:auto}.hle:focus-within blockquote{max-height:3.4em}.hle blockquote{margin:0;padding:2px 0 2px 12px;border-left:4px solid var(--hc);font-family:Literata,Georgia,serif;font-size:16px;line-height:1.45;max-height:7.4em;overflow:auto}
 .hcs{display:flex;gap:8px}
 .hcs button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;background:none;display:grid;place-items:center;padding:0}
 .hcs button::after{content:"";width:26px;height:26px;border-radius:50%;background:var(--hc)}
@@ -392,7 +397,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 .rrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;opacity:.7}
 .pnum{position:absolute;bottom:calc(8px + var(--sbt));left:0;right:0;text-align:center;font-size:12px;opacity:.45;pointer-events:none;transition:opacity .2s}
 #rd.chrome .pnum{opacity:0}
-.scrim{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:4;display:none}.scrim.on{display:block}
+.scrim{position:absolute;inset:var(--stp) 0 0 0;background:rgba(0,0,0,.28);z-index:4;display:none}.scrim.on{display:block}
 
 /* E-ink look (31 Dec): soft grey-white paper, dark grey ink, a sturdier book face, flat (no shadows or glass), instant changes. Works scrolling or turning pages. */
 #rd[data-th=eink],#rd[data-th=eink] *,#rd[data-th=eink] *::before,#rd[data-th=eink] *::after{animation:none!important;transition:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -1187,10 +1192,10 @@ async function openBook(id,page){
   R.book=b;R.n=R.pdf.numPages;b.n=R.n;R.page=Math.min(Math.max(page||b.page||1,1),R.n);{const same=!page||page===b.page;R.at=same&&b.at||null;R.pf=same&&b.pf||null;R.held=null}R.toc=[];R.tocSrc='';R.bp=null;R.text={};R.blocks=null;R.og=null;R.ogp=null;R.noText=false;R.tpos=null;R.tN=0;R.ts=0;R.t0=Date.now();
   b.opened=Date.now();b.marks=b.marks||[];b.hl=b.hl||[];S.put(b);
   $('#rtitle').textContent=b.title;$('#sl').max=R.n;
-  rd.classList.add('on');document.body.style.overflow='hidden';
+  rd.classList.add('on');document.body.style.overflow='hidden';document.documentElement.style.background=getComputedStyle(rd).backgroundColor;
   rd.classList.toggle('epub',b.fmt==='epub');applyPrefs();chrome(true,true);loadToc(b.id);ocUI();
 }
-function closeBook(){if(typeof fxDone==='function')fxDone();raStop();asStop();$('#rback').classList.remove('on');rd.classList.remove('railon');nbEl?.classList.remove('on');
+function closeBook(){document.documentElement.style.background='';if(typeof fxDone==='function')fxDone();raStop();asStop();$('#rback').classList.remove('on');rd.classList.remove('railon');nbEl?.classList.remove('on');
   tick();if(R.book)S.put(R.book);closeSheets();$('#selBar').classList.remove('on');
   if(R.task)try{R.task.cancel()}catch(e){}
   io?.disconnect();$('#sc').innerHTML='';$('#pgv').innerHTML='';ogIo?.disconnect();document.querySelectorAll('#txv .ogc').forEach(ogDrop);$('#txv').innerHTML='';
@@ -1283,7 +1288,7 @@ function turn(d){if(M()==='text'&&TS()){const v=$('#txv'),vr=VR(v);let by=d*vr.h
 
 function applyPrefs(){
   const m=M();if(RA&&RA.on&&m!=='text')raStop();
-  rd.dataset.th=P.th;rd.classList.toggle('scroll',m==='scroll');rd.classList.toggle('text',m==='text');
+  rd.dataset.th=P.th;if(rd.classList.contains('on'))document.documentElement.style.background=getComputedStyle(rd).backgroundColor;rd.classList.toggle('scroll',m==='scroll');rd.classList.toggle('text',m==='text');
   $('#scanNote').hidden=!R.noText;$('#txtOpts').hidden=m!=='text';$('#pdfOpts').hidden=m==='text';$('#fsV').textContent=P.fs+' px';$('#zV').textContent=Math.round((P.pz||1)*100)+'%';rd.classList.toggle('zoomed',m!=='text'&&(P.pz||1)>1);
   [['tfSeg',P.tf],['ffSeg',P.ff],['lhSeg',String(P.lh)],['mgSeg',P.mg]].forEach(([id,v])=>document.querySelectorAll('#'+id+' button').forEach(t=>t.setAttribute('aria-pressed',t.dataset.v===v)));
   document.querySelectorAll('.th').forEach(t=>t.setAttribute('aria-pressed',t.dataset.th===P.th));
@@ -2025,6 +2030,7 @@ function selCheck(){
 function selPlace(){
   const bar=$('#selBar'),s=getSelection();if(!s.rangeCount||s.isCollapsed)return;
   const r=s.getRangeAt(0),rs=r.getClientRects(),last=rs[rs.length-1]||r.getBoundingClientRect(),first=rs[0]||last;
+  if(matchMedia('(pointer:coarse)').matches){bar.classList.add('sbot');return}bar.classList.remove('sbot');
   const bw=bar.offsetWidth,bh=bar.offsetHeight;
   let top=last.bottom+14;if(top+bh>innerHeight-20)top=Math.max(10,first.top-bh-60);
   bar.style.top=top+'px';bar.style.left=Math.min(Math.max(8,(last.left+last.right)/2-bw/2),innerWidth-bw-8)+'px';
@@ -2831,7 +2837,7 @@ bcQ.addEventListener?.('change',bcPlace);bcPlace();
 /* Play mode (31 Dec): the letters on screen are copied onto a canvas and animated, then land back exactly where they were.
    The book text itself is only hidden for those seconds: words, place, highlights and notes are never touched. */
 const FX={on:false,raf:0,g:null,t0:0,end:0,kind:'',was:null};
-const fxCv=$('#fx'),fxCode='01アイウエオカキクケコサシスセソタチツテトナニヌネノ<>{}[]()=+*/#$%&;:!?_|~^';
+const fxCv=$('#fx');
 function fxGlyphs(){
   const v=$('#txv'),tr=$('#tx').getBoundingClientRect(),vr=VR(v),top=Math.max(tr.top,vr.top-P.fs*P.lh),bot=Math.min(tr.bottom,innerHeight),out=[],fc=new Map(),g=document.createRange();
   const w=document.createTreeWalker(v,NodeFilter.SHOW_TEXT);let n;
@@ -2857,8 +2863,7 @@ function fxStart(kind){
   const asc=new Map();for(const q of gl){if(!asc.has(q.f)){cx.font=q.f;const m=cx.measureText('Hg');asc.set(q.f,[m.fontBoundingBoxAscent,m.fontBoundingBoxDescent])}const[a,d]=asc.get(q.f);
     q.x-=ro.left;q.y-=ro.top;q.by=Math.round((q.y+(q.h-(a+d))/2+a)*dpr)/dpr;/* baseline, same place the page draws it */
     q.px=q.x;q.py=q.by;q.vx=(Math.random()-.5)*W*.9;q.vy=(Math.random()-.5)*H*.6-H*.15;q.r=0;q.vr=(Math.random()-.5)*6;q.ph=Math.random()*6.28;q.sym=q.ch;q.d=Math.random()}
-  FX.kind=kind||(Math.random()<.5?'float':'code');FX.g=gl;FX.cx=cx;FX.dpr=dpr;FX.W=W;FX.H=H;FX.bg=bg;FX.t0=performance.now();FX.end=FX.kind==='float'?3700:4000;FX.land=FX.end-1100;FX.on=true;
-  if(FX.kind==='code'){const cw=Math.max(10,P.fs*.62);FX.cols=[];for(let x=cw/2;x<W;x+=cw)if(Math.random()<.42)FX.cols.push({x,y:-Math.random()*H,v:H*(.35+Math.random()*.6),len:6+(Math.random()*14|0),cw})}
+  FX.kind='float';FX.g=gl;FX.cx=cx;FX.dpr=dpr;FX.W=W;FX.H=H;FX.bg=bg;FX.t0=performance.now();FX.end=FX.kind==='float'?3700:4000;FX.land=FX.end-1100;FX.on=true;
   fxCv.classList.add('on');rd.classList.add('fxon');FX.raf=requestAnimationFrame(fxFrame);
 }
 const fxE=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -2873,16 +2878,6 @@ function fxFrame(now){
         if(q.px<0){q.px=0;q.vx=Math.abs(q.vx)}if(q.px>W-q.w){q.px=W-q.w;q.vx=-Math.abs(q.vx)}if(q.py<q.h){q.py=q.h;q.vy=Math.abs(q.vy)}if(q.py>H-4){q.py=H-4;q.vy=-Math.abs(q.vy)}q.sx=q.px;q.sy=q.py;q.sr=q.r}
       const x=u?q.sx+(q.x-q.sx)*e:q.px,y=u?q.sy+(q.by-q.sy)*e:q.py,r=u?q.sr*(1-e):q.r;
       cx.font=q.f;cx.fillStyle=q.c;if(Math.abs(r)>.002){cx.save();cx.translate(x+q.w/2,y-q.h/3);cx.rotate(r);cx.fillText(q.ch,-q.w/2,q.h/3);cx.restore()}else cx.fillText(q.ch,x,y)}
-  }else{
-    const inT=900,outS=FX.land,ow=FX.end-outS,dark=Math.min(t<inT?t/inT:1,t>outS?Math.max(0,1-(t-outS)/(ow*.82)):1);
-    cx.globalAlpha=dark*.94;cx.fillStyle='#050a06';cx.fillRect(0,0,W,H);cx.globalAlpha=1;
-    const mono=`500 ${Math.round(P.fs*.92)}px ui-monospace,Menlo,Consolas,monospace`;
-    if(dark>.05){cx.font=mono;for(const c of FX.cols){c.y+=c.v*dt;if(c.y-c.len*c.cw*1.2>H){c.y=-Math.random()*H*.3;c.v=H*(.35+Math.random()*.6)}
-      for(let k=0;k<c.len;k++){const y=c.y-k*c.cw*1.25;if(y<0||y>H+20)continue;cx.globalAlpha=dark*(k?Math.max(.08,.7-k/c.len):1);cx.fillStyle=k?'#2fd45a':'#d8ffe0';cx.fillText(fxCode[(Math.random()*fxCode.length)|0],c.x-c.cw/2,y)}}cx.globalAlpha=1}
-    for(const q of g){
-      const flipAt=q.y/H*inT*.8+q.d*120,backAt=outS+(q.y/H*.64+q.d*.11)*ow,coded=t>flipAt&&t<backAt;
-      if(coded){if(Math.random()<.12||q.sym===q.ch)q.sym=fxCode[(Math.random()*fxCode.length)|0];cx.font=mono;cx.fillStyle=t-flipAt<120||backAt-t<120?'#e6ffe9':'#46e070';cx.fillText(q.sym,q.x,q.by)}
-      else{cx.font=q.f;cx.fillStyle=q.c;cx.fillText(q.ch,q.x,q.by)}}
   }
   if(t>=FX.end){fxDone();return}
   FX.raf=requestAnimationFrame(fxFrame);
