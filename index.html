@@ -414,7 +414,7 @@ select{min-height:40px;border-radius:999px;border:1px solid var(--line);backgrou
 #rd.bc{--tpg:30px}
 body:has(#rd.bc.chrome) .toast{bottom:calc(var(--rbh,120px) + 10px)}
 #rd.bc .rt{display:none}
-#rd.bc .rbt{background:linear-gradient(to bottom,color-mix(in srgb,var(--pg) 0%,transparent),var(--pg) 20px);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:0;padding:22px max(10px,var(--sr)) max(4px,calc(var(--sbt) - 12px)) max(10px,var(--sl))}
+#rd.bc .rbt{background:var(--pg);backdrop-filter:none;-webkit-backdrop-filter:none;border-top:0;padding:8px max(10px,var(--sr)) max(4px,calc(var(--sbt) - 12px)) max(10px,var(--sl))}
 #rd.bc #chap{font-size:16px;padding:0 44px 1px}
 #rd.bc .rrow{justify-content:center;gap:0;font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
 #rd.bc #left:not(:empty)::before{content:"\00a0\00a0·\00a0\00a0"}
@@ -431,8 +431,7 @@ body:has(#rd.bc.chrome) .toast{bottom:calc(var(--rbh,120px) + 10px)}
 #moB.on{background:color-mix(in srgb,var(--pi) 8%,transparent)}
 #rd.bc.text.tscroll .fd,#rd.bc.scroll .fd{display:block;position:absolute;left:0;right:0;z-index:2;pointer-events:none}
 #rd.bc #fdT{top:0;height:calc(var(--stp) + 30px);background:linear-gradient(to bottom,var(--pg) 0,var(--pg) var(--stp),color-mix(in srgb,var(--pg) 0%,transparent))}
-#rd.bc #fdB{bottom:calc(30px + var(--sbt));height:34px;background:linear-gradient(to top,var(--pg),color-mix(in srgb,var(--pg) 0%,transparent))}
-#rd.bc.scroll #fdB{bottom:0;height:calc(18px + var(--sbt))}
+#rd.bc #fdB{display:none!important}/* the text stays sharp right down to the page line (31 Dec): no fade or haze at the foot */
 #rd.bc #rail{top:calc(var(--stp) + 34px);bottom:calc(var(--rbh,120px) + 8px)}
 #rd.bc #rail .rtk{right:7px}#rd.bc #rail.drag .rtk{right:6px}
 #rd.bc.chrome #ra,#rd.bc.chrome #as{bottom:calc(var(--rbh,120px) + 6px)}
@@ -578,12 +577,13 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
     <h3>Screen warmth</h3>
     <div class="size warmr"><span aria-hidden="true">Cool</span><input type="range" id="wmR" min="0" max="100" step="1" value="0" aria-label="Screen warmth"><span aria-hidden="true">Warm</span></div>
   </div>
-  <div class="selbar" id="selBar" role="toolbar" aria-label="Highlight"><button data-c="y" aria-label="Yellow highlight"></button><button data-c="g" aria-label="Green highlight"></button><button data-c="b" aria-label="Blue highlight"></button><button data-c="p" aria-label="Pink highlight"></button><button id="selNote">Note</button><button id="selNb" aria-label="Quote into notebook">Quote</button></div>
+  <div class="selbar" id="selBar" role="toolbar" aria-label="Highlight"><button data-c="y" aria-label="Yellow highlight"></button><button data-c="g" aria-label="Green highlight"></button><button data-c="b" aria-label="Blue highlight"></button><button data-c="p" aria-label="Pink highlight"></button><button id="selRm" hidden>Remove</button><button id="selNote">Note</button><button id="selNb" aria-label="Quote into notebook">Quote</button></div>
   <div class="hle" id="hle" role="dialog" aria-label="Highlight">
     <blockquote id="hleQ"></blockquote>
     <div class="hcs" id="hleC"><button data-c="y" aria-label="Yellow"></button><button data-c="g" aria-label="Green"></button><button data-c="b" aria-label="Blue"></button><button data-c="p" aria-label="Pink"></button></div>
     <textarea id="hleN" placeholder="Add a note…" aria-label="Note"></textarea>
-    <div class="acts"><button class="btn ghost" id="hleDel">Delete highlight</button><button class="btn" id="hleOk">Done</button></div>
+    <div id="hleO" hidden></div>
+    <div class="acts"><button class="btn ghost" id="hleDel">Remove highlight</button><button class="btn" id="hleOk">Done</button></div>
   </div>
   <div class="hle fns" id="fnS" role="dialog" aria-label="Note">
     <div class="fnh"><b id="fnH">Note</b><button class="ib" id="fnX" aria-label="Close note"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -614,6 +614,9 @@ mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;bord
 .card .acts{display:flex;gap:10px;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:calc(24px + var(--sbt));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.toast:has(.tundo){pointer-events:auto}.tundo{margin-left:6px;padding:4px 8px;font:inherit;font-weight:700;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer}
+#hleO{margin:4px 0 8px;font-size:13px}#hleO>span{opacity:.65;display:block;margin-bottom:2px}#hleO button{display:block;width:100%;text-align:left;margin-top:4px;padding:8px 10px;border:0;border-radius:8px;font:inherit;font-size:14px;color:inherit;background:var(--hc)}
+.selbar #selRm{width:auto;padding:0 12px;border-radius:999px;font-weight:600;font-size:14px}
 .drop{position:fixed;inset:12px;border:3px dashed var(--acc);border-radius:24px;background:color-mix(in srgb,var(--bg) 88%,transparent);z-index:80;display:none;place-items:center;font-family:Newsreader,serif;font-size:34px;font-weight:600}
 .drop.on{display:grid}
 .min{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;margin:0 0 14px}
@@ -685,6 +688,7 @@ const libReady=new Promise(res=>{if(window.pdfjsLib||window.pdfjsFail)res();else
 
 /* ---------- toast & dialog ---------- */
 let tt;
+function toastUndo(m,fn){const t=$('#toast');t.replaceChildren(document.createTextNode(m));const b=document.createElement('button');b.className='tundo';b.textContent='Undo';b.onclick=()=>{t.classList.remove('on');clearTimeout(tt);fn()};t.append(b);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),8000)}
 function toast(m,stay){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);if(!stay)tt=setTimeout(()=>t.classList.remove('on'),3400)}
 function ask(title,body,yes='Remove',o={}){return new Promise(r=>{$('#mT').textContent=title;$('#mP').textContent=body;const mi=$('#mIn'),wi=typeof o.input==='string';mi.hidden=!wi;mi.value=wi?o.input:'';mi.onkeydown=wi?e=>{if(e.key==='Enter')$('#mYes').click()}:null;$('#mYes').textContent=yes;$('#mNo').textContent=o.no||'Cancel';$('#mNo').hidden=!!o.info;$('#modal').classList.add('on');const done=v=>{$('#modal').classList.remove('on');$('#mYes').onclick=$('#mNo').onclick=mi.onkeydown=null;r(v&&wi?mi.value:v)};$('#mYes').onclick=()=>done(true);$('#mNo').onclick=()=>done(false);(wi?mi:o.focusNo&&!o.info?$('#mNo'):$('#mYes')).focus()})}
 
@@ -1169,7 +1173,7 @@ const rd=$('#rd');
 let saveT;const saveSoon=()=>{clearTimeout(saveT);saveT=setTimeout(()=>R.book&&S.put(R.book),600)};
 let hideT;
 let hov=false,hovT;
-function chrome(on,auto){R.chrome=on;if(!on&&typeof moClose==='function')moClose();ocUI();hov=false;clearTimeout(hovT);rd.classList.toggle('chrome',on);clearTimeout(hideT);if(on&&auto)hideT=setTimeout(()=>{if(!busy())chrome(false)},2600)}
+function chrome(on,auto){R.chrome=on;edgeSoon();if(!on&&typeof moClose==='function')moClose();ocUI();hov=false;clearTimeout(hovT);rd.classList.toggle('chrome',on);clearTimeout(hideT);if(on&&auto)hideT=setTimeout(()=>{if(!busy())chrome(false)},2600)}
 const busy=()=>['#sheet','#pop','#hle','#fnS','#moM'].some(x=>$(x).classList.contains('on'));
 
 async function openBook(id,page){
@@ -1580,7 +1584,22 @@ function txScrolled(){
   const z=a[a.length-1].el,end=v.scrollTop>0&&z.offsetTop+z.offsetHeight<=v.scrollTop+v.clientHeight;
   setPage(end?R.n:!R.at||R.at.t?1:pageAt(R.at.b,R.at.o));ui();
 }
-let raf2=0;$('#txv').addEventListener('scroll',()=>{const v=$('#txv');if(!TS()&&R.tpos&&R.tw&&Math.abs(v.scrollLeft-R.ts*R.tw)>1){v.scrollLeft=R.ts*R.tw;return}if($('#selBar').classList.contains('on'))selSoon();if(!TS()||raf2)return;raf2=requestAnimationFrame(()=>{raf2=0;txScrolled()})},{passive:true});
+let raf2=0;$('#txv').addEventListener('scroll',()=>{const v=$('#txv');if(!TS()&&R.tpos&&R.tw&&Math.abs(v.scrollLeft-R.ts*R.tw)>1){v.scrollLeft=R.ts*R.tw;return}edgeSoon();selFollow();if(!TS()||raf2)return;if(AS.run&&Date.now()-AS.sc<300)return;raf2=requestAnimationFrame(()=>{raf2=0;AS.sc=Date.now();txScrolled()})},{passive:true});
+/* with nothing fading at the foot, a line could be sliced in half by the edge when the page comes to rest: nudge it by less than half a line so the last line is whole (or gone) */
+var edgeT=0,txTouch=false;
+function edgeSoon(){clearTimeout(edgeT);edgeT=setTimeout(edgeSettle,260)}
+$('#txv').addEventListener('touchstart',()=>{txTouch=true},{passive:true});
+for(const n of['touchend','touchcancel'])$('#txv').addEventListener(n,()=>{txTouch=false;edgeSoon()},{passive:true});
+function edgeSettle(){
+  const v=$('#txv');if(!TS()||!R.tpos||txTouch||AS.run||pin||hasSel()||busy()||document.hidden||nbOn()||v.scrollTop<=0)return;
+  const vr=v.getBoundingClientRect(),bar=document.querySelector('#rd.bc .rbt'),y=R.chrome&&bar&&bar.offsetHeight?Math.min(vr.bottom,bar.getBoundingClientRect().top):vr.bottom,k=KD();/* with the bar showing, its top is the edge */
+  let lo=0,hi=k.length;while(lo<hi){const m=(lo+hi)>>1;if(k[m].getBoundingClientRect().bottom<=y)lo=m+1;else hi=m}
+  const el=k[lo];if(!el)return;const er=el.getBoundingClientRect();if(er.top>=y||er.bottom<=y)return;
+  const g=document.createRange();g.selectNodeContents(el);
+  let t=1e9,b=-1e9;for(const r of g.getClientRects()){if(r.height<4||r.width<1)continue;const m=r.height*.2;/* line boxes overlap a little: only the middle of a line counts as cut */if(r.top+m<y&&r.bottom-m>y){t=Math.min(t,r.top);b=Math.max(b,r.bottom)}}
+  if(b<0)return;const up=b-y,down=y-t,d=up<=down?up:-down;
+  if(Math.abs(d)<1.5||Math.abs(d)>(b-t)*.55)return;
+  uT=0;v.scrollTo({top:v.scrollTop+d,behavior:'smooth'})}
 function relayout(){if(R.tpos)txLayout()}
 let slT;const soonLay=()=>{clearTimeout(slT);slT=setTimeout(()=>{if(M()==='text'&&R.tpos&&Date.now()-uT>400)relayout();else if(R.tpos)soonLay()},120)};
 document.fonts?.addEventListener?.('loadingdone',()=>{if(R.book&&M()==='text'&&R.tpos)soonLay()});
@@ -1974,8 +1993,9 @@ function anchorOk(h,kids){
   let z=at.length-1;if(s!==q){const tail=q.slice(-14),k=s.lastIndexOf(tail);if(k>-1&&tail.length>5)z=k+tail.length-1}
   const[b2,e2]=at[z];
   h.b1=b;h.s1=o;h.b2=b2;h.e2=e2;return true}
-function wrapHl(h){const kids=TB();if(!anchorOk(h,kids))return;for(let k=h.b1;k<=h.b2&&kids[k];k++)if(k===h.b1||k===h.b2||!kids[k].classList.contains('fn'))wrapIn(kids[k],k===h.b1?h.s1:0,k===h.b2?h.e2:kids[k].textContent.length,h)}
-function paintHl(){for(const h of R.book?.hl||[])wrapHl(h)}
+const lostHl=new WeakMap();/* highlights whose words could not be found in this version of the text: not searched for again on every redraw */
+function wrapHl(h,kids){kids=kids||TB();if(lostHl.get(h)===R.blocks&&R.blocks)return;if(!anchorOk(h,kids)){if(R.blocks)lostHl.set(h,R.blocks);return}lostHl.delete(h);for(let k=h.b1;k<=h.b2&&kids[k];k++)if(k===h.b1||k===h.b2||!kids[k].classList.contains('fn'))wrapIn(kids[k],k===h.b1?h.s1:0,k===h.b2?h.e2:kids[k].textContent.length,h)}
+function paintHl(){const k=TB();let fixed=0;for(const h of R.book?.hl||[]){const o=[h.b1,h.s1,h.b2,h.e2].join();wrapHl(h,k);if([h.b1,h.s1,h.b2,h.e2].join()!==o)fixed++}if(fixed)saveSoon()/* places that had drifted are remembered, so the search is not repeated on every opening */}
 function unwrapHl(id){document.querySelectorAll(`#txv .hl[data-h="${id}"]`).forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()})}
 function anchorOf(r){
   const v=$('#txv'),kids=TB(),sk=v.firstElementChild?.classList.contains('tpg')?1:0;
@@ -1989,16 +2009,23 @@ function anchorOf(r){
   return{b1,s1,b2,e2,t};
 }
 let selA=null,selT=0;
-const selSoon=()=>{clearTimeout(selT);selT=setTimeout(selCheck,180)};
+const selSoon=()=>{clearTimeout(selT);selT=setTimeout(selCheck,70)};
+let selRaf=0;/* while the page scrolls under a selection, the bar just follows it */
+const selFollow=()=>{if(selRaf||!$('#selBar').classList.contains('on'))return;selRaf=requestAnimationFrame(()=>{selRaf=0;selPlace()})};
 document.addEventListener('selectionchange',selSoon);
+for(const e of[$('#sc'),$('#st')])e.addEventListener('scroll',selFollow,{passive:true});
 function selCheck(){
   const bar=$('#selBar'),s=getSelection();
   if(!R.book||(M()==='text'&&!R.tpos)||!s.rangeCount||s.isCollapsed||busy()){bar.classList.remove('on');return}
   const r=s.getRangeAt(0);let a;
   if(M()==='text'){if(!$('#txv').contains(r.commonAncestorContainer)){bar.classList.remove('on');return}a=anchorOf(r)}
   else a=pageAnchor(r);if(!a){bar.classList.remove('on');return}
-  selA=a;const rs=r.getClientRects(),last=rs[rs.length-1]||r.getBoundingClientRect(),first=rs[0]||last;
-  bar.classList.add('on');const bw=bar.offsetWidth,bh=bar.offsetHeight;
+  selA=a;$('#selRm').hidden=!hlOver(a).length;bar.classList.add('on');selPlace();
+}
+function selPlace(){
+  const bar=$('#selBar'),s=getSelection();if(!s.rangeCount||s.isCollapsed)return;
+  const r=s.getRangeAt(0),rs=r.getClientRects(),last=rs[rs.length-1]||r.getBoundingClientRect(),first=rs[0]||last;
+  const bw=bar.offsetWidth,bh=bar.offsetHeight;
   let top=last.bottom+14;if(top+bh>innerHeight-20)top=Math.max(10,first.top-bh-60);
   bar.style.top=top+'px';bar.style.left=Math.min(Math.max(8,(last.left+last.right)/2-bw/2),innerWidth-bw-8)+'px';
 }
@@ -2023,8 +2050,44 @@ function pageAnchor(r){
   const t=nrm(spanText(tl,rr));if(!t)return null;
   return{p:+(w.dataset.pn||w.dataset.p),pa:[a,z],t:t.slice(0,5000)};
 }
+/* which saved highlights share words with this place? (text layout: block and letter; page layouts: page and text-layer letters) */
+const hpos=(b,o)=>b*1e7+o;
+function hlOver(a,skip){
+  const out=[];for(const h of R.book?.hl||[]){if(h===skip)continue;
+    if(a.b1!=null&&h.b1!=null){if(hpos(h.b1,h.s1)<hpos(a.b2,a.e2)&&hpos(h.b2,h.e2)>hpos(a.b1,a.s1))out.push(h)}
+    else if(a.pa&&h.pa&&h.b1==null&&h.p===a.p){if(h.pa[0]<a.pa[1]&&h.pa[1]>a.pa[0])out.push(h)}}
+  return out}
+function hlRemove(ids){
+  const b=R.book,gone=[];if(!b)return;
+  for(const id of ids){const i=b.hl.findIndex(x=>x.id===id);if(i<0)continue;gone.push(b.hl[i]);unwrapHl(id);b.hl.splice(i,1);(b.hd=b.hd||{})[id]=Date.now()}
+  if(!gone.length)return;S.put(b);repaintAll();
+  toastUndo(gone.length>1?`${gone.length} highlights removed`:'Highlight removed',()=>{
+    if(R.book!==b)return;for(const h of gone){delete b.hd?.[h.id];h.up=Date.now();b.hl.push(h)}
+    S.put(b);if(M()==='text')for(const h of gone)wrapHl(h);else repaintAll();toast('Highlight restored')})}
+async function hlAskRemove(hs){
+  if(!hs.length)return;
+  if(hs.some(h=>h.n)&&!await ask(hs.length>1?'Remove these highlights?':'Remove this highlight?',(hs.length>1?'At least one has a note, which goes with it. ':'Its note goes with it. ')+'You can undo for a few seconds.','Remove',{focusNo:true}))return;
+  hlRemove(hs.map(h=>h.id))}
 function addHl(c,note){
-  const a=selA,b=R.book;if(!a||!b)return null;
+  let a=selA;const b=R.book;if(!a||!b)return null;
+  /* highlighting words that are already highlighted changes that highlight instead of stacking a second one */
+  const ov=hlOver(a);
+  if(ov.length){
+    const inside=ov.find(h=>a.b1!=null&&h.b1!=null?hpos(h.b1,h.s1)<=hpos(a.b1,a.s1)&&hpos(h.b2,h.e2)>=hpos(a.b2,a.e2):h.pa&&a.pa&&h.pa[0]<=a.pa[0]&&h.pa[1]>=a.pa[1]);
+    const done=()=>{getSelection().removeAllRanges();selA=null;$('#selBar').classList.remove('on')};
+    if(inside){
+      if(inside.c===c&&!note){done();toast('Already highlighted');return inside}
+      inside.c=c;inside.up=Date.now();S.put(b);P.hc=c;saveP();
+      document.querySelectorAll(`#txv .hl[data-h="${inside.id}"]`).forEach(m=>m.className='hl '+c+(inside.n?' nt':''));repaintAll();done();
+      if(note)hleOpen(inside.id);else toast('Colour changed');return inside}
+    /* extend: new words that run into other highlights (none with a note) become one highlight; ones with notes are left alone */
+    if(a.b1!=null&&ov.every(h=>!h.n&&h.b1!=null)){
+      let lo=[a.b1,a.s1],hi=[a.b2,a.e2];
+      for(const h of ov){if(hpos(h.b1,h.s1)<hpos(...lo))lo=[h.b1,h.s1];if(hpos(h.b2,h.e2)>hpos(...hi))hi=[h.b2,h.e2]}
+      const k=TB(),t=nrm(k.slice(lo[0],hi[0]+1).map((el,i)=>el.textContent.slice(i?0:lo[1],lo[0]+i===hi[0]?hi[1]:undefined)).join(' '));
+      if(t){for(const h of ov){const i=b.hl.indexOf(h);if(i>-1){unwrapHl(h.id);b.hl.splice(i,1);(b.hd=b.hd||{})[h.id]=Date.now()}}
+        a={b1:lo[0],s1:lo[1],b2:hi[0],e2:hi[1],t}}}
+  }
   const h={id:uid(),...a,c,n:'',p:a.p||(R.blocks&&a.b1!=null?(R.blocks[a.b1]?.fn?R.blocks[a.b1].p:pageAt(a.b1,a.s1)):R.page),at:Date.now()};
   b.hl.push(h);S.put(b);if(M()==='text')wrapHl(h);else repaintAll();P.hc=c;saveP();
   getSelection().removeAllRanges();selA=null;$('#selBar').classList.remove('on');
@@ -2033,13 +2096,15 @@ function addHl(c,note){
 const selBar=$('#selBar');
 selBar.addEventListener('pointerdown',e=>e.preventDefault());
 selBar.addEventListener('mousedown',e=>e.preventDefault());
-selBar.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)addHl(c.dataset.c);else if(e.target.closest('#selNote'))addHl(P.hc||'y',true)});
+selBar.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)addHl(c.dataset.c);else if(e.target.closest('#selRm')){const hs=selA?hlOver(selA):[];getSelection().removeAllRanges();selA=null;selBar.classList.remove('on');hlAskRemove(hs)}else if(e.target.closest('#selNote'))addHl(P.hc||'y',true)});
 let hleId=null;
 function hleOpen(id){
   const h=R.book?.hl.find(x=>x.id===id);if(!h)return;hleId=id;
   $('#pop').classList.remove('on');$('#sheet').classList.remove('on');
   const q=$('#hleQ');q.textContent=clip(h.t,600);q.className='sw '+h.c;
   document.querySelectorAll('#hleC button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===h.c));
+  const oth=hlOver(h,h),ho=$('#hleO');ho.hidden=!oth.length;ho.replaceChildren();
+  if(oth.length){const t=document.createElement('span');t.textContent=oth.length>1?'Other highlights on these words:':'Another highlight on these words:';ho.append(t);for(const o of oth){const bt=document.createElement('button');bt.className='sw '+o.c;bt.textContent=clip(o.t,60)+(o.n?'  ✎':'');bt.onclick=()=>{hleSave();hleOpen(o.id)};ho.append(bt)}}
   $('#hleN').value=h.n||'';$('#hle').classList.add('on');$('#scrim').classList.add('on');chrome(false);
   if(!h.n)setTimeout(()=>$('#hleN').focus(),260);
 }
@@ -2048,9 +2113,9 @@ function hleSave(){
   if(n!==(h.n||'')){h.n=n;h.up=Date.now();S.put(R.book);document.querySelectorAll(`#txv .hl[data-h="${h.id}"]`).forEach(m=>m.classList.toggle('nt',!!n));repaintAll()}
 }
 function hleClose(){hleSave();hleId=null;$('#hle').classList.remove('on');$('#scrim').classList.remove('on');$('#hleN').blur();if($('#sheet').dataset.back){delete $('#sheet').dataset.back;openSheet('marks')}}
-$('#hleC').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c,h=R.book?.hl.find(x=>x.id===hleId);if(!c||!h)return;h.c=c;P.hc=c;saveP();S.put(R.book);$('#hleQ').className='sw '+c;document.querySelectorAll('#hleC button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));document.querySelectorAll(`#txv .hl[data-h="${h.id}"]`).forEach(m=>m.className='hl '+c+(h.n?' nt':''));repaintAll()};
+$('#hleC').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c,h=R.book?.hl.find(x=>x.id===hleId);if(!c||!h)return;h.c=c;h.up=Date.now();P.hc=c;saveP();S.put(R.book);$('#hleQ').className='sw '+c;document.querySelectorAll('#hleC button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));document.querySelectorAll(`#txv .hl[data-h="${h.id}"]`).forEach(m=>m.className='hl '+c+(h.n?' nt':''));repaintAll()};
 $('#hleOk').onclick=hleClose;
-$('#hleDel').onclick=()=>{const b=R.book,i=b?.hl.findIndex(x=>x.id===hleId);if(i==null||i<0)return;unwrapHl(hleId);b.hl.splice(i,1);(b.hd=b.hd||{})[hleId]=Date.now();S.put(b);repaintAll();hleId=null;hleClose();toast('Highlight deleted')};
+$('#hleDel').onclick=async()=>{const id=hleId,h=R.book?.hl.find(x=>x.id===id);if(!h)return;if(h.n&&!await ask('Remove this highlight?','Its note goes with it. You can undo for a few seconds.','Remove',{focusNo:true}))return;hlRemove([id]);hleId=null;hleClose()};
 function goHl(id){
   const h=R.book?.hl.find(x=>x.id===id);if(!h)return;
   const m=M()==='text'&&R.tpos&&$(`#txv .hl[data-h="${id}"]`);if(!m){jump({p:h.p});flashPage(h.p,h);return}
@@ -2533,7 +2598,10 @@ async function nbOpen(){
 }
 async function nbClose(){if(!nbOn())return;await nbSave();nbEl.classList.remove('on');nbx.blur();nbBook=null;chrome(true,true)}
 const nbToggle=()=>{if(!R.book&&!nbOn())return;nbOn()?nbClose():nbOpen()};
-nbx.addEventListener('input',()=>{nbDirty=true;if(nbBook)nbDraft(nbBook.id,nbx.value);$('#nbs').textContent='…';clearTimeout(nbT);nbT=setTimeout(nbSave,700)});
+/* the quick copy is written a moment after typing pauses (a long notebook is a big string to store on every keystroke), and at once when the page is left */
+let nbDT=0;const nbDraftNow=()=>{clearTimeout(nbDT);nbDT=0;if(nbBook&&nbDirty)nbDraft(nbBook.id,nbx.value)};
+addEventListener('pagehide',nbDraftNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)nbDraftNow()});
+nbx.addEventListener('input',()=>{nbDirty=true;clearTimeout(nbDT);nbDT=setTimeout(nbDraftNow,250);$('#nbs').textContent='…';clearTimeout(nbT);nbT=setTimeout(nbSave,700)});
 nbx.addEventListener('blur',nbSave);
 visualViewport?.addEventListener('resize',()=>{if(nbOn())nbFit()});visualViewport?.addEventListener('scroll',()=>{if(nbOn())nbFit()});
 $('#nbB').onclick=nbOpen;$('#nbBack').onclick=nbClose;
@@ -2668,7 +2736,7 @@ $('#raPl').onclick=()=>{if(!RA.on)return;if(RA.play)raPause();else{RA.play=true;
 $('#raPv').onclick=()=>raStep(-1);$('#raNx').onclick=()=>raStep(1);$('#raX').onclick=raStop;
 $('#raB').onclick=raOpen;
 /* ---------- auto scroll: the text moves up at your reading speed, in words a minute ---------- */
-var AS={on:false,run:false,hold:0,y:0,last:0,ppw:0,t:0,mt:0,lock:null,wc:new WeakMap,end:false,raf:0};
+var AS={on:false,run:false,hold:0,y:0,last:0,ppw:0,t:0,mt:0,lock:null,wc:new WeakMap,end:false,raf:0,sc:0};
 const asWords=el=>{let n=AS.wc.get(el);if(n==null){n=(el.textContent.match(/\S+/g)||[]).length;AS.wc.set(el,n)}return n};
 /* how many pixels one word takes up here: counted from the words on screen, so it stays right when the text size, margins or screen change */
 function asMeasure(){
@@ -2677,20 +2745,22 @@ function asMeasure(){
   let w=0,h=0;for(let i=lo;i<k.length;i++){const r=k[i].getBoundingClientRect();if(r.top>vr.bottom)break;if(r.height<1)continue;const n=asWords(k[i]);if(n>=8&&!k[i].classList.contains('tpg')){const o=Math.min(r.bottom,vr.bottom)-Math.max(r.top,vr.top);if(o>0){w+=n*o/r.height;h+=o}}}
   const cw=Math.max(120,v.clientWidth-2*(parseFloat(getComputedStyle(v).paddingLeft)||0)),est=P.fs*P.lh*5.8*P.fs*.47/cw;
   /* only paragraphs count (a picture on screen shouldn't change the pace); eased so the speed never jumps */
-  const nw=w>=12?Math.min(2.2*est,Math.max(.5*est,h*1.04/w)):(AS.ppw||est);AS.ppw=AS.ppw?AS.ppw*.6+nw*.4:nw;
+  const nw=w>=12?Math.min(2.2*est,Math.max(.5*est,h*1.04/w)):(AS.ppw||est);AS.ppw=AS.ppw?AS.ppw*.88+nw*.12:nw;/* a slow average: the speed drifts with the page instead of surging as lines come and go */
   const last=k[k.length-1].getBoundingClientRect();AS.end=last.bottom<vr.top+vr.height*.35;
 }
 function asFrame(t){
   if(!AS.on)return;AS.raf=requestAnimationFrame(asFrame);
   const v=$('#txv'),dt=Math.min(.1,(t-(AS.t||t))/1000);AS.t=t;
   if(!TS()||!R.book){asStop();return}
-  if(Math.abs(v.scrollTop-AS.last)>1.5){AS.y=v.scrollTop;AS.last=AS.y;AS.hold=Date.now()+1200}/* something else moved the text (a finger, the wheel, the chapter rail): let it, then carry on from there */
-  if(t-AS.mt>800){AS.mt=t;asMeasure();if(AS.end&&AS.run){asPause();toast('You’ve reached the end of the book');return}}
+  if(Math.abs(v.scrollTop-AS.last)>1.5){AS.y=v.scrollTop;AS.last=AS.y;AS.hold=Date.now()+1200;asFrac(0)}/* something else moved the text (a finger, the wheel, the chapter rail): let it, then carry on from there */
+  if(t-AS.mt>2500){AS.mt=t;asMeasure();if(AS.end&&AS.run){asPause();toast('You’ve reached the end of the book');return}}
   if(!AS.run||Date.now()<AS.hold||document.hidden||busy()||nbOn())return;
   AS.y+=P.aw*(AS.ppw||0)/60*dt;
   if(AS.y>v.scrollHeight-v.clientHeight)AS.y=v.scrollHeight-v.clientHeight;
-  v.scrollTop=AS.y;AS.last=v.scrollTop;
+  /* the page can only be scrolled in whole pixels at a time, which shows as little jumps at a slow pace: scroll the whole pixels and slide the page by the part of a pixel that is left */
+  const w=Math.floor(AS.y);v.scrollTop=w;AS.last=v.scrollTop;asFrac(Math.abs(AS.last-w)<1?AS.y-w:0);
 }
+let asF=0;function asFrac(f){if(f===asF)return;asF=f;const v=$('#txv');v.style.transform=f?`translate3d(0,${-f}px,0)`:''}
 async function asLock(on){try{if(on){if(!AS.lock&&!document.hidden)AS.lock=await navigator.wakeLock?.request('screen')}else{await AS.lock?.release();AS.lock=null}}catch(e){AS.lock=null}}
 function asEst(){const b=R.book;if(!b||!R.n||b.turns<8||b.secs<60)return 0;let tw=0;for(const el of KD())tw+=asWords(el);if(tw<500)return 0;const e=Math.round(tw/R.n*b.turns*60/b.secs/10)*10;return e>=80&&e<=450?e:0}
 function asUI(){
@@ -2705,9 +2775,9 @@ function asPanel(){
   const u=$('#asUse');u.hidden=!e||Math.abs(e-P.aw)<10;u.textContent=`Use ${e} words a minute`;u.dataset.w=e;
 }
 function asSet(w){P.aw=Math.min(600,Math.max(60,Math.round(w/10)*10));saveP();asUI()}
-function asPause(){AS.run=false;asUI();asLock(false)}
+function asPause(){AS.run=false;asFrac(0);asUI();asLock(false);if(R.tpos)txScrolled()}
 function asPlay(){AS.run=true;AS.hold=Date.now()+400;AS.y=$('#txv').scrollTop;AS.last=AS.y;asUI();asLock(true)}
-function asStop(){if(!AS.on)return;AS.on=false;AS.run=false;cancelAnimationFrame(AS.raf);$('#asP').hidden=true;asUI();asLock(false)}
+function asStop(){if(!AS.on)return;AS.on=false;AS.run=false;asFrac(0);cancelAnimationFrame(AS.raf);$('#asP').hidden=true;asUI();asLock(false)}
 async function asOpen(){
   if(!R.book)return;
   if(AS.on){if(AS.run)asPause();else asPlay();return}
@@ -2924,6 +2994,46 @@ for(const el of [st,$('#tx')]){
   el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;swiped=false;selAt=hasSel()});
   el.addEventListener('pointerup',e=>{const dx=e.clientX-sx,dy=e.clientY-sy;if(!twoF&&!selAt&&!hasSel()&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&(el!==st||st.scrollWidth<=st.clientWidth+2)&&!(el!==st&&TS())){swiped=true;turn(dx<0?1:-1)}});
   el.addEventListener('click',e=>{if(swiped)return;if(selAt||hasSel()){selAt=false;return}{const s=e.target.closest?.('.nr');if(s){noteOpen(s);return}}{const hid=e.target.closest?.('.hl')?.dataset.h||(el===st?hlHit(e):null);if(hid){hleOpen(hid);return}}{const n=e.target.closest?.('#txv .fn');if(n){openNote(n,!n.classList.contains('open'));return}}if(el!==st&&TS()){chrome(!R.chrome);return}const x=e.clientX/innerWidth;if(x<.28)turn(-1);else if(x>.72)turn(1);else chrome(!R.chrome)});
+}
+/* ---------- swipe back: drag in from the very left edge to go back one step, like the iPhone. The topmost thing closes first. ---------- */
+{
+  const EDGE=22,vis=q=>$(q).classList.contains('on');
+  const topLayer=()=>{
+    if(vis('#modal'))return{f:()=>($('#mNo').hidden?$('#mYes'):$('#mNo')).click()};
+    if(vis('#ocm'))return{f:ocClose};
+    if(vis('#bkm'))return{f:bkClose};
+    if(vis('#cm'))return{f:cmClose};
+    if(vis('#moM'))return{f:moClose};
+    if(!$('#asP').hidden)return{f:()=>{$('#asP').hidden=true}};
+    if(nbOn())return{el:nbEl,f:()=>nbClose()};
+    if(vis('#hle')||vis('#fnS')||vis('#pop'))return{f:closeSheets};
+    if(vis('#sheet'))return{el:$('#sheet'),f:closeSheets};
+    if(rd.classList.contains('on'))return{el:rd,f:closeBook};
+    return null};
+  let g=null;
+  const settle=(el,x,tr)=>{el.style.transition=tr;el.style.transform=x};
+  const done=()=>{g=null};
+  addEventListener('touchstart',e=>{
+    g=null;if(e.touches.length!==1)return;const t=e.touches[0];
+    if(t.clientX>EDGE||hasSel()||pin)return;
+    const L=topLayer();if(L)g={x:t.clientX,y:t.clientY,L,on:false,dx:0,t0:Date.now()}},{passive:true,capture:true});
+  addEventListener('touchmove',e=>{
+    if(!g)return;if(e.touches.length!==1){if(g.on&&g.L.el)settle(g.L.el,'','');g=null;return}
+    const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+    if(!g.on){if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)||dx<-14){g=null;return}if(!(dx>10&&dx>Math.abs(dy)*1.3))return;g.on=true;twoF=true;if(typeof swiped!=='undefined')swiped=true}
+    if(e.cancelable)e.preventDefault();g.dx=Math.max(0,dx);
+    if(g.L.el)settle(g.L.el,`translateX(${g.dx}px)`,'none')},{passive:false,capture:true});
+  const end=ok=>{
+    if(!g)return;const G=g;g=null;if(!G.on)return;setTimeout(()=>{twoF=false},120);
+    const el=G.L.el,go=ok&&(G.dx>innerWidth*.33||(Date.now()-G.t0<320&&G.dx>50));
+    if(!go){if(el)settle(el,'','transform .2s');setTimeout(()=>{if(el)el.style.transition=''},220);return}
+    if(!el){G.L.f();return}
+    settle(el,`translateX(${innerWidth}px)`,'transform .16s ease-out');
+    setTimeout(()=>{G.L.f();settle(el,'','none');requestAnimationFrame(()=>{el.style.transition=''})},170)};
+  addEventListener('touchend',()=>end(true),{passive:true,capture:true});
+  addEventListener('touchcancel',()=>end(false),{passive:true,capture:true});
+  /* a sheet can also be pushed away to the right from anywhere on it */
+  $('#sheet').addEventListener('touchstart',e=>{if(e.touches.length!==1||e.touches[0].clientX<=EDGE||!vis('#sheet')||g)return;const t=e.touches[0];g={x:t.clientX,y:t.clientY,L:{el:$('#sheet'),f:closeSheets},on:false,dx:0,t0:Date.now(),any:1}},{passive:true});
 }
 $('#sc').addEventListener('click',e=>{if(hasSel())return;const hid=hlHit(e);if(hid){hleOpen(hid);return}chrome(!R.chrome)});
 document.addEventListener('keydown',e=>{
@@ -3221,6 +3331,6 @@ hot?.snapshot?.(()=>({open:R.book?.id||null,page:R.page,q:Q.q,f:Q.f,s:Q.s}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
 </body>
 </html>
